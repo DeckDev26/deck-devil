@@ -1,0 +1,54 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Deck Devil{% endblock %} · Deck Devil</title>
+  <link rel="stylesheet" href="{% static 'reviews/css/app.css' %}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" aria-label="Sidebar">
+    <a class="brand" href="{% url 'reviews:upload' %}">
+      <span class="brand-mark">{% include "reviews/_icon.html" with name="grid" %}</span>
+      <span class="brand-name">Deck Devil</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <p class="eyebrow">WORKSPACE</p>
+      <a class="nav-item{% if active == 'home' %} is-active{% endif %}" href="{% url 'reviews:upload' %}"{% if active == 'home' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="home" %}<span>Home</span></a>
+      <a class="nav-item{% if active == 'kb' %} is-active{% endif %}" href="{% url 'reviews:kb' %}"{% if active == 'kb' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="book" %}<span>KB</span></a>
+      <a class="nav-item{% if active == 'reviewers' %} is-active{% endif %}" href="{% url 'reviews:reviewers' %}"{% if active == 'reviewers' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="users" %}<span>Reviewers</span></a>
+      <a class="nav-item{% if active == 'history' %} is-active{% endif %}" href="{% url 'reviews:history' %}"{% if active == 'history' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="folder" %}<span>Deck files</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="guidance">
+        <p class="guidance-title">A little more prepared.</p>
+        <p>Better questions.<br>Stronger presentations.</p>
+      </div>
+      <a class="help" href="{% url 'reviews:kb' %}">{% include "reviews/_icon.html" with name="help" %}<span>Help &amp; getting started</span></a>
+      <p class="fineprint">PERSONAL WORKSPACE</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumbs">
+        <span>Workspace</span>{% include "reviews/_icon.html" with name="chev" cls="icon-sm" %}<strong>{% block crumb %}Home{% endblock %}</strong>
+      </div>
+      <div class="account"><span class="dot"></span><span>Personal workspace</span></div>
+    </header>
+
+    <main class="page" id="main">
+      <div class="mock-banner" role="note">{{ mock_label }}: results below are examples, not a real review.</div>
+      {% if messages %}
+      <div class="flash" role="status" aria-live="polite">
+        {% for m in messages %}<p>{{ m }}</p>{% endfor %}
+      </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<script src="{% static 'reviews/js/app.js' %}" defer></script>
+</body>
+</html>

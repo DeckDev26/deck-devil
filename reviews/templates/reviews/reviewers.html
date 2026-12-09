@@ -1,0 +1,36 @@
+{% extends "reviews/base.html" %}
+{% block title %}Reviewers{% endblock %}
+{% block crumb %}Reviewers{% endblock %}
+{% block content %}
+<section>
+  <div class="welcome-row">
+    <h1 class="h1-lg">Good feedback starts with people.</h1>
+    <p class="eyebrow accent">{{ reviewers|length|stringformat:"02d" }} REVIEWERS</p>
+  </div>
+  <p class="muted">The people helping you see your presentations from a different perspective.</p>
+</section>
+
+<div class="toolbar plain">
+  <label class="search search-lg" for="reviewer-search">{% include "reviews/_icon.html" with name="search" %}<input id="reviewer-search" type="search" placeholder="Search by reviewer name..." data-filter-input="reviewer-cards" aria-label="Search reviewers"></label>
+  <p class="meta grow right">Sort by: &nbsp;Most recent feedback &nbsp;↓</p>
+</div>
+
+<div class="reviewer-grid" id="reviewer-cards">
+  {% for r in reviewers %}
+  <article class="card reviewer" data-filter-row="{{ r.name|lower }} {{ r.role|lower }}">
+    <div class="reviewer-id"><div><h2 class="h2">{{ r.name }}</h2><p class="meta">{{ r.role }}</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+    <p class="activity"><strong>{{ r.records }} presentation records</strong><span>{{ r.decks }} decks reviewed</span></p>
+    <div class="quote"><p class="human-label">HUMAN FEEDBACK</p><p>“{{ r.quote }}”</p><p class="meta-xs">{{ r.quote_deck }} &nbsp;·&nbsp; {{ r.quote_date }}</p></div>
+    <p class="record-foot"><span class="eyebrow">LATEST FEEDBACK</span><a class="link-strong xs" href="{% url 'reviews:history' %}">View feedback &nbsp;→<span class="sr-only"> from {{ r.name }}</span></a></p>
+  </article>
+  {% endfor %}
+</div>
+
+<div class="banner">
+  <div class="grow">
+    <p class="banner-title">Every perspective, in one place.</p>
+    <p class="small">Reviewers appear here when you add their feedback to a presentation record.</p>
+  </div>
+  <a class="link-strong small" href="{% url 'reviews:history' %}">Add feedback from a deck &nbsp;→</a>
+</div>
+{% endblock %}

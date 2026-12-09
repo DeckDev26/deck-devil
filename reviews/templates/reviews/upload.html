@@ -1,0 +1,99 @@
+{% extends "reviews/base.html" %}
+{% block title %}Home{% endblock %}
+{% block crumb %}Home{% endblock %}
+{% block content %}
+<section class="welcome">
+  <p class="eyebrow accent">YOUR PRESENTATION WORKSPACE</p>
+  <div class="welcome-row">
+    <h1 class="h1-xl">Walk in with confidence.</h1>
+    <p class="meta">{% now "l, F j" %}</p>
+  </div>
+  <p class="muted">Pressure-test your deck with AI. Bring every round of feedback together.</p>
+</section>
+
+<div class="split">
+  <form class="card upload-card" method="post" action="{% url 'reviews:create' %}" enctype="multipart/form-data" data-upload-form novalidate>
+    {% csrf_token %}
+    <div class="card-head">
+      <div>
+        <h2 class="h2">Start with your deck</h2>
+        <p class="meta">A fresh perspective, before your next presentation.</p>
+      </div>
+      <span class="tag">01 / UPLOAD</span>
+    </div>
+
+    {% if form.errors %}
+    <div class="form-error" role="alert">
+      <strong>Please fix the following:</strong>
+      <ul>{% for field in form %}{% for e in field.errors %}<li>{{ field.label }}: {{ e }}</li>{% endfor %}{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    <div class="field">
+      <label for="{{ form.title.id_for_label }}">Deck title</label>
+      <input class="input" type="text" name="title" id="{{ form.title.id_for_label }}" maxlength="200" placeholder="e.g. Q1 product strategy" value="{{ form.title.value|default_if_none:'' }}" required>
+    </div>
+
+    <div class="dropzone" data-dropzone>
+      <input class="sr-only" type="file" name="deck_file" id="deck_file" accept=".pptx" data-file-input required>
+      {% include "reviews/_icon.html" with name="upload" cls="icon-lg" %}
+      <p class="drop-line"><label class="link-strong" for="deck_file" tabindex="0" data-choose>Click to upload</label> or drag and drop your deck</p>
+      <p class="meta" data-file-hint>PowerPoint (.pptx), max. 15 MB</p>
+      <p class="file-chosen" data-file-chosen hidden>
+        <span data-file-name></span>
+        <button class="btn-text" type="button" data-file-replace>Replace</button>
+      </p>
+    </div>
+
+    <div class="field">
+      <label for="{{ form.business_question.id_for_label }}">Business question</label>
+      <input class="input" type="text" name="business_question" id="{{ form.business_question.id_for_label }}" maxlength="500" placeholder="e.g. Should we scale the Live campaign?" value="{{ form.business_question.value|default_if_none:'' }}" required>
+    </div>
+
+    <div class="field">
+      <label for="reviewer-input">Reviewer</label>
+      <input class="input" type="text" name="reviewer" id="reviewer-input" maxlength="120" list="reviewer-options" placeholder="Search or add a reviewer" autocomplete="off" value="{{ form.reviewer.value|default_if_none:'' }}" required>
+      <datalist id="reviewer-options">
+        {% for r in reviewers %}<option value="{{ r.name }}">{{ r.role }}</option>{% endfor %}
+      </datalist>
+      <p class="meta">Pick an existing reviewer or type a new name to add one.</p>
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-primary" type="submit" data-submit>
+        <span>Generate 10 questions</span>{% include "reviews/_icon.html" with name="arrow-right" cls="icon-sm" %}
+      </button>
+      <p class="meta" id="submit-status" role="status" aria-live="polite">AI reviews your deck’s story and substance.</p>
+    </div>
+  </form>
+
+  <aside class="card card-dark how">
+    <p class="how-title">A better deck.<br>A more prepared you.</p>
+    <ol class="steps">
+      <li><span class="step-n">01</span><div><strong>Upload &amp; get perspective</strong><p>AI creates 10 questions to help you spot gaps and sharpen your story.</p></div></li>
+      <li><span class="step-n">02</span><div><strong>Present with confidence</strong><p>Take those questions into your rehearsal and your next presentation.</p></div></li>
+      <li><span class="step-n">03</span><div><strong>Keep the learning</strong><p>Capture reviewer feedback and follow your deck across presentations.</p></div></li>
+    </ol>
+  </aside>
+</div>
+
+<section class="card recent">
+  <div class="card-head">
+    <h2 class="h3">Pick up where you left off</h2>
+    <a class="link-strong small" href="{% url 'reviews:history' %}">View all decks &nbsp;→</a>
+  </div>
+  <table class="table">
+    <thead><tr><th class="c-name">DECK NAME</th><th>UPLOADED</th><th>PRESENTATIONS</th><th><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>
+      {% for d in decks %}
+      <tr>
+        <td class="c-name"><div class="deck-id"><span class="file-tile">{% include "reviews/_icon.html" with name="file" %}</span><div><p class="deck-title">{{ d.title }}</p><p class="meta-xs">{{ d.category }}</p></div></div></td>
+        <td class="muted small">{{ d.uploaded }}</td>
+        <td class="muted small">{{ d.records }} presentation{{ d.records|pluralize }}</td>
+        <td><a class="link-strong small" href="{% url 'reviews:detail' d.id %}">Open ↗<span class="sr-only"> {{ d.title }}</span></a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "reviews/base.html" %}
+{% block title %}Deck files{% endblock %}
+{% block crumb %}Deck files{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1-lg">Deck files</h1>
+    <p class="muted">Every deck, every presentation, every round of feedback.</p>
+  </div>
+  <a class="btn btn-primary btn-sm" href="{% url 'reviews:upload' %}">+&nbsp; Upload a deck</a>
+</div>
+
+<div class="stats">
+  <div class="card stat"><span class="stat-n">{{ stats.decks|stringformat:"02d" }}</span><div><p class="stat-t">Your decks</p><p class="meta-xs">All uploads in your workspace</p></div></div>
+  <div class="card stat"><span class="stat-n">{{ stats.presentations|stringformat:"02d" }}</span><div><p class="stat-t">Presentations</p><p class="meta-xs">Across all your decks</p></div></div>
+  <div class="card stat"><span class="stat-n">{{ stats.reviewers|stringformat:"02d" }}</span><div><p class="stat-t">Reviewers</p><p class="meta-xs">Perspectives that move you forward</p></div></div>
+</div>
+
+<section class="card library">
+  <div class="toolbar">
+    <label class="search" for="deck-search">{% include "reviews/_icon.html" with name="search" %}<input id="deck-search" type="search" placeholder="Search your decks..." data-filter-input="deck-rows" aria-label="Search your decks"></label>
+    <p class="meta-xs grow" data-filter-count aria-live="polite">{{ decks|length }} deck{{ decks|length|pluralize }}</p>
+    <span class="btn btn-ghost btn-sm" aria-label="Sorted newest first">Newest first &nbsp;↓</span>
+  </div>
+  <table class="table">
+    <thead><tr><th class="c-name">DECK NAME</th><th>UPLOADED</th><th>AI REVIEW</th><th>PRESENTATIONS</th><th><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody id="deck-rows">
+      {% for d in decks %}
+      <tr data-filter-row="{{ d.title|lower }} {{ d.filename|lower }}">
+        <td class="c-name"><div class="deck-id"><span class="file-tile file-letter" aria-hidden="true">P</span><div><p class="deck-title">{{ d.title }}</p><p class="meta-xs">{{ d.filename }} · {{ d.slides }} slides</p></div></div></td>
+        <td class="muted small">{{ d.uploaded }}</td>
+        <td>{% if d.status == "ready" %}<span class="pill pill-ready">✓&nbsp; 10 questions</span>{% elif d.status == "failed" %}<span class="pill pill-failed">! Failed</span>{% else %}<span class="pill">Processing</span>{% endif %}</td>
+        <td class="muted small">{{ d.records }} presentation{{ d.records|pluralize }}</td>
+        <td><a class="link-strong xs" href="{% url 'reviews:detail' d.id %}">View records &nbsp;→<span class="sr-only"> for {{ d.title }}</span></a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="muted">Belum ada deck. <a class="link-strong" href="{% url 'reviews:upload' %}">Upload a deck</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="lib-foot"><p>Showing all {{ decks|length }} decks</p><p>Only files uploaded by you appear here.</p></div>
+</section>
+{% endblock %}
