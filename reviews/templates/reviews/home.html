@@ -3,7 +3,7 @@
 {% block content %}
 <p class="eyebrow">Your presentation workspace</p>
 <h1>Walk in with confidence.</h1>
-<p class="meta">{{ today|date:"l, j F Y" }}</p>
+<p class="meta clock"><time data-clock datetime="{{ today|date:'Y-m-d' }}">{{ today|date:"l, j F Y" }}</time></p>
 
 <section class="card">
   <h2>Start with your deck</h2>

@@ -43,6 +43,20 @@
     });
   });
 
+  // Live clock on Home: weekday, date, year and time (browser local time), ticking every second.
+  var clock = document.querySelector("[data-clock]");
+  if (clock) {
+    var dateFmt = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    var timeFmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    var tick = function () {
+      var now = new Date();
+      clock.textContent = dateFmt.format(now) + " · " + timeFmt.format(now);
+      clock.setAttribute("datetime", now.toISOString());
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
   // Hamburger menu: on narrow screens the sidebar is an off-canvas drawer.
   (function () {
     var toggle = document.querySelector("[data-nav-toggle]");

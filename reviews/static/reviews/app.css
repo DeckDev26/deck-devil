@@ -22,6 +22,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
   min-height: 176px; padding: 24px; text-align: center; }
 .dropzone.is-dragover { border-color: var(--accent); }
 .hint, .meta { color: var(--text-2); font-size: 13px; }
+.clock { font-variant-numeric: tabular-nums; }
 button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
   background: var(--surface); cursor: pointer; margin-top: 16px; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -74,9 +75,9 @@ a.btn-primary { display: inline-block; padding: 8px 16px; border-radius: 8px; te
 .details dt { font-weight: 500; margin-top: 8px; }
 .details dd { margin: 0; color: var(--text-2); }
 /* Brand (Figma: DeckDevil-Mascot + DeckDevil-Typography). */
-.brand { display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
-.brand__mascot { width: 84px; height: auto; display: block; }
-.brand__type { width: 100%; max-width: 188px; height: auto; display: block; }
+.brand { display: flex; flex-direction: row; align-items: center; gap: 8px; min-width: 0; text-decoration: none; }
+.brand__mascot { flex: none; width: clamp(38px, 3.2vw, 46px); height: auto; display: block; }
+.brand__type { flex: 1 1 0; min-width: 0; width: auto; max-width: 150px; height: auto; display: block; }
 .topbar, .nav-overlay { display: none; }
 .nav-toggle { width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   background: transparent; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; padding: 0; }
@@ -97,9 +98,11 @@ a.btn-primary { display: inline-block; padding: 8px 16px; border-radius: 8px; te
   /* Without JS the sidebar simply stacks on top; with JS it becomes a hamburger drawer. */
   .js .topbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 30;
     padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
-  .brand--bar { flex-direction: row; align-items: center; gap: 8px; min-width: 0; }
-  .brand--bar .brand__mascot { width: 44px; }
-  .brand--bar .brand__type { width: auto; height: 34px; max-width: none; }
+  .brand--bar .brand__mascot { width: clamp(32px, 9vw, 40px); }
+  .brand--bar .brand__type { flex: none; width: auto; height: clamp(26px, 7.5vw, 32px); max-width: none; }
+  /* Drawer: logo scales with the drawer width. */
+  .sidebar .brand__mascot { width: clamp(36px, 11vw, 44px); }
+  .sidebar .brand__type { max-width: 170px; }
   .js .sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 50; width: min(280px, 85vw); overflow-y: auto;
     transform: translateX(-100%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; }
   .js .sidebar.is-open { transform: translateX(0); visibility: visible; transition: transform .25s ease; box-shadow: 0 0 24px rgba(16, 24, 40, .25); }
