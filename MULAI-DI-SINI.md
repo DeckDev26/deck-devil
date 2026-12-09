@@ -19,8 +19,8 @@ Seorang analis upload PowerPoint fiktif, isi pertanyaan bisnis dan pilih reviewe
 ## Siapa pegang apa
 | Orang | Pegangan | Tanda bagian ini jalan |
 | --- | --- | --- |
-| Charles | Upload, pilihan reviewer, History, panel kanan, dan simpan feedback. | Satu deck dan hasil dummy bisa tampil di History. Klik Show more membuka detail. |
-| Faris | Model `Reviewer`, `Deck`, `ReviewerFeedback` sesuai CONTRACTS.md, lalu `makemigrations` (Faris pegang model/database Django supaya nggak bentrok). Baca teks, tabel dan chart PowerPoint; hitung top line; pilih catatan/sumber; panggil AI. | Demo Live menghasilkan +12% dari kode, tanpa perlu API dulu. |
+| Charles | UI/UX dari desain Figma: tampilan Upload, pilihan reviewer, History, panel kanan, dan simpan feedback. Hanya template dan static; ikuti `handbook/UI_INTEGRATION.md`. | Satu deck dan hasil dummy bisa tampil di History. Klik Show more membuka detail. |
+| Faris | Backend: model `Reviewer`, `Deck`, `ReviewerFeedback`, migrasi, form, view dan URL (sudah jadi dengan demo fixture berlabel). Faris pegang model/database Django supaya nggak bentrok. Baca teks, tabel dan chart PowerPoint; hitung top line; pilih catatan/sumber; panggil AI. | Demo Live menghasilkan +12% dari kode, tanpa perlu API dulu. |
 | Anggota 3 | Sumber publik dan contoh uji. Kalau kamu yang cuti jam 14.00, serahkan tautan, file, dan hasil yang diharapkan sebelum pulang. | Tim punya sumber yang bisa ditelusuri dan contoh untuk mengetes hasil. |
 | Anggota 4 | Skenario demo, uji alur, catat masalah dan waktu. | Bisa menjalankan demo 90 detik dan tahu cadangannya kalau API gagal. |
 

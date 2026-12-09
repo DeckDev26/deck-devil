@@ -107,7 +107,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Jakarta'  # WIB, matches the month alignment in CONTRACTS.md
 
 USE_I18N = True
 
@@ -123,3 +123,27 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# --- Deck Review settings -------------------------------------------------
+
+# One fake workspace until real auth exists (CONTRACTS.md). Never read the
+# workspace from a request.
+DEMO_WORKSPACE_KEY = 'demo'
+
+# Uploaded decks live outside any served directory. Never commit this folder.
+PRIVATE_UPLOAD_ROOT = BASE_DIR / 'private_uploads'
+
+# Upload limits (CONTRACTS.md, proposed values).
+DECK_MAX_UPLOAD_BYTES = 15 * 1024 * 1024
+DECK_MAX_SLIDES = 30
+
+# How a deck gets reviewed:
+#   demo_fixture -> labeled fixed result, tests transport/UI only (default)
+#   service      -> reviews.services.review.review_deck (Faris's service)
+DECK_REVIEW_MODE = os.environ.get('DECK_REVIEW_MODE', 'demo_fixture')
+
+# Synthetic reference data for the top-line check.
+TOPLINE_CSV = BASE_DIR / 'demo' / 'topline.csv'
+# Public source cards (macro.md, shopee_public.md, competitors.md).
+PUBLIC_KB_DIR = BASE_DIR / 'demo' / 'kb'
