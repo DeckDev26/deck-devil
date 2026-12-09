@@ -1,0 +1,1 @@
+All values and slides in this folder are synthetic. They are not Shopee data or policy. CSV includes Jan 2025–Nov 2026, the last 23 complete months at the demo date. The expected Live November YoY is +12%. Use only for demo and QA.

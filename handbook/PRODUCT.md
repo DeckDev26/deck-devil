@@ -1,0 +1,11 @@
+# Deck Review — hackathon product
+Problem: analysts revise reporting decks repeatedly before a manager can make a business decision. Review the logic and evidence, not the slide aesthetics.
+## Screen flow
+- Upload: desktop drop area or button, one .pptx, required business question, searchable reviewer dropdown with “Tambah reviewer”; duplicate normalized reviewer names reuse the existing ID. After submit, show Processing, then send the user to History with the detail drawer open when ready. Persist Processing/Ready/Failed; a failed retry updates the same submission.
+- History: title/first-slide preview, reviewer, upload/review dates, status, one or two findings, Show more. Preview can be a text title tile in the MVP. Open a Notion-like right drawer for slide extract, top-line results, full findings and human feedback. Escape or close returns focus to the original row. AI and human feedback are separately labeled.
+- Feedback: explicit Save Feedback after a meeting, with note and optionally review date. Future reviews for the same reviewer may read approved workspace notes. Other reviewers' notes are never passed to the AI. Keep past AI review outputs immutable unless deliberately retried; saving feedback alone does not regenerate them.
+- Deck Builder menu is optional after the main demo: downloadable, clearly generic slide outline/template, no claim it is an official Shopee template. It should not block review.
+## Review order
+Extract PowerPoint text, native tables and supported native chart values; report unsupported and image-only limitations. Perform deterministic exact-scope/metric/period/year comparison first. Read relevant prior notes of selected reviewer first, then relevant macro, Shopee public, and competitor public snippets. Apply Director Rubric. Return 1–10 decision-relevant findings, ideally the strongest first; no filler. Ask one decision/story clarification if the PPTX is valid but empty. Corrupt input is not a blank deck.
+## Scope
+V1 is one local synthetic demo workspace, not production or public hosting. Use a framework/model abstraction and no assumption that personal ChatGPT model labels are API IDs. Chart OCR, arbitrary URL retrieval, mass scraping, SSO, public sharing, rich first-slide rendering and charts imported as images are out.
