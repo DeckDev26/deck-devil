@@ -65,6 +65,8 @@ def _home_context(request, form):
         "reviewers": _reviewers(workspace_key),
         "recent_decks": recent,
         "today": timezone.localdate(),
+        # Rough duration for the progress bar: a live AI call takes far longer than the fixture.
+        "review_eta_seconds": 40 if settings.DECK_REVIEW_MODE == "live" else 10,
         "max_upload_mb": settings.DECK_MAX_UPLOAD_BYTES // (1024 * 1024),
         "active_nav": "home",
     }

@@ -123,14 +123,38 @@
     var overlay = document.getElementById("processing");
     if (!overlay) return;
     overlay.hidden = false;
+    // The review runs in one request, so the bar is an estimate: it eases towards 95%
+    // over the expected time and only reaches 100% when the result page takes over.
     var steps = overlay.querySelectorAll("[data-step]");
-    var i = 0;
-    var next = function () {
-      if (i > 0) steps[i - 1].classList.add("is-done");
-      if (i < steps.length) { steps[i].classList.add("is-active"); i++; setTimeout(next, 2600 + i * 900); }
-      else overlay.querySelector("[data-processing-hint]").textContent = "Hampir selesai: AI masih menulis pertanyaan.";
+    var bar = overlay.querySelector("[data-progress]");
+    var fill = overlay.querySelector("[data-progress-fill]");
+    var pctOut = overlay.querySelector("[data-progress-pct]");
+    var labelOut = overlay.querySelector("[data-progress-label]");
+    var hint = overlay.querySelector("[data-processing-hint]");
+    var eta = parseFloat(overlay.getAttribute("data-eta")) || 30;
+    var start = Date.now(), shown = -1, timer;
+    var render = function (pct) {
+      if (pct === shown) return;
+      shown = pct;
+      fill.style.width = pct + "%";
+      pctOut.textContent = pct + "%";
+      bar.setAttribute("aria-valuenow", pct);
+      var active = Math.min(steps.length - 1, Math.floor(pct / (95 / steps.length)));
+      steps.forEach(function (s, k) {
+        s.classList.toggle("is-done", k < active || pct === 100);
+        s.classList.toggle("is-active", k === active && pct < 100);
+      });
+      labelOut.textContent = pct === 100 ? "Selesai, membuka hasil…" : steps[active].textContent;
     };
-    next();
+    var tick = function () {
+      var t = (Date.now() - start) / 1000;
+      var pct = Math.floor(95 * (1 - Math.exp(-2.3 * t / eta)));
+      render(pct);
+      if (t > eta * 1.2 && hint) hint.textContent = "Hampir selesai: AI masih menulis pertanyaan.";
+    };
+    tick();
+    timer = setInterval(tick, 250);
+    window.addEventListener("pagehide", function () { clearInterval(timer); render(100); });
   }
 
   // ---- Submit: confirm, double-submit guard, overlay ------------------------

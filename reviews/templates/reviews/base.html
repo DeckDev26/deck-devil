@@ -94,10 +94,16 @@
   </div>
 </dialog>
 
-<div class="processing" id="processing" hidden aria-live="assertive" role="dialog" aria-modal="true" aria-labelledby="processing-title">
+<div class="processing" id="processing" data-eta="{{ review_eta_seconds|default:30 }}" hidden aria-live="assertive" role="dialog" aria-modal="true" aria-labelledby="processing-title">
   <div class="processing-card">
     <img class="mascot" src="{% static 'reviews/img/deckdevil-mascot.svg' %}" alt="" width="88" height="58">
     <p class="h2" id="processing-title">The devil is reading your deck…</p>
+    <div class="progress-wrap">
+      <div class="progress-head"><span data-progress-label>Memulai…</span><strong class="progress-pct" data-progress-pct>0%</strong></div>
+      <div class="progress" role="progressbar" aria-label="Progres review" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress>
+        <span class="progress-fill" data-progress-fill></span>
+      </div>
+    </div>
     <ol class="steps-live">
       <li data-step>Membaca slide, tabel, dan chart</li>
       <li data-step>Mencocokkan angka dengan Topline KB</li>
