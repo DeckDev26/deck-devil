@@ -25,8 +25,8 @@
     <a class="card guide{% if kb.kind == 'topline' %} card-dark feature{% endif %}" href="{% url 'reviews:kb_detail' kb.id %}" data-filter-row="{{ kb.name|lower }} {{ kb.kind }}">
       <p class="guide-top"><span class="eyebrow {% if kb.kind == 'topline' %}gold{% else %}accent{% endif %}">{{ kb.get_kind_display|upper }}</span><span class="meta">v{{ kb.version_number }}</span></p>
       <h3 class="h3">{{ kb.name }}</h3>
-      <p class="{% if kb.kind == 'topline' %}feature-blurb{% else %}muted{% endif %} small">{% if kb.kind == 'topline' %}Reference numbers for the Number check.{% elif kb.kind == 'macro' %}Indonesia and regional macro context.{% elif kb.kind == 'shopee' %}Public Shopee products and campaigns.{% else %}Public competitor moves, TikTok Shop first.{% endif %}</p>
-      <p class="guide-foot"><span class="meta-xs">{{ kb.entry_count }} {% if kb.kind == 'topline' %}rows{% else %}cards{% endif %} · updated {{ kb.updated_at|date:"M j, H:i" }}</span><span class="link-strong xs">Open &nbsp;↗</span></p>
+      <p class="{% if kb.kind == 'topline' %}feature-blurb{% else %}muted{% endif %} small">{% if kb.kind == 'topline' %}Synthetic ADO and ADG per month, used by the Number check.{% elif kb.kind == 'macro' %}Indonesia macro context from public sources.{% elif kb.kind == 'shopee' %}Shopee seller fees, programs and policies (public).{% elif kb.kind == 'content' %}Live, Video, creators and MCNs: synthetic demo-world KB.{% else %}TikTok Shop seller fees and programs (public).{% endif %}</p>
+      <p class="guide-foot"><span class="meta-xs">{{ kb.entry_count }} {% if kb.kind == 'topline' %}rows{% else %}docs{% endif %} · updated {{ kb.updated_at|date:"M j, H:i" }}</span><span class="link-strong xs">Open &nbsp;↗</span></p>
     </a>
     {% endfor %}
   </div>

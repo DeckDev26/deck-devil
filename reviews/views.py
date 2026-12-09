@@ -12,9 +12,10 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from . import kb as kb_ops
 from .forms import (
-    ArchiveForm, CardFormSet, DeckUploadForm, KBEditMetaForm, PresentationRecordForm,
+    ArchiveForm, DeckUploadForm, DocFormSet, KBEditMetaForm, PresentationRecordForm,
     ReviewerForm, ReviewerItemFormSet, ToplineCSVForm,
 )
+from .kb_loader import DEFAULT_SOURCES
 from .models import Deck, KnowledgeBase, Reviewer, ReviewerFeedback
 from .runner import claim_for_retry, run_review
 
@@ -270,8 +271,7 @@ def kb_detail(request, kb_id):
 def _kb_edit_forms(kb, data=None):
     content = kb.content
     if kb.is_public:
-        initial = content.get("cards", [])
-        return CardFormSet(data, initial=initial, prefix="cards")
+        return DocFormSet(data, initial=content.get("docs", []), prefix="docs")
     if kb.kind == KnowledgeBase.Kind.TOPLINE:
         return ToplineCSVForm(data, initial={
             "csv_text": kb_ops.topline_rows_to_csv_text(content.get("rows", []))})
@@ -280,11 +280,9 @@ def _kb_edit_forms(kb, data=None):
 
 def _content_from_forms(kb, forms_):
     if kb.is_public:
-        cards = [f.cleaned_data for f in forms_.forms
-                 if f.cleaned_data and not f.cleaned_data.get("DELETE")]
-        for card in cards:
-            card.pop("DELETE", None)
-        return {"cards": cards}
+        prefix = DEFAULT_SOURCES.get(kb.kind, kb.kind).split("/")[0]
+        return {"docs": [f.doc(prefix) for f in forms_.forms
+                         if f.cleaned_data and not f.cleaned_data.get("DELETE")]}
     if kb.kind == KnowledgeBase.Kind.TOPLINE:
         return {"rows": kb_ops.parse_topline_csv_text(forms_.cleaned_data["csv_text"])}
     return {"items": [f.item() for f in forms_.forms

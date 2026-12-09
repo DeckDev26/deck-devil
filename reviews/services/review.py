@@ -34,8 +34,7 @@ def _payload(business_question, extract, checks, context):
         "reviewer_notes": [{"id": n["id"], "text": n["text"], "presented_on": n.get("presented_on", ""),
                             "session_type": n.get("session_type", "")}
                            for n in context["reviewer_notes"]],
-        "public_sources": [{k: s.get(k) for k in ("id", "library", "title", "market", "published_date",
-                                                  "summary", "implication")}
+        "public_sources": [{k: s.get(k) for k in ("id", "library", "kind", "title", "as_of", "text")}
                            for s in context["public_sources"]],
     }
 

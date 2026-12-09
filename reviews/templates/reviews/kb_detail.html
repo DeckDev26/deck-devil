@@ -8,7 +8,7 @@
     <div>
       <p class="eyebrow accent">{{ kb.get_kind_display }}{% if kb.is_default %} · default{% endif %}</p>
       <h1 class="h1-lg">{{ kb.name }}</h1>
-      <p class="meta">Active version v{{ kb.version_number }} · {{ kb.entry_count }} {% if kb.kind == 'topline' %}rows{% elif kb.is_public %}cards{% else %}items{% endif %}{% if kb.reviewer %} · <a class="link-strong" href="{% url 'reviews:reviewer_detail' kb.reviewer.id %}">{{ kb.reviewer.name }}</a>{% endif %}</p>
+      <p class="meta">Active version v{{ kb.version_number }} · {{ kb.entry_count }} {% if kb.kind == 'topline' %}rows{% elif kb.is_public %}docs{% else %}items{% endif %}{% if kb.reviewer %} · <a class="link-strong" href="{% url 'reviews:reviewer_detail' kb.reviewer.id %}">{{ kb.reviewer.name }}</a>{% endif %}</p>
     </div>
     {% if not kb.is_archived %}
     <div class="action-row">

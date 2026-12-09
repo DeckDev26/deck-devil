@@ -24,7 +24,7 @@
     {% if body_form.non_form_errors %}<div class="form-error" role="alert">{{ body_form.non_form_errors }}</div>{% endif %}
     {% for f in body_form %}
       <fieldset class="card">
-        <legend class="eyebrow accent">{% if kb.is_public %}Card{% else %}Item{% endif %} {{ forloop.counter }}{% if forloop.last %} · new{% endif %}</legend>
+        <legend class="eyebrow accent">{% if kb.is_public %}Document{% else %}Item{% endif %} {{ forloop.counter }}{% if forloop.last %} · new{% endif %}</legend>
         {% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
         {% for field in f.visible_fields %}
           {% if field.name == 'DELETE' %}

@@ -5,13 +5,15 @@ linear, and a manual edit must say which version it started from. Nothing in
 here deletes a KB or a version."""
 import csv
 import re
-from datetime import date
 from decimal import Decimal, InvalidOperation
+
+from pathlib import Path
 
 from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
+from .kb_loader import DEFAULT_NAMES, DEFAULT_SOURCES, load_default_content
 from .models import KnowledgeBase, KnowledgeBaseVersion
 
 Kind = KnowledgeBase.Kind
@@ -20,7 +22,6 @@ Source = KnowledgeBaseVersion.Source
 TOPLINE_SCOPES = {"platform", "live", "video", "external_affiliate"}
 TOPLINE_METRICS = {"avg_daily_orders", "avg_daily_gmv", "unique_users"}
 MONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
-CARD_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,63}$")
 MAX_TEXT = 2000
 
 
@@ -43,37 +44,27 @@ def _text(value, field, required=True, limit=MAX_TEXT):
     return value
 
 
-def validate_cards(cards):
+MAX_DOC_BODY = 60_000
+DOC_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_./-]{1,159}$")
+
+
+def validate_docs(docs):
     clean, seen = [], set()
-    for i, card in enumerate(cards or [], start=1):
-        card_id = _text(card.get("card_id"), f"card_id #{i}", limit=64).lower()
-        if not CARD_ID_RE.match(card_id):
-            raise KBError(f"card_id #{i} hanya huruf kecil, angka, - atau _.")
-        if card_id in seen:
-            raise KBError(f"card_id '{card_id}' dipakai dua kali.")
-        seen.add(card_id)
-        published = card.get("published_date")
-        if isinstance(published, date):
-            published = published.isoformat()
-        published = _text(published, f"published_date #{i}", limit=10)
-        try:
-            date.fromisoformat(published)
-        except ValueError:
-            raise KBError(f"published_date #{i} harus YYYY-MM-DD.")
-        url = _text(card.get("source_url"), f"source_url #{i}", limit=500)
-        if not url.startswith(("https://", "http://")):
-            raise KBError(f"source_url #{i} harus link http(s).")
+    for i, doc in enumerate(docs or [], start=1):
+        doc_id = _text(doc.get("doc_id"), f"doc_id #{i}", limit=160).lower()
+        if not DOC_ID_RE.match(doc_id):
+            raise KBError(f"doc_id #{i} hanya huruf kecil, angka, /, ., - atau _.")
+        if doc_id in seen:
+            raise KBError(f"doc_id '{doc_id}' dipakai dua kali.")
+        seen.add(doc_id)
         clean.append({
-            "card_id": card_id,
-            "title": _text(card.get("title"), f"title #{i}", limit=200),
-            "topic": _text(card.get("topic"), f"topic #{i}", required=False, limit=80),
-            "market": _text(card.get("market"), f"market #{i}", required=False, limit=80),
-            "published_date": published,
-            "source_url": url,
-            "summary": _text(card.get("summary"), f"summary #{i}"),
-            "implication": _text(card.get("implication"), f"implication #{i}", required=False),
+            "doc_id": doc_id,
+            "title": _text(doc.get("title"), f"title #{i}", limit=200),
+            "as_of": _text(doc.get("as_of"), f"as_of #{i}", required=False, limit=40),
+            "source": _text(doc.get("source"), f"source #{i}", required=False, limit=500),
+            "body": _text(doc.get("body"), f"body #{i}", limit=MAX_DOC_BODY),
         })
-    return {"cards": clean}
+    return {"docs": clean}
 
 
 def validate_topline_rows(rows):
@@ -131,8 +122,8 @@ def validate_reviewer_items(items):
 
 def validate_content(kind, content):
     content = content or {}
-    if kind in KnowledgeBase.PUBLIC_KINDS:
-        return validate_cards(content.get("cards"))
+    if kind in KnowledgeBase.DOC_KINDS:
+        return validate_docs(content.get("docs"))
     if kind == Kind.TOPLINE:
         return validate_topline_rows(content.get("rows"))
     return validate_reviewer_items(content.get("items"))
@@ -214,30 +205,41 @@ def unarchive(kb):
 
 # --- Defaults and reviewer KBs ------------------------------------------------
 
-def _seed_topline_rows():
-    path = settings.TOPLINE_CSV
-    if not path.exists():
-        return []
-    return parse_topline_csv_text(path.read_text(encoding="utf-8"))
-
-
-def ensure_default_kbs(workspace_key):
-    """The four default KBs always exist (created with version 1 if missing)."""
-    existing = {kb.kind: kb for kb in KnowledgeBase.objects.filter(
-        workspace_key=workspace_key, kind__in=KnowledgeBase.DEFAULT_KINDS)}
+def seed_default_kbs(workspace_key, root=None):
+    """Create the 5 default KBs, or add a new "seed" version when the safe KB
+    folder differs from the current version. Never touches reviewer KBs and
+    never deletes anything. Returns {kind: "created"|"updated"|"unchanged"|"missing"}."""
+    root = Path(root or settings.DEFAULT_KB_DIR)
+    report = {}
     for kind in KnowledgeBase.DEFAULT_KINDS:
-        if kind in existing:
-            continue
+        raw = load_default_content(root, kind)
         with transaction.atomic():
             kb, created = KnowledgeBase.objects.get_or_create(
                 workspace_key=workspace_key, kind=kind,
-                defaults={"name": Kind(kind).label},
+                defaults={"name": DEFAULT_NAMES[kind]},
             )
-            if created:
-                content = ({"rows": _seed_topline_rows()} if kind == Kind.TOPLINE
-                           else {"cards": []})
-                note = "Seed dari demo/topline.csv" if kind == Kind.TOPLINE else "KB kosong"
-                create_version(kb, content, source=Source.SEED, change_note=note)
+            if raw is None:
+                if created:
+                    create_version(kb, {}, source=Source.SEED, change_note="Sumber KB belum ada")
+                report[kind] = "missing"
+                continue
+            content = validate_content(kind, raw)
+            if not created and kb.content == content:
+                report[kind] = "unchanged"
+                continue
+            create_version(kb, content, source=Source.SEED,
+                           change_note=f"Impor dari {root.name}/{DEFAULT_SOURCES[kind]}")
+            report[kind] = "created" if created else "updated"
+    return report
+
+
+def ensure_default_kbs(workspace_key):
+    """The five default KBs always exist (seeded on first use if migrate did not)."""
+    have = set(KnowledgeBase.objects.filter(
+        workspace_key=workspace_key, kind__in=KnowledgeBase.DEFAULT_KINDS
+    ).values_list("kind", flat=True))
+    if len(have) < len(KnowledgeBase.DEFAULT_KINDS):
+        seed_default_kbs(workspace_key)
     return list(KnowledgeBase.objects.filter(
         workspace_key=workspace_key, kind__in=KnowledgeBase.DEFAULT_KINDS))
 
@@ -304,17 +306,17 @@ def sync_feedback(feedback, *, created, previous_reviewer_id=None):
 # --- Inputs for the review service (CONTRACTS.md) -----------------------------
 
 def public_sources_for(workspace_key):
+    """Every document of the non-archived document KBs; the service ranks and
+    trims them (CONTRACTS.md)."""
     ensure_default_kbs(workspace_key)
     sources = []
     for kb in KnowledgeBase.objects.filter(
-            workspace_key=workspace_key, kind__in=KnowledgeBase.PUBLIC_KINDS,
+            workspace_key=workspace_key, kind__in=KnowledgeBase.DOC_KINDS,
             is_archived=False).select_related("current_version"):
-        for card in kb.content.get("cards", []):
+        for doc in kb.content.get("docs", []):
             sources.append({
-                "id": card["card_id"], "library": kb.kind, "title": card["title"],
-                "topic": card["topic"], "market": card["market"],
-                "published_date": card["published_date"], "url": card["source_url"],
-                "summary": card["summary"], "implication": card["implication"],
+                "id": doc["doc_id"], "library": kb.kind, "title": doc["title"],
+                "as_of": doc["as_of"], "source": doc["source"], "text": doc["body"],
             })
     return sources
 

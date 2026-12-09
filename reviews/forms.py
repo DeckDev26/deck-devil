@@ -186,18 +186,25 @@ class KBEditMetaForm(forms.Form):
     change_note = forms.CharField(label="Catatan perubahan", max_length=255, required=False)
 
 
-class CardForm(forms.Form):
-    card_id = forms.CharField(max_length=64)
+class DocForm(forms.Form):
+    """One Markdown document of a default KB. New docs get an id from the title."""
+
+    doc_id = forms.CharField(max_length=160, required=False, widget=forms.HiddenInput)
     title = forms.CharField(max_length=200)
-    topic = forms.CharField(max_length=80, required=False)
-    market = forms.CharField(max_length=80, required=False)
-    published_date = forms.DateField(widget=forms.DateInput(attrs={"type": "date"}))
-    source_url = forms.URLField(max_length=500, assume_scheme="https")
-    summary = forms.CharField(widget=forms.Textarea(attrs={"rows": 3}), max_length=2000)
-    implication = forms.CharField(widget=forms.Textarea(attrs={"rows": 2}), max_length=2000, required=False)
+    as_of = forms.CharField(label="As of", max_length=40, required=False)
+    source = forms.CharField(max_length=500, required=False)
+    body = forms.CharField(label="Content (Markdown)", max_length=60_000,
+                           widget=forms.Textarea(attrs={"rows": 14, "class": "mono"}))
+
+    def doc(self, kb_prefix):
+        data = {k: v for k, v in self.cleaned_data.items() if k != "DELETE"}
+        if not data.get("doc_id"):
+            slug = re.sub(r"[^a-z0-9]+", "-", data["title"].lower()).strip("-")[:60] or "doc"
+            data["doc_id"] = f"{kb_prefix}/manual-{slug}-{uuid.uuid4().hex[:6]}"
+        return data
 
 
-CardFormSet = forms.formset_factory(CardForm, extra=1, can_delete=True)
+DocFormSet = forms.formset_factory(DocForm, extra=1, can_delete=True)
 
 
 class ReviewerItemForm(forms.Form):

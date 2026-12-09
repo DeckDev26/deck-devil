@@ -1,15 +1,17 @@
 {# Read-only KB content. Needs: kb, content. #}
 {% if kb.is_public %}
-  {% for c in content.cards %}
+  {% for d in content.docs %}
     <article class="card record">
-      <p class="record-top"><span class="eyebrow accent">{{ c.card_id }}</span><span class="meta-xs">{% if c.topic %}{{ c.topic }} · {% endif %}{% if c.market %}{{ c.market }} · {% endif %}{{ c.published_date }}</span></p>
-      <h3 class="h3">{{ c.title }}</h3>
-      <p class="small">{{ c.summary }}</p>
-      {% if c.implication %}<div class="quote"><p class="human-label">IMPLICATION (INFERENCE)</p><p>{{ c.implication }}</p></div>{% endif %}
-      <p class="meta-xs"><a class="link-strong" href="{{ c.source_url }}" rel="noopener noreferrer" target="_blank">Source ↗</a></p>
+      <p class="record-top"><span class="eyebrow accent">{{ d.doc_id }}</span><span class="meta-xs">{% if d.as_of %}As of {{ d.as_of }}{% endif %}</span></p>
+      <h3 class="h3">{{ d.title }}</h3>
+      {% if d.source %}<p class="meta-xs">Source: {{ d.source|urlize }}</p>{% endif %}
+      <details class="doc-body">
+        <summary class="link-strong xs">Show content ({{ d.body|length }} characters)</summary>
+        <pre class="doc-text">{{ d.body }}</pre>
+      </details>
     </article>
   {% empty %}
-    <div class="card"><p class="muted">No cards yet. Add them with Update KB.</p></div>
+    <div class="card"><p class="muted">No documents yet. Add them with Update KB.</p></div>
   {% endfor %}
 {% elif kb.kind == 'topline' %}
   <div class="card">

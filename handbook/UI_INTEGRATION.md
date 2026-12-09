@@ -22,7 +22,7 @@ py -3.12 -m venv .venv          # or: py -V:Astral/CPython3.10.22 -m venv .venv
 .\.venv\Scripts\python.exe manage.py test reviews
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
-Open http://127.0.0.1:8000/. Upload a `.pptx` from `demo/slides/` with a business question and a reviewer; you land on the deck page. Reviews run in **demo fixture mode** by default: a fixed, clearly labeled result that tests the UI, not real AI output. Keep that label visible in your design. Open **KB** once and the four default KBs are created (Topline numbers is filled from `demo/topline.csv`).
+Open http://127.0.0.1:8000/. Upload a `.pptx` from `demo/slides/` with a business question and a reviewer; you land on the deck page. Reviews run in **demo fixture mode** by default: a fixed, clearly labeled result that tests the UI, not real AI output. Keep that label visible in your design. `migrate` imports the five default KBs from `kb-deck-devil-synthetic/` (public-source or synthetic only), so they exist on first run.
 
 Restart `runserver` after adding a new template folder: Django only scans app template folders at start-up.
 
@@ -96,15 +96,15 @@ List: `reviewers`, each with `name`, `role`, `record_count`, `decks_reviewed`, `
 Detail: `reviewer`, `form` (`name`, `role`), `records`, `kb` (their KB or empty).
 
 ### KB templates
-- `kb_list.html`: `default_kbs` (always 4, fixed order), `reviewer_kbs`, `show_archived`, `archived_count`.
-- Every `kb`: `name`, `kind` (`macro`, `shopee`, `competitor`, `topline`, `reviewer`), `get_kind_display`, `version_number`, `entry_count`, `updated_at`, `is_default`, `is_public`, `is_archived`, `archived_at`, `archive_reason`, `can_archive`, `reviewer`.
+- `kb_list.html`: `default_kbs` (always 5, fixed order: macro, shopee, content, competitor, topline), `reviewer_kbs`, `show_archived`, `archived_count`.
+- Every `kb`: `name`, `kind` (`macro`, `shopee`, `content`, `competitor`, `topline`, `reviewer`), `get_kind_display`, `version_number`, `entry_count`, `updated_at`, `is_default`, `is_public`, `is_archived`, `archived_at`, `archive_reason`, `can_archive`, `reviewer`.
 - Content (`content` in `kb_detail`/`kb_version`, rendered by `_kb_content.html`):
-  - public KBs: `content.cards` → `card_id`, `title`, `topic`, `market`, `published_date`, `source_url`, `summary`, `implication`;
+  - document KBs (`kb.is_public` is true for macro, shopee, content, competitor): `content.docs` → `doc_id`, `title`, `as_of`, `source`, `body` (Markdown; render as text, never `|safe`);
   - Topline: `content.rows` → `month`, `scope`, `metric`, `value`, `unit`;
   - reviewer: `content.items` → `origin` (`feedback`/`manual`), `text`, `presented_on`, `session_type`, `deck_title`.
 - `kb_detail.html`: `kb`, `content`, `versions` (each `number`, `get_source_display`, `change_note`, `created_at`).
 - `kb_version.html`: `kb`, `version` (`restored_from_number` too), `content`, `is_current`. The Restore form must post `expected_version` = `kb.version_number`.
-- `kb_edit.html`: `meta_form` (hidden `expected_version`, `change_note`) and `body_form`: a CSV textarea `csv_text` for Topline, otherwise a Django formset (prefix `cards` or `items`). Keep `{{ body_form.management_form }}` and every field `name` the formset renders; each form has a `DELETE` checkbox.
+- `kb_edit.html`: `meta_form` (hidden `expected_version`, `change_note`) and `body_form`: a CSV textarea `csv_text` for Topline, otherwise a Django formset (prefix `docs` or `items`). Keep `{{ body_form.management_form }}` and every field `name` the formset renders; each form has a `DELETE` checkbox.
 - `kb_archive.html`: `kb`, `form` (`typed_name`, `reason`). Default KBs have no archive page.
 
 ## 6. Hooks that `app.js` needs (keep them)

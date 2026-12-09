@@ -167,5 +167,8 @@ DECK_MAX_SLIDES = 30
 #                   checks and AI findings; needs OPENAI_API_KEY + OPENAI_MODEL)
 DECK_REVIEW_MODE = 'demo_fixture' if TESTING else os.environ.get('DECK_REVIEW_MODE', 'demo_fixture')
 
-# Synthetic top line used once to seed the "Topline numbers" KB.
+# Safe KB set (public-source or synthetic only) that seeds the 5 default KBs.
+# Never point this at kb-deck-devil/ (the team's git-ignored internal master).
+DEFAULT_KB_DIR = BASE_DIR / 'kb-deck-devil-synthetic'
+# Synthetic fixture for the Live +12% test decks (tests and services only).
 TOPLINE_CSV = BASE_DIR / 'demo' / 'topline.csv'

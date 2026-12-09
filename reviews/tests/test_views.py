@@ -305,8 +305,9 @@ class ServiceModeTests(TempUploadsMixin, TestCase):
         with mock.patch("reviews.runner.importlib.import_module", return_value=fake):
             self.upload()
         self.assertEqual(Deck.objects.get().status, Deck.Status.READY)
-        self.assertGreater(seen["topline_rows"]["n"], 0)  # seeded from demo/topline.csv
-        self.assertEqual(seen["public_sources"], [])
+        self.assertGreater(seen["topline_rows"]["n"], 0)  # seeded synthetic topline KB
+        self.assertEqual({src["library"] for src in seen["public_sources"]},
+                         {"macro", "shopee", "content", "competitor"})
         self.assertEqual(seen["reviewer_notes"], [])
 
     def test_invalid_service_result_is_rejected(self):

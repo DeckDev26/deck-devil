@@ -184,12 +184,15 @@ class KnowledgeBase(models.Model):
     class Kind(models.TextChoices):
         MACRO = "macro", "Makro ekonomi"
         SHOPEE = "shopee", "Shopee KB"
+        CONTENT = "content", "Content & Creator KB"
         COMPETITOR = "competitor", "Competitor KB"
         TOPLINE = "topline", "Topline numbers"
         REVIEWER = "reviewer", "Reviewer KB"
 
-    DEFAULT_KINDS = (Kind.MACRO, Kind.SHOPEE, Kind.COMPETITOR, Kind.TOPLINE)
-    PUBLIC_KINDS = (Kind.MACRO, Kind.SHOPEE, Kind.COMPETITOR)
+    DEFAULT_KINDS = (Kind.MACRO, Kind.SHOPEE, Kind.CONTENT, Kind.COMPETITOR, Kind.TOPLINE)
+    # Default KBs whose content is Markdown documents (sent to the AI as context).
+    DOC_KINDS = (Kind.MACRO, Kind.SHOPEE, Kind.CONTENT, Kind.COMPETITOR)
+    PUBLIC_KINDS = DOC_KINDS  # kept for older callers
 
     workspace_key = models.CharField(max_length=64, db_index=True)
     kind = models.CharField(max_length=16, choices=Kind.choices)
@@ -248,7 +251,7 @@ class KnowledgeBase(models.Model):
     @property
     def entry_count(self):
         content = self.content
-        return len(content.get("cards") or content.get("rows") or content.get("items") or [])
+        return len(content.get("docs") or content.get("rows") or content.get("items") or [])
 
 
 class KnowledgeBaseVersion(models.Model):

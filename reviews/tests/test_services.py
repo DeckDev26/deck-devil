@@ -193,15 +193,32 @@ class ContextTests(SimpleTestCase):
     def test_bounds_and_relevance(self):
         notes = [{"id": f"note-{i}", "text": "x" * 5000} for i in range(12)]
         sources = [
-            {"id": "c1", "library": "competitor", "title": "TikTok Shop Live subsidy push", "summary": "Live voucher"},
-            {"id": "c2", "library": "competitor", "title": "Unrelated grocery logistics", "summary": "warehouses"},
+            {"id": "competitor-tiktok-kb/live", "library": "competitor", "title": "Live subsidy",
+             "text": "## Live specials\nLive voucher subsidy rules.\n\n## Fees\nUnrelated fee table."},
+            {"id": "competitor-tiktok-kb/grocery", "library": "competitor", "title": "Grocery",
+             "text": "## Warehouses\nCold chain logistics only."},
+            {"id": "content-creator-kb/05_review_checklist", "library": "content", "title": "Checklist",
+             "text": "## Checks\nBaseline and cannibalisation."},
         ]
         ctx = select_context(business_question="Should we scale the Live subsidy?",
-                             slides=[{"title": "Live", "text": "voucher Live"}],
+                             slides=[{"title": "Live", "text": "voucher Live", "tables": []}],
                              reviewer_notes=notes, public_sources=sources)
         self.assertEqual(len(ctx["reviewer_notes"]), 8)
         self.assertEqual(len(ctx["reviewer_notes"][0]["text"]), 1200)
-        self.assertEqual([s["id"] for s in ctx["public_sources"]], ["c1"])
+        ids = [s["id"] for s in ctx["public_sources"]]
+        self.assertEqual(ids, ["content-creator-kb/05_review_checklist", "competitor-tiktok-kb/live"])
+        self.assertEqual(ctx["public_sources"][0]["kind"], "guide")
+        self.assertIn("Live voucher", ctx["public_sources"][1]["text"])
+
+    def test_long_docs_are_trimmed_to_best_sections(self):
+        body = "\n\n".join(f"## Section {i}\n" + ("filler " * 200) for i in range(6))
+        body += "\n\n## MCN growth\nMCN creators cohort growth baseline."
+        ctx = select_context(business_question="MCN creators growth", slides=[],
+                             reviewer_notes=[], public_sources=[
+                                 {"id": "content-creator-kb/02", "library": "content", "title": "MCN", "text": body}])
+        text = ctx["public_sources"][0]["text"]
+        self.assertIn("MCN growth", text)
+        self.assertLessEqual(len(text), 2502)
 
 
 class ReviewTests(DeckBuilder, SimpleTestCase):

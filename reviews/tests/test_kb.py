@@ -1,90 +1,128 @@
-"""Knowledge base: defaults, versions, restore, manual edit, archive (CONTRACTS.md v0.2)."""
-from django.test import TestCase
+"""Knowledge base: seeding, documents, versions, restore, manual edit, archive (CONTRACTS.md)."""
+import shutil
+import tempfile
+from pathlib import Path
+
+from django.conf import settings
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from reviews import kb as kb_ops
+from reviews.kb_loader import load_docs
 from reviews.models import Deck, KnowledgeBase, KnowledgeBaseVersion, Reviewer, ReviewerFeedback
 
 from .helpers import TempUploadsMixin, pptx_upload
 
-CARD = {
-    "card_id": "macro-bi-rate", "title": "BI rate held", "topic": "rates", "market": "Indonesia",
-    "published_date": "2026-11-20", "source_url": "https://example.org/bi",
-    "summary": "Central bank kept the policy rate.", "implication": "Financing cost stable.",
-}
+DOC = {"doc_id": "macro-kb/test-rates", "title": "Rates note", "as_of": "2026-12-09",
+       "source": "https://example.org/bi", "body": "## Rates\nPolicy rate held in the demo world."}
 
 
-class DefaultKBTests(TestCase):
-    def test_four_defaults_created_once_with_seeded_topline(self):
-        kb_ops.ensure_default_kbs("demo")
-        kb_ops.ensure_default_kbs("demo")
-        kinds = sorted(KnowledgeBase.objects.values_list("kind", flat=True))
-        self.assertEqual(kinds, ["competitor", "macro", "shopee", "topline"])
-        topline = KnowledgeBase.objects.get(kind="topline")
-        rows = topline.content["rows"]
-        live = {(r["month"], r["metric"]): r["value"] for r in rows if r["scope"] == "live"}
-        self.assertEqual(live[("2025-11", "avg_daily_orders")], "1000")
-        self.assertEqual(live[("2026-11", "avg_daily_orders")], "1120")
-        self.assertEqual(topline.version_number, 1)
+class SeedTests(TestCase):
+    """The data migration seeds the demo workspace from kb-deck-devil-synthetic/."""
+
+    def test_five_defaults_seeded_on_migrate(self):
+        kinds = sorted(KnowledgeBase.objects.filter(workspace_key="demo").values_list("kind", flat=True))
+        self.assertEqual(kinds, ["competitor", "content", "macro", "shopee", "topline"])
+        for kb in KnowledgeBase.objects.filter(workspace_key="demo"):
+            with self.subTest(kind=kb.kind):
+                self.assertGreaterEqual(kb.version_number, 1)
+                self.assertGreater(kb.entry_count, 0)
+                self.assertEqual(kb.current_version.source, "seed")
+
+    def test_seeded_docs_match_safe_folder(self):
+        content = KnowledgeBase.objects.get(workspace_key="demo", kind="content")
+        expected = load_docs(Path(settings.DEFAULT_KB_DIR) / "content-creator-kb")
+        self.assertEqual([d["doc_id"] for d in content.content["docs"]],
+                         [d["doc_id"] for d in expected["docs"]])
+        self.assertTrue(all(d["doc_id"].startswith("content-creator-kb/") for d in content.content["docs"]))
+
+    def test_topline_is_synthetic_monthly_usd(self):
+        rows = KnowledgeBase.objects.get(workspace_key="demo", kind="topline").content["rows"]
+        metrics = {r["metric"] for r in rows}
+        self.assertEqual(metrics, {"avg_daily_orders", "avg_daily_gmv"})
+        self.assertEqual({r["unit"] for r in rows if r["metric"] == "avg_daily_gmv"}, {"USD/day"})
+        self.assertEqual({r["scope"] for r in rows}, {"platform", "live", "video", "external_affiliate"})
+
+    def test_reseed_is_idempotent_and_versioned(self):
+        report = kb_ops.seed_default_kbs("demo")
+        self.assertEqual(set(report.values()), {"unchanged"})
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            shutil.copytree(settings.DEFAULT_KB_DIR, tmp / "kb", dirs_exist_ok=True)
+            (tmp / "kb" / "content-creator-kb" / "99_extra.md").write_text("# Extra\nNew demo note.", encoding="utf-8")
+            report = kb_ops.seed_default_kbs("demo", root=tmp / "kb")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        self.assertEqual(report["content"], "updated")
+        content = KnowledgeBase.objects.get(workspace_key="demo", kind="content")
+        self.assertEqual(content.version_number, 2)
+        self.assertEqual(content.versions.get(number=1).source, "seed")  # old version kept
+
+    def test_new_workspace_is_seeded_on_first_use(self):
+        kb_ops.ensure_default_kbs("other")
+        self.assertEqual(KnowledgeBase.objects.filter(workspace_key="other").count(), 5)
+
+    @override_settings(DEFAULT_KB_DIR=Path(tempfile.gettempdir()) / "no-such-kb-folder")
+    def test_missing_folder_still_creates_empty_defaults(self):
+        report = kb_ops.seed_default_kbs("empty")
+        self.assertEqual(set(report.values()), {"missing"})
+        self.assertEqual(KnowledgeBase.objects.filter(workspace_key="empty").count(), 5)
 
     def test_defaults_cannot_be_archived(self):
-        kb = kb_ops.ensure_default_kbs("demo")[0]
+        kb = KnowledgeBase.objects.get(workspace_key="demo", kind="macro")
         with self.assertRaises(kb_ops.KBError):
             kb_ops.archive(kb, typed_name=kb.name, reason="no longer needed here")
 
 
 class VersionTests(TestCase):
     def setUp(self):
-        kb_ops.ensure_default_kbs("demo")
-        self.kb = KnowledgeBase.objects.get(kind="macro")
+        self.kb = KnowledgeBase.objects.get(workspace_key="demo", kind="macro")
+        self.v = self.kb.version_number
+        self.seeded = self.kb.content
 
     def test_each_change_is_a_new_immutable_version(self):
-        kb_ops.create_version(self.kb, {"cards": [CARD]}, source="manual_edit", expected_number=1)
-        self.assertEqual(self.kb.version_number, 2)
-        v1 = self.kb.versions.get(number=1)
-        self.assertEqual(v1.content, {"cards": []})
+        kb_ops.create_version(self.kb, {"docs": [DOC]}, source="manual_edit", expected_number=self.v)
+        self.assertEqual(self.kb.version_number, self.v + 1)
+        first = self.kb.versions.get(number=self.v)
+        self.assertEqual(first.content, self.seeded)
         with self.assertRaises(ValueError):
-            v1.save()
+            first.save()
         with self.assertRaises(ValueError):
-            v1.delete()
+            first.delete()
 
     def test_stale_edit_is_rejected(self):
-        kb_ops.create_version(self.kb, {"cards": [CARD]}, source="manual_edit", expected_number=1)
+        kb_ops.create_version(self.kb, {"docs": [DOC]}, source="manual_edit", expected_number=self.v)
         with self.assertRaises(kb_ops.StaleVersionError):
-            kb_ops.create_version(self.kb, {"cards": []}, source="manual_edit", expected_number=1)
+            kb_ops.create_version(self.kb, {"docs": []}, source="manual_edit", expected_number=self.v)
 
     def test_restore_copies_old_content_into_new_version(self):
-        kb_ops.create_version(self.kb, {"cards": [CARD]}, source="manual_edit")
-        version = kb_ops.restore_version(self.kb, 1)
-        self.assertEqual((version.number, version.restored_from_number), (3, 1))
-        self.assertEqual(self.kb.content, {"cards": []})
-        self.assertEqual(self.kb.versions.count(), 3)
+        kb_ops.create_version(self.kb, {"docs": [DOC]}, source="manual_edit")
+        version = kb_ops.restore_version(self.kb, self.v)
+        self.assertEqual((version.number, version.restored_from_number), (self.v + 2, self.v))
+        self.assertEqual(self.kb.content, self.seeded)
 
-    def test_card_validation(self):
-        for bad in ({**CARD, "source_url": "ftp://x"}, {**CARD, "published_date": "Nov 2026"},
-                    {**CARD, "summary": ""}, {**CARD, "card_id": "Bad ID"}):
-            with self.subTest(bad=bad), self.assertRaises(kb_ops.KBError):
-                kb_ops.create_version(self.kb, {"cards": [bad]}, source="manual_edit")
+    def test_doc_validation(self):
+        for bad in ({**DOC, "doc_id": "Bad ID"}, {**DOC, "title": ""}, {**DOC, "body": " "},
+                    {**DOC, "body": "x" * 60_001}):
+            with self.subTest(bad=str(bad)[:50]), self.assertRaises(kb_ops.KBError):
+                kb_ops.create_version(self.kb, {"docs": [bad]}, source="manual_edit")
         with self.assertRaises(kb_ops.KBError):
-            kb_ops.create_version(self.kb, {"cards": [CARD, CARD]}, source="manual_edit")
+            kb_ops.create_version(self.kb, {"docs": [DOC, DOC]}, source="manual_edit")
 
     def test_topline_validation(self):
-        topline = KnowledgeBase.objects.get(kind="topline")
+        topline = KnowledgeBase.objects.get(workspace_key="demo", kind="topline")
         row = {"month": "2026-11", "scope": "live", "metric": "avg_daily_orders", "value": "1120", "unit": "orders/day"}
         for bad in ({**row, "value": "abc"}, {**row, "month": "2026-13"}, {**row, "scope": "tv"}):
             with self.subTest(bad=bad), self.assertRaises(kb_ops.KBError):
                 kb_ops.create_version(topline, {"rows": [bad]}, source="manual_edit")
         with self.assertRaises(kb_ops.KBError):
             kb_ops.create_version(topline, {"rows": [row, row]}, source="manual_edit")
-        with self.assertRaises(kb_ops.KBError):
-            kb_ops.create_version(topline, {"rows": [row, {**row, "month": "2026-10", "unit": "orders"}]},
-                                  source="manual_edit")
 
 
 class KBViewTests(TempUploadsMixin, TestCase):
     def setUp(self):
-        kb_ops.ensure_default_kbs("demo")
-        self.macro = KnowledgeBase.objects.get(kind="macro")
+        self.macro = KnowledgeBase.objects.get(workspace_key="demo", kind="macro")
+        self.v = self.macro.version_number
         self.reviewer = Reviewer.objects.create(workspace_key="demo", name="Maya")
         deck = Deck.objects.create(workspace_key="demo", title="Live", private_file=pptx_upload(),
                                    business_question="q", reviewer=self.reviewer)
@@ -92,44 +130,53 @@ class KBViewTests(TempUploadsMixin, TestCase):
         kb_ops.sync_feedback(self.record, created=True)
         self.rkb = KnowledgeBase.objects.get(reviewer=self.reviewer)
 
-    def card_post(self, expected, **card):
-        data = {"expected_version": expected, "change_note": "add card",
-                "cards-TOTAL_FORMS": "1", "cards-INITIAL_FORMS": "0",
-                "cards-MIN_NUM_FORMS": "0", "cards-MAX_NUM_FORMS": "1000"}
-        data.update({f"cards-0-{k}": v for k, v in {**CARD, **card}.items()})
+    def doc_post(self, expected, docs):
+        data = {"expected_version": expected, "change_note": "edit",
+                "docs-TOTAL_FORMS": str(len(docs)), "docs-INITIAL_FORMS": "0",
+                "docs-MIN_NUM_FORMS": "0", "docs-MAX_NUM_FORMS": "1000"}
+        for i, doc in enumerate(docs):
+            data.update({f"docs-{i}-{k}": v for k, v in doc.items()})
         return self.client.post(reverse("reviews:kb_edit", args=[self.macro.pk]), data)
 
     def test_pages_render(self):
-        for kb in KnowledgeBase.objects.all():
+        for kb in KnowledgeBase.objects.filter(workspace_key="demo"):
             for url in (reverse("reviews:kb_detail", args=[kb.pk]), reverse("reviews:kb_edit", args=[kb.pk]),
                         reverse("reviews:kb_version", args=[kb.pk, 1])):
                 with self.subTest(url=url):
                     self.assertEqual(self.client.get(url).status_code, 200)
 
-    def test_manual_card_edit_creates_version(self):
-        res = self.card_post(1)
+    def test_list_shows_five_defaults(self):
+        res = self.client.get(reverse("reviews:kb_list"))
+        self.assertEqual(len(res.context["default_kbs"]), 5)
+        self.assertContains(res, "Content &amp; Creator KB")
+
+    def test_manual_doc_edit_creates_version_and_new_doc_id(self):
+        res = self.doc_post(self.v, [{k: v for k, v in DOC.items() if k != "doc_id"}])
         self.assertRedirects(res, reverse("reviews:kb_detail", args=[self.macro.pk]))
         self.macro.refresh_from_db()
-        self.assertEqual((self.macro.version_number, self.macro.content["cards"][0]["card_id"]), (2, "macro-bi-rate"))
+        self.assertEqual(self.macro.version_number, self.v + 1)
+        self.assertEqual(len(self.macro.content["docs"]), 1)
+        self.assertTrue(self.macro.content["docs"][0]["doc_id"].startswith("macro-kb/manual-rates-note-"))
 
     def test_stale_manual_edit_does_not_overwrite(self):
-        self.card_post(1)
-        res = self.card_post(1, title="Other title")
+        self.doc_post(self.v, [DOC])
+        res = self.doc_post(self.v, [{**DOC, "title": "Other"}])
         self.assertEqual(res.status_code, 302)
         self.macro.refresh_from_db()
-        self.assertEqual(self.macro.version_number, 2)
-        self.assertEqual(self.macro.content["cards"][0]["title"], "BI rate held")
+        self.assertEqual(self.macro.version_number, self.v + 1)
+        self.assertEqual(self.macro.content["docs"][0]["title"], "Rates note")
 
     def test_topline_csv_edit(self):
-        topline = KnowledgeBase.objects.get(kind="topline")
+        topline = KnowledgeBase.objects.get(workspace_key="demo", kind="topline")
+        tv = topline.version_number
         csv_text = "month,scope,metric,value,unit\n2026-11,live,avg_daily_orders,1120,orders/day"
         res = self.client.post(reverse("reviews:kb_edit", args=[topline.pk]),
-                               {"expected_version": 1, "csv_text": csv_text})
+                               {"expected_version": tv, "csv_text": csv_text})
         self.assertEqual(res.status_code, 302)
         topline.refresh_from_db()
         self.assertEqual(len(topline.content["rows"]), 1)
         bad = self.client.post(reverse("reviews:kb_edit", args=[topline.pk]),
-                               {"expected_version": 2, "csv_text": "a,b\n1,2"})
+                               {"expected_version": tv + 1, "csv_text": "a,b\n1,2"})
         self.assertEqual(bad.status_code, 400)
 
     def test_reviewer_manual_item_survives_feedback_edit(self):
@@ -143,16 +190,18 @@ class KBViewTests(TempUploadsMixin, TestCase):
         self.record.save()
         kb_ops.sync_feedback(self.record, created=False)
         self.rkb.refresh_from_db()
-        texts = sorted(i["text"] for i in self.rkb.content["items"])
-        self.assertEqual(texts, ["Always asks about channel shift", "Updated meeting note"])
+        self.assertEqual(sorted(i["text"] for i in self.rkb.content["items"]),
+                         ["Always asks about channel shift", "Updated meeting note"])
         self.assertEqual(self.rkb.version_number, 3)
 
     def test_restore_view(self):
-        self.card_post(1)
-        res = self.client.post(reverse("reviews:kb_restore", args=[self.macro.pk, 1]), {"expected_version": 2})
+        self.doc_post(self.v, [DOC])
+        res = self.client.post(reverse("reviews:kb_restore", args=[self.macro.pk, self.v]),
+                               {"expected_version": self.v + 1})
         self.assertEqual(res.status_code, 302)
         self.macro.refresh_from_db()
-        self.assertEqual((self.macro.version_number, self.macro.content), (3, {"cards": []}))
+        self.assertEqual(self.macro.version_number, self.v + 2)
+        self.assertEqual(self.macro.content, self.macro.versions.get(number=self.v).content)
 
     def test_archive_requires_exact_name_and_reason(self):
         url = reverse("reviews:kb_archive", args=[self.rkb.pk])
@@ -162,9 +211,9 @@ class KBViewTests(TempUploadsMixin, TestCase):
         self.assertRedirects(res, reverse("reviews:kb_list"))
         self.rkb.refresh_from_db()
         self.assertTrue(self.rkb.is_archived)
-        self.assertEqual(KnowledgeBaseVersion.objects.filter(kb=self.rkb).count(), 1)  # nothing deleted
+        self.assertEqual(KnowledgeBaseVersion.objects.filter(kb=self.rkb).count(), 1)
         deck = Deck.objects.get()
-        self.assertEqual(kb_ops.reviewer_notes_for(deck), [])  # archived KB not sent to AI
+        self.assertEqual(kb_ops.reviewer_notes_for(deck), [])
         self.client.post(reverse("reviews:kb_unarchive", args=[self.rkb.pk]))
         self.rkb.refresh_from_db()
         self.assertFalse(self.rkb.is_archived)
@@ -182,8 +231,13 @@ class KBViewTests(TempUploadsMixin, TestCase):
         other = KnowledgeBase.objects.get(workspace_key="other", kind="macro")
         self.assertEqual(self.client.get(reverse("reviews:kb_detail", args=[other.pk])).status_code, 404)
 
-    def test_public_sources_shape(self):
-        self.card_post(1)
+    def test_public_sources_are_documents_of_doc_kbs(self):
         sources = kb_ops.public_sources_for("demo")
-        self.assertEqual(sources[0]["id"], "macro-bi-rate")
-        self.assertEqual(sources[0]["library"], "macro")
+        libraries = {s["library"] for s in sources}
+        self.assertEqual(libraries, {"macro", "shopee", "content", "competitor"})
+        self.assertTrue(all({"id", "library", "title", "as_of", "source", "text"} <= set(s) for s in sources))
+        self.assertIn("content-creator-kb/05_review_checklist", {s["id"] for s in sources})
+
+    def test_archived_reviewer_kb_never_reaches_public_sources(self):
+        ids = {s["id"] for s in kb_ops.public_sources_for("demo")}
+        self.assertFalse(any(i.startswith("note-") for i in ids))

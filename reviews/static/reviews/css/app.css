@@ -259,3 +259,6 @@ button, input, textarea { font: inherit; color: inherit; }
   width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
 .bullets { list-style: disc; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 .guide:hover { border-color: var(--tint-2); }
+.doc-text { white-space: pre-wrap; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px;
+  background: var(--bg); border-radius: 6px; padding: 12px; max-height: 420px; overflow: auto; margin-top: 8px; }
+.kb-form textarea.mono { min-height: 280px; }

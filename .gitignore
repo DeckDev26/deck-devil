@@ -15,6 +15,10 @@ media/
 uploads/
 private_uploads/
 
+# Master KB from the team: contains internal, non-public data. Never commit.
+# Use the generated kb-deck-devil-dummy/ (numbers shifted ±20%) instead.
+kb-deck-devil/
+
 # Editor / OS
 .vscode/
 .idea/

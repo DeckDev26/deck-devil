@@ -1,0 +1,1106 @@
+L1_category,L2_category,L3_category,cluster_L1,cluster_L2,dynamic_commission_before_18May,dynamic_commission_from_18May,platform_commission_default_marketplace,platform_commission_default_mall,mkt_final_lt3pct_noGX_gmvmax_order,mkt_final_lt3pct_GX_nongmvmax_order,mkt_final_lt3pct_GX_gmvmax_order,mkt_final_ge3pct_noGX_all,mkt_final_ge3pct_GX_all,mall_final_lt3pct_noGX_gmvmax_order,mall_final_lt3pct_GX_nongmvmax_order,mall_final_lt3pct_GX_gmvmax_order,mall_final_ge3pct_noGX_all,mall_final_ge3pct_GX_all
+Phones & Electronics,Phones & Tablets,,Automotive & Electronics,Handphone (Devices),4.0,3.0,4.75,3.0,4.44,3.14,2.84,2.53,1.95,2.69,1.39,1.09,0.78,0.2
+Muslim Fashion,Women's Islamic Clothing,Shirts & Blouses,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.53,7.28,6.56,5.89,5.18,10.23,8.98,8.26,7.59,6.88
+Muslim Fashion,Women's Islamic Clothing,Clothing Sets,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.54,7.22,6.51,5.83,5.11,10.24,8.92,8.21,7.53,6.81
+Muslim Fashion,Women's Islamic Clothing,Dresses,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.54,7.24,6.53,5.85,5.13,10.24,8.94,8.23,7.55,6.83
+Muslim Fashion,Women's Islamic Clothing,Gamis,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.54,7.21,6.5,5.82,5.09,10.24,8.91,8.2,7.52,6.79
+Muslim Fashion,Women's Islamic Clothing,Abayas,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.54,7.24,6.53,5.85,5.14,10.24,8.94,8.23,7.55,6.84
+Muslim Fashion,Women's Islamic Clothing,Tunics,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.54,7.22,6.51,5.83,5.11,10.24,8.92,8.21,7.53,6.81
+Muslim Fashion,Women's Islamic Clothing,Skirts,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.56,7.1,6.41,5.7,4.93,10.26,8.8,8.11,7.4,6.63
+Beauty & Personal Care,Makeup,,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.57,7.02,6.34,5.61,4.81,10.27,8.72,8.04,7.31,6.51
+Muslim Fashion,Women's Islamic Clothing,Kaftans,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.56,7.11,6.42,5.71,4.95,10.26,8.81,8.12,7.41,6.65
+Muslim Fashion,Women's Islamic Clothing,Jumpsuits,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.58,6.95,6.28,5.54,4.72,10.28,8.65,7.98,7.24,6.42
+Muslim Fashion,Women's Islamic Clothing,Family Clothing Sets,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.53,7.32,6.6,5.94,5.25,10.23,9.02,8.3,7.64,6.95
+Muslim Fashion,Women's Islamic Clothing,Robes,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.56,7.1,6.41,5.7,4.93,10.26,8.8,8.11,7.4,6.63
+Jewelry Accessories & Derivatives,Gold,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.44,3.05,2.74,2.43,1.82,3.39,2.0,1.69,1.38,0.77
+Muslim Fashion,Women's Islamic Clothing,Leggings,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.5,7.5,6.75,6.12,5.5,10.2,9.2,8.45,7.82,7.2
+Muslim Fashion,Women's Islamic Clothing,Turtlenecks & Inners,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.5,7.5,6.75,6.12,5.5,10.2,9.2,8.45,7.82,7.2
+Shoes,Women's Shoes,,Fashion,Shoes,5.0,8.0,10.0,11.7,8.74,7.64,6.38,5.47,4.63,10.44,9.34,8.08,7.17,6.33
+Luggage & Bags,Women's Bags,,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.69,7.95,6.64,5.8,5.07,10.39,9.65,8.34,7.5,6.77
+Menswear & Underwear,Men's Tops,,Fashion,Menswear & Underwear,5.0,8.0,9.25,10.95,8.58,6.95,6.28,5.54,4.72,10.28,8.65,7.98,7.24,6.42
+Health,Food Supplements,Wellness Supplements,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Beauty & Personal Care,Bath & Body Care,Body Creams & Lotions,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.57,7.0,6.32,5.59,4.78,10.27,8.7,8.02,7.29,6.48
+Beauty & Personal Care,Haircare & Styling,,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.56,7.08,6.39,5.67,4.9,10.26,8.78,8.09,7.37,6.6
+Shoes,Men's Shoes,,Fashion,Shoes,5.0,8.0,10.0,11.7,8.74,7.65,6.39,5.49,4.65,10.44,9.35,8.09,7.19,6.35
+Home Supplies,Home Care Supplies,,FMCG,Home Care Essentials,6.0,8.0,9.5,12.2,8.11,8.01,6.62,5.9,5.37,10.81,10.71,9.32,8.6,8.07
+Phones & Electronics,Audio & Video,Earphones & Headphones,Automotive & Electronics,Audio & Camera,4.0,3.0,7.75,9.2,7.63,7.57,7.45,7.38,7.25,9.08,9.02,8.9,8.82,8.7
+Health,Food Supplements,Beauty Supplement,FMCG,Health,4.0,6.5,9.5,8.2,8.16,7.71,6.37,5.59,4.95,6.86,6.41,5.07,4.29,3.65
+Beauty & Personal Care,Bath & Body Care,Body Wash & Soap,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.12,6.42,5.71,4.95,10.25,8.82,8.12,7.41,6.65
+Food & Beverages,Drinks,,FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.25,7.02,5.77,4.84,3.96,10.45,9.22,7.97,7.04,6.16
+Kitchenware,Drinkware,,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Kids' Fashion,Kids' Fashion Accessories,Bags & Luggage,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.76,7.47,6.23,5.29,4.39,10.46,9.17,7.93,6.99,6.09
+Kids' Fashion,Kids' Fashion Accessories,Kids' Hats,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.8,7.2,6.0,5.0,4.0,10.5,8.9,7.7,6.7,5.7
+Kids' Fashion,Kids' Fashion Accessories,Hair Accessories,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.78,7.35,6.13,5.16,4.21,10.48,9.05,7.83,6.86,5.91
+Womenswear & Underwear,Women's Underwear,,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.54,7.24,6.52,5.84,5.12,10.24,8.94,8.22,7.54,6.82
+Kids' Fashion,Kids' Fashion Accessories,Watches,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.78,7.32,6.1,5.12,4.16,10.48,9.02,7.8,6.82,5.86
+Kids' Fashion,Kids' Fashion Accessories,Eyewear,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.79,7.28,6.07,5.08,4.11,10.49,8.98,7.77,6.78,5.81
+Kids' Fashion,Kids' Fashion Accessories,Gloves,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.88,6.62,5.5,4.38,3.17,10.58,8.32,7.2,6.08,4.87
+Beauty & Personal Care,Perfume,Women's Perfume,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Kids' Fashion,Kids' Fashion Accessories,Kids' Scarves & Shawls,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.75,7.55,6.3,5.37,4.5,10.45,9.25,8.0,7.07,6.2
+Kids' Fashion,Kids' Fashion Accessories,Face Masks,FMCG,Kids' Fashion,4.0,7.5,9.25,10.95,8.6,6.8,6.15,5.38,4.5,10.3,8.5,7.85,7.08,6.2
+Kids' Fashion,Kids' Fashion Accessories,Earmuffs,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.85,6.87,5.72,4.65,3.53,10.55,8.57,7.42,6.35,5.23
+Kids' Fashion,Kids' Fashion Accessories,Belts,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.77,7.43,6.19,5.24,4.32,10.47,9.13,7.89,6.94,6.02
+Menswear & Underwear,Men's Bottoms,,Fashion,Menswear & Underwear,5.0,8.0,9.25,10.95,8.59,6.89,6.23,5.48,4.63,10.29,8.59,7.93,7.18,6.33
+Beauty & Personal Care,Personal Care Appliances,,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.7,7.9,6.6,5.75,5.0,7.9,7.1,5.8,4.95,4.2
+Automotive & Motorcycle,Auto Replacement Parts,Windshield Wipers & Washers,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.66,8.24,7.75,7.5,11.78,11.36,10.94,10.45,10.2
+Automotive & Motorcycle,Auto Replacement Parts,"Wheels, Rims & Accessories",Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.41,8.14,7.88,7.62,11.18,10.61,10.34,10.07,9.82
+Automotive & Motorcycle,Auto Replacement Parts,Tires & Accessories,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Automotive & Motorcycle,Auto Replacement Parts,"Shocks, Struts & Suspension",Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Automotive & Motorcycle,Auto Replacement Parts,"Radiators, Engine Cooling & Climate Control",Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.41,8.14,7.88,7.62,11.18,10.61,10.34,10.07,9.82
+Automotive & Motorcycle,Auto Replacement Parts,Ignition,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Automotive & Motorcycle,Auto Replacement Parts,Fuel System,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.56,8.13,7.66,7.38,11.78,11.26,10.83,10.36,10.08
+Automotive & Motorcycle,Auto Replacement Parts,Exhaust & Emissions,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.07,8.28,7.85,7.41,7.05,11.77,10.98,10.55,10.11,9.75
+Automotive & Motorcycle,Auto Replacement Parts,Engine Parts,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.66,8.24,7.75,7.5,11.78,11.36,10.94,10.45,10.2
+Automotive & Motorcycle,Auto Replacement Parts,"Drivetrain, Transmission & Clutches",Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.66,8.24,7.75,7.5,11.78,11.36,10.94,10.45,10.2
+Automotive & Motorcycle,Auto Replacement Parts,Brake System,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Automotive & Motorcycle,Auto Replacement Parts,"Body, Frame & Bumpers",Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.66,8.24,7.75,7.5,11.78,11.36,10.94,10.45,10.2
+Automotive & Motorcycle,Auto Replacement Parts,"Belts, Hoses & Pulleys",Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.66,8.24,7.75,7.5,11.78,11.36,10.94,10.45,10.2
+Automotive & Motorcycle,Auto Replacement Parts,Bearing & Seals,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Automotive & Motorcycle,Auto Replacement Parts,Batteries & Accessories,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.66,8.24,7.75,7.5,11.78,11.36,10.94,10.45,10.2
+Automotive & Motorcycle,Motorcycle Parts,Mirrors & Accessories,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.97,8.16,7.88,7.65,7.32,11.17,10.36,10.08,9.85,9.52
+Automotive & Motorcycle,Motorcycle Parts,Lighting,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.97,8.04,7.76,7.54,7.18,11.17,10.24,9.96,9.74,9.38
+Automotive & Motorcycle,Motorcycle Parts,"Wheels, Rims & Accessories",Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,8.75,8.96,7.51,7.21,7.07,6.55,8.46,7.01,6.71,6.57,6.05
+Automotive & Motorcycle,Motorcycle Parts,Tires & Accessories,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.4,8.03,7.61,7.36,11.58,11.1,10.73,10.31,10.06
+Automotive & Motorcycle,Motorcycle Parts,Sparkplug,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.39,8.12,7.86,7.6,11.18,10.59,10.32,10.06,9.8
+Automotive & Motorcycle,Motorcycle Parts,"Shocks, Struts & Suspension",Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.87,8.1,7.72,7.35,7.01,11.57,10.8,10.42,10.05,9.71
+Automotive & Motorcycle,Motorcycle Parts,Motorcycle Oil,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.66,8.24,7.75,7.5,11.78,11.36,10.94,10.45,10.2
+Automotive & Motorcycle,Motorcycle Parts,Motorcycle Filters,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.29,8.02,7.77,7.49,11.18,10.49,10.22,9.97,9.69
+Automotive & Motorcycle,Motorcycle Parts,Motorcycle Antifreeze & Lubricant,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.66,8.24,7.75,7.5,11.78,11.36,10.94,10.45,10.2
+Automotive & Motorcycle,Motorcycle Parts,Horns & Accessories,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.97,8.03,7.75,7.53,7.17,11.17,10.23,9.95,9.73,9.37
+Automotive & Motorcycle,Motorcycle Parts,Frames & Fittings,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.87,7.95,7.57,7.21,6.83,11.57,10.65,10.27,9.91,9.53
+Automotive & Motorcycle,Motorcycle Parts,Exhaust & Emissions,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.87,7.96,7.58,7.22,6.84,11.57,10.66,10.28,9.92,9.54
+Automotive & Motorcycle,Motorcycle Parts,"Drivetrain, Transmission & Clutches",Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Automotive & Motorcycle,Motorcycle Parts,Cables & Tubes,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.26,7.99,7.74,7.45,11.18,10.46,10.19,9.94,9.65
+Automotive & Motorcycle,Motorcycle Parts,Brake System,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.37,7.99,7.59,7.32,11.58,11.07,10.69,10.29,10.02
+Automotive & Motorcycle,Motorcycle Parts,Batteries & Accessories,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Baby & Maternity,Baby Care & Health,Diapers,FMCG,Mom & Babies,4.0,7.0,9.5,8.2,8.2,7.4,6.1,5.25,4.5,6.9,6.1,4.8,3.95,3.2
+Womenswear & Underwear,Women's Tops,,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.55,7.15,6.45,5.75,5.01,10.25,8.85,8.15,7.45,6.71
+Sports & Outdoor,Sport & Outdoor Clothing,,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.49,9.38,7.87,7.34,7.12,10.69,11.58,10.07,9.54,9.32
+Beauty & Personal Care,Perfume,Unisex Perfume,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.14,6.44,5.74,4.99,10.25,8.84,8.14,7.44,6.69
+Sports & Outdoor,Sports Footwear,,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Textiles & Soft Furnishings,Fabrics & Sewing Supplies,Sewing Accessories & Haberdashery,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,9.2,8.72,7.75,6.48,5.59,4.79,7.92,6.95,5.68,4.79,3.99
+Textiles & Soft Furnishings,Fabrics & Sewing Supplies,Textiles & Fabrics,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,9.5,9.2,8.23,7.22,5.95,5.06,4.25,7.93,6.92,5.65,4.76,3.95
+Textiles & Soft Furnishings,Fabrics & Sewing Supplies,Sewing Tool Kits,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,7.5,5.2,6.2,5.4,4.1,3.25,2.5,3.9,3.1,1.8,0.95,0.2
+Textiles & Soft Furnishings,Fabrics & Sewing Supplies,Sewing Machines,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,7.5,6.95,6.4,5.4,4.3,3.5,2.75,5.85,4.85,3.75,2.95,2.2
+Textiles & Soft Furnishings,Fabrics & Sewing Supplies,Thread,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,9.2,8.73,7.71,6.44,5.55,4.73,7.93,6.91,5.64,4.75,3.93
+Textiles & Soft Furnishings,Fabrics & Sewing Supplies,Sewing Craft Kits,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,9.2,8.75,7.55,6.3,5.37,4.5,7.95,6.75,5.5,4.57,3.7
+Textiles & Soft Furnishings,Fabrics & Sewing Supplies,Needles,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,9.2,8.79,7.3,6.08,5.1,4.14,7.99,6.5,5.28,4.3,3.34
+Beauty & Personal Care,Men's Care,,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.13,6.43,5.72,4.97,10.25,8.83,8.13,7.42,6.67
+Computers & Office Equipment,"Desktop Computers, Laptops & Tablets",,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Beauty & Personal Care,Nasal & Oral Care,,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.73,7.72,6.45,5.56,4.74,7.93,6.92,5.65,4.76,3.94
+Textiles & Soft Furnishings,Household Textiles,,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,12.2,8.72,7.75,6.47,5.59,4.78,10.92,9.95,8.67,7.79,6.98
+Womenswear & Underwear,Women's Bottoms,,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.55,7.13,6.43,5.73,4.97,10.25,8.83,8.13,7.43,6.67
+Home Supplies,Home Organizers,,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.65,8.27,6.92,6.15,5.53,10.85,10.47,9.12,8.35,7.73
+Luggage & Bags,Functional Bags,,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.65,8.22,6.87,6.09,5.45,10.35,9.92,8.57,7.79,7.15
+Phones & Electronics,Phone Accessories,"Cables, Chargers & Adapters",Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Fashion Accessories,Watches & Accessories,,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.64,8.34,6.98,6.23,5.63,10.34,10.04,8.68,7.93,7.33
+Luggage & Bags,Men's Bags,,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.66,8.2,6.86,6.07,5.43,10.36,9.9,8.56,7.77,7.13
+Automotive & Motorcycle,Car Washing & Maintenance,,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.41,8.14,7.88,7.62,11.18,10.61,10.34,10.07,9.82
+Household Appliances,Home Appliances,Vacuum Cleaners & Sweeping Robots,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Computers & Office Equipment,Desktop & Laptop Components,Sound Cards,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.66,4.62,4.54,4.34,4.23,2.91,2.87,2.79,2.59,2.48
+Computers & Office Equipment,Desktop & Laptop Components,Power Supply Units,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Desktop & Laptop Components,Monitors,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Desktop & Laptop Components,Fans & Heatsinks,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Desktop & Laptop Components,UPS & Stabilizers,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Desktop & Laptop Components,RAM,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Desktop & Laptop Components,Processors,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Desktop & Laptop Components,PC Cases,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Desktop & Laptop Components,Optical Drives,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Desktop & Laptop Components,Motherboards,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Desktop & Laptop Components,Graphics Cards,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Health,Food Supplements,Fitness Supplements,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Computers & Office Equipment,Computer Accessories,Laptop Stands & Trays,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,11.7,7.24,6.98,6.47,6.15,5.75,11.19,10.93,10.42,10.1,9.7
+Computers & Office Equipment,Computer Accessories,USB Hubs & Card Readers,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,11.7,7.24,6.98,6.47,6.15,5.75,11.19,10.93,10.42,10.1,9.7
+Computers & Office Equipment,Computer Accessories,Webcams,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,11.7,7.24,6.98,6.47,6.15,5.75,11.19,10.93,10.42,10.1,9.7
+Computers & Office Equipment,Computer Accessories,Mouse Pads,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,9.2,7.24,6.98,6.47,6.15,5.75,8.69,8.43,7.92,7.6,7.2
+Computers & Office Equipment,Computer Accessories,Laptop Covers & Cases,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,11.7,7.24,6.98,6.47,6.15,5.75,11.19,10.93,10.42,10.1,9.7
+Computers & Office Equipment,Computer Accessories,Cooling Pads,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,6.25,11.7,5.74,5.48,4.97,4.65,4.25,11.19,10.93,10.42,10.1,9.7
+Computers & Office Equipment,Computer Accessories,Laptop Chargers & Adapters,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,11.7,7.24,6.98,6.47,6.15,5.75,11.19,10.93,10.42,10.1,9.7
+Computers & Office Equipment,Computer Accessories,Keyboard & Trackpad Covers,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,11.7,7.24,6.98,6.47,6.15,5.75,11.19,10.93,10.42,10.1,9.7
+Computers & Office Equipment,Computer Accessories,Laptop Batteries,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,6.25,11.7,5.74,5.48,4.97,4.65,4.25,11.19,10.93,10.42,10.1,9.7
+Computers & Office Equipment,Data Storage & Software,Flash Drives & OTG Cables,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Data Storage & Software,Hard Disk Enclosures & Docking Stations,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Data Storage & Software,SSD,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Data Storage & Software,Software,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,11.7,7.24,6.98,6.47,6.15,5.75,11.19,10.93,10.42,10.1,9.7
+Computers & Office Equipment,Data Storage & Software,Network Attached Storage (NAS),Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Data Storage & Software,Micro SD Cards,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Data Storage & Software,Hard Drives,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Data Storage & Software,Compact Discs,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Network Components,Modems & Wireless Routers,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,9.2,7.24,6.98,6.47,6.15,5.75,8.69,8.43,7.92,7.6,7.2
+Computers & Office Equipment,Network Components,Wireless Adapters & Network Cards,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,9.2,7.24,6.98,6.47,6.15,5.75,8.69,8.43,7.92,7.6,7.2
+Computers & Office Equipment,Network Components,Network Cables & Connectors,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,9.2,7.24,6.98,6.47,6.15,5.75,8.69,8.43,7.92,7.6,7.2
+Computers & Office Equipment,Network Components,Network Switches & PoE,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,9.2,7.24,6.98,6.47,6.15,5.75,8.69,8.43,7.92,7.6,7.2
+Computers & Office Equipment,Network Components,Powerline Adapters,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,9.2,7.24,6.98,6.47,6.15,5.75,8.69,8.43,7.92,7.6,7.2
+Computers & Office Equipment,Network Components,Repeaters,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,9.2,7.24,6.98,6.47,6.15,5.75,8.69,8.43,7.92,7.6,7.2
+Computers & Office Equipment,Network Components,Print Servers,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,9.2,7.24,6.98,6.47,6.15,5.75,8.69,8.43,7.92,7.6,7.2
+Computers & Office Equipment,Network Components,KVM Switches,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,7.75,9.2,7.24,6.98,6.47,6.15,5.75,8.69,8.43,7.92,7.6,7.2
+Computers & Office Equipment,Office Equipment,Label Printers,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Money Counters,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Laminators,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Office Equipment Parts,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Conference Video & Audio Devices,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,6.25,11.7,5.74,5.48,4.97,4.65,4.25,11.19,10.93,10.42,10.1,9.7
+Computers & Office Equipment,Office Equipment,Ink & Toner Cartridges,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Paper Shredders,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Printers & Scanners,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Barcode Scanners,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Access Control & Attendance Devices,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Typewriters,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Smart Retail Equipment,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,Fax Machines,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,6.25,8.2,5.74,5.48,4.97,4.65,4.25,7.69,7.43,6.92,6.6,6.2
+Computers & Office Equipment,Office Equipment,Advertisement Printing Equipment,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Equipment,3D Printing Supplies,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.0,4.67,4.63,4.55,4.35,4.25,2.92,2.88,2.8,2.6,2.5
+Computers & Office Equipment,Office Stationery & Supplies,Writing & Correction Tools,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,Art Supplies,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,Accounting Supplies,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,"Labels, Index Dividers & Stamps",Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,Gifts & Wrapping,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,Identification Badges & Supplies,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,Notebooks & Paper,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,Safes,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.84,7.69,5.54,4.92,4.81,5.04,6.89,4.74,4.12,4.01
+Computers & Office Equipment,Office Stationery & Supplies,School & Educational Supplies,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Phones & Electronics,Phone Accessories,"Cases, Screen Protectors & Stickers",Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.88,9.77,9.64,9.56,9.35,11.58,11.47,11.34,11.26,11.05
+Computers & Office Equipment,Office Stationery & Supplies,Office Cutting Supplies,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,Office Filing Products,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,Desk Organizers & Accessories,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Beauty & Personal Care,Perfume,Men's Perfume,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Computers & Office Equipment,Office Stationery & Supplies,"Tape, Adhesives & Fasteners",Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,Envelopes & Postal Supplies,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Computers & Office Equipment,Office Stationery & Supplies,Office Presentation Supplies,Lifestyle 1,Stationery,4.0,4.0,6.25,9.2,4.65,6.25,4.65,4.25,4.25,7.6,9.2,7.6,7.2,7.2
+Computers & Office Equipment,Office Stationery & Supplies,Office Measuring Supplies,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+Muslim Fashion,Hijabs,,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.55,7.15,6.45,5.75,4.99,10.25,8.85,8.15,7.45,6.69
+Home Improvement,Building Supplies,,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Textiles & Soft Furnishings,Bedding,,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,12.2,8.72,7.79,6.5,5.63,4.84,10.92,9.99,8.7,7.83,7.04
+Tools & Hardware,Power Tools,,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Sports & Outdoor,Sports & Outdoor Accessories,Sports Water Bottles,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.48,9.41,7.9,7.37,7.16,10.68,11.61,10.1,9.57,9.36
+Sports & Outdoor,Sports & Outdoor Accessories,Sports Eyewear,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Sports & Outdoor Accessories,Stopwatches & Timers,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Sports & Outdoor Accessories,Sports Gloves,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Sports & Outdoor Accessories,Sports & Outdoor Hats,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Sports & Outdoor Accessories,Pedometers,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.52,9.15,7.67,7.09,6.79,10.72,11.35,9.87,9.29,8.99
+Sports & Outdoor,Sports & Outdoor Accessories,Sports Socks,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.51,9.21,7.72,7.15,6.87,10.71,11.41,9.92,9.35,9.07
+Sports & Outdoor,Sports & Outdoor Accessories,Sports Sleeves & Support,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Sports & Outdoor Accessories,Protective Gear,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Sports & Outdoor Accessories,Sports Tapes,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.51,9.22,7.73,7.16,6.88,10.71,11.42,9.93,9.36,9.08
+Sports & Outdoor,Sports & Outdoor Accessories,Face Covers & Mask,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.48,9.46,7.94,7.42,7.23,10.68,11.66,10.14,9.62,9.43
+Sports & Outdoor,Sports & Outdoor Accessories,Life Jackets & Vests,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Sports & Outdoor Accessories,Sports Wristbands,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Sports & Outdoor Accessories,Swimming Caps,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Sports & Outdoor Accessories,Sports Headbands,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Luggage & Bags,Luggage & Travel Bags,,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.65,8.25,6.9,6.12,5.5,10.35,9.95,8.6,7.83,7.2
+Sports & Outdoor,Sports & Outdoor Accessories,"Trophies, Medals & Awards",Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Sports & Outdoor Accessories,Hand Chalk,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Phones & Electronics,Gaming & Consoles,,Lifestyle 1,Gaming & Consoles,4.0,3.0,9.5,8.2,9.26,9.14,8.9,8.75,8.5,7.96,7.84,7.6,7.45,7.2
+Food & Beverages,Milk & Dairy,,FMCG,Food & Beverages,5.0,6.5,9.25,11.45,8.0,8.2,6.95,6.37,6.0,10.2,10.4,9.15,8.58,8.2
+Home Improvement,Bathroom Fixtures,,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Phones & Electronics,Phone Accessories,Power Banks,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,9.2,9.9,9.81,9.7,9.62,9.5,9.1,9.01,8.9,8.82,8.7
+Sports & Outdoor,Fitness Equipment,,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.61,8.51,7.12,6.41,5.87,10.81,10.71,9.32,8.61,8.07
+Computers & Office Equipment,Computer Accessories,Keyboards & Mouse,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,6.25,9.2,5.74,5.48,4.97,4.65,4.25,8.69,8.43,7.92,7.6,7.2
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Yoga & Pilates,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.46,9.58,8.04,7.55,7.4,10.66,11.78,10.24,9.75,9.6
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Cycling,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,9.5,12.2,8.02,8.67,7.19,6.61,6.31,10.72,11.37,9.89,9.31,9.01
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Fencing,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Boxing & Martial Arts,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Darts,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Skateboarding,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Taekwondo,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Climbing,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Aerobics,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.71,7.82,6.53,5.66,4.88,10.91,10.02,8.73,7.86,7.08
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Gymnastics,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.52,9.14,7.66,7.08,6.77,10.72,11.34,9.86,9.28,8.97
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Wrestling,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Triathlon,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Track & Field,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Skydiving,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Running,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+"Books, Magazines & Audio",Humanities & Social Sciences,,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.71,7.84,6.55,5.68,4.91,6.91,6.04,4.75,3.88,3.11
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Racing,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Kitchenware,Cutlery & Tableware,,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.64,8.34,6.98,6.23,5.64,10.84,10.54,9.18,8.43,7.84
+Toys & Hobbies,Classic & Novelty Toys,,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Karate,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.78,7.37,6.15,5.18,4.24,10.98,9.57,8.35,7.38,6.44
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Judo,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Indoor Recreation,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.55,8.92,7.47,6.84,6.45,8.55,8.92,7.47,6.84,6.45
+Pet Supplies,Dog & Cat Food,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.5,8.1,8.1,6.7,6.0,5.5,8.1,8.1,6.7,6.0,5.5
+Health,Alternative Medications & Treatments,,FMCG,Health,4.0,6.5,9.5,9.2,8.15,7.75,6.4,5.62,5.0,7.85,7.45,6.1,5.32,4.7
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Fishing,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.51,9.2,7.71,7.14,6.86,10.71,11.4,9.91,9.34,9.06
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,E-sports,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Disc Sports,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Cheerleading,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Ballet & Dance,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.51,9.26,7.77,7.21,6.95,8.51,9.26,7.77,7.21,6.95
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Archery,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Beauty & Personal Care,Bath & Body Care,Body Care Kits,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.58,6.96,6.28,5.54,4.72,10.28,8.66,7.98,7.24,6.42
+Beauty & Personal Care,Feminine Care,,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.72,7.74,6.46,5.58,4.77,7.92,6.94,5.66,4.78,3.97
+Phones & Electronics,Phone Accessories,Selfie Accessories,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Cameras & Photography,Action Cameras,Automotive & Electronics,Audio & Camera,4.0,3.0,7.5,6.95,7.4,7.36,7.26,7.2,7.13,6.85,6.81,6.71,6.65,6.58
+Tools & Hardware,Hand Tools,,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Automotive & Motorcycle,Motorcycle Accessories,,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.97,8.11,7.83,7.61,7.27,11.17,10.31,10.03,9.81,9.47
+Toys & Hobbies,Musical Instruments & Accessories,,Lifestyle 1,Music & Collectibles,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Furniture,Children's Furniture,,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Womenswear & Underwear,Women's Dresses,,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.56,7.1,6.41,5.7,4.93,10.26,8.8,8.11,7.4,6.63
+Home Supplies,Miscellaneous Home,,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.67,8.14,6.81,6.01,5.35,10.87,10.34,9.01,8.21,7.55
+Kids' Fashion,Girls' Clothes,,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.79,7.27,6.06,5.07,4.09,10.49,8.97,7.76,6.77,5.79
+"Books, Magazines & Audio",Children's & Infants' Books,,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.73,7.72,6.45,5.56,4.75,6.93,5.92,4.65,3.76,2.95
+Sports & Outdoor,Camping & Hiking Equipment,,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Home Improvement,Garden Supplies,,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.63,8.36,7.0,6.25,5.66,10.83,10.56,9.2,8.45,7.86
+Fashion Accessories,Eyewear,,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.61,8.53,7.14,6.43,5.9,10.31,10.23,8.84,8.13,7.6
+Kids' Fashion,Boys' Clothes,,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.79,7.28,6.07,5.09,4.12,10.49,8.98,7.77,6.79,5.82
+Muslim Fashion,Prayer Attire & Equipment,,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.54,7.24,6.53,5.85,5.13,10.24,8.94,8.23,7.55,6.83
+Home Supplies,Festive & Party Supplies,,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Toys & Hobbies,Dolls & Stuffed Toys,,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.18,7.57,6.24,5.43,4.74,7.88,7.27,5.94,5.13,4.44
+Automotive & Motorcycle,Car Interior Accessories,,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.4,8.13,7.87,7.62,11.18,10.6,10.33,10.07,9.82
+Tools & Hardware,Hardware,,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Household Appliances,Kitchen Appliances,Juicers & Blenders,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Electric Hot Pots,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Fryers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Kitchen Appliance Parts,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Rice & Pressure Cookers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Countertop Ovens,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.61,5.16,4.26,3.89,3.43,5.06,4.61,3.71,3.34,2.88
+Household Appliances,Kitchen Appliances,Mixers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Kitchenware,Tea & Coffeeware,,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Household Appliances,Kitchen Appliances,Toasters,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Food Processors,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Water Coolers & Dispensers,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Household Appliances,Kitchen Appliances,Vacuum Sealers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Induction Hobs,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Electric Kettles,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Electric Grills,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Baby & Maternity,Baby Clothing & Shoes,,FMCG,Kids' Fashion,4.0,7.0,10.0,11.7,8.74,7.63,6.37,5.47,4.62,10.44,9.33,8.07,7.17,6.32
+Household Appliances,Kitchen Appliances,Specialty Kitchen Appliances,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Ice Makers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Bread Makers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Home Supplies,Bathroom Supplies,,Lifestyle 2,Home Supplies,6.0,8.0,9.5,12.2,8.1,8.1,6.7,6.0,5.5,10.8,10.8,9.4,8.7,8.2
+Household Appliances,Kitchen Appliances,Electric & Gas Stoves,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Water Filters,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Soda Makers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Kitchen Appliances,Food Waste Disposers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Tools & Hardware,Pumps & Plumbing,,Lifestyle 2,Tools & Hardware,5.5,7.0,9.25,11.45,8.4,8.2,7.35,6.87,6.5,10.6,10.4,9.55,9.07,8.7
+Household Appliances,Home Appliances,Fans,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Home Appliances,Irons,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Home Appliances,Lint Removers,Automotive & Electronics,Home Appliances,4.0,6.0,7.75,12.2,6.69,6.15,5.09,4.43,4.15,11.14,10.6,9.54,8.88,8.6
+Household Appliances,Home Appliances,Humidifiers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Home Appliances,Electronic Mosquito Killers,Automotive & Electronics,Home Appliances,4.0,6.0,9.5,8.2,8.44,7.9,6.84,6.18,5.9,7.14,6.6,5.54,4.88,4.6
+Household Appliances,Home Appliances,Dehumidifiers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Home Appliances,Air Purifiers,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Household Appliances,Home Appliances,Clothes Steamers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Pet Supplies,Dog & Cat Healthcare,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Household Appliances,Home Appliances,Electric Spin Scrubbers,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,7.2,5.19,4.65,3.59,2.93,2.65,6.14,5.6,4.54,3.88,3.6
+Household Appliances,Home Appliances,Hand Dryers,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,7.2,5.19,4.65,3.59,2.93,2.65,6.14,5.6,4.54,3.88,3.6
+Household Appliances,Home Appliances,Home Sterilizers,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,7.2,5.04,4.43,3.22,2.46,2.06,5.99,5.38,4.17,3.41,3.01
+Household Appliances,Home Appliances,Clothes & Shoe Dryers,Automotive & Electronics,Home Appliances,4.0,6.0,7.75,7.2,6.69,6.15,5.09,4.43,4.15,6.14,5.6,4.54,3.88,3.6
+Household Appliances,Home Appliances,Heaters,Automotive & Electronics,Home Appliances,4.0,6.0,7.75,7.2,6.64,6.09,4.99,4.29,3.99,6.09,5.54,4.44,3.74,3.44
+Household Appliances,Home Appliances,Electric Window Cleaners,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Home Appliances,Electric Shoe Polishers,Automotive & Electronics,Home Appliances,4.0,6.0,7.75,11.7,6.69,6.15,5.09,4.43,4.15,10.64,10.1,9.04,8.38,8.1
+Household Appliances,Home Appliances,Electric Mops,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.37,5.81,4.68,3.97,3.56,5.82,5.26,4.13,3.42,3.01
+Household Appliances,Home Appliances,Electric Blankets,Automotive & Electronics,Home Appliances,4.0,6.0,7.75,12.2,6.69,6.15,5.09,4.43,4.15,11.14,10.6,9.54,8.88,8.6
+Household Appliances,Home Appliances,Answering Machines,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,8.2,5.19,4.65,3.59,2.93,2.65,7.14,6.6,5.54,4.88,4.6
+Household Appliances,Home Appliances,Air Cooler,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Household Appliances,Large Home Appliances,Washing Machines & Dryers,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Household Appliances,Large Home Appliances,Refrigerators & Freezers,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.22,4.58,3.31,2.93,2.21,4.67,4.03,2.76,2.38,1.66
+Household Appliances,Large Home Appliances,Air Conditioner,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Household Appliances,Large Home Appliances,"Ovens, Ranges & Hobs",Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Household Appliances,Large Home Appliances,Television,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.4,4.84,3.74,3.36,2.76,4.85,4.29,3.19,2.81,2.21
+Household Appliances,Large Home Appliances,Large Appliance Parts & Accessories,Automotive & Electronics,Home Appliances,4.0,6.0,7.75,7.2,6.69,6.15,5.09,4.43,4.15,6.14,5.6,4.54,3.88,3.6
+Household Appliances,Large Home Appliances,Range Hoods,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Household Appliances,Large Home Appliances,Dishwashers,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Household Appliances,Large Home Appliances,Portable Air Conditioners,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Household Appliances,Large Home Appliances,Water Heaters,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,8.2,5.19,4.65,3.59,2.93,2.65,7.14,6.6,5.54,4.88,4.6
+Household Appliances,Large Home Appliances,Streaming Media Devices,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,7.2,5.19,4.65,3.59,2.93,2.65,6.14,5.6,4.54,3.88,3.6
+Household Appliances,Large Home Appliances,Beverage Refrigerators,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.24,4.62,3.36,2.98,2.28,4.69,4.07,2.81,2.43,1.73
+Household Appliances,Commercial Appliances,Commercial Stoves,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,7.2,5.19,4.65,3.59,2.93,2.65,6.14,5.6,4.54,3.88,3.6
+Household Appliances,Commercial Appliances,Cleaning Equipment,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,7.2,5.19,4.65,3.59,2.93,2.65,6.14,5.6,4.54,3.88,3.6
+Household Appliances,Commercial Appliances,Fan & Exhaust Equipment,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Household Appliances,Commercial Appliances,Refrigeration Equipment,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,7.2,5.19,4.65,3.59,2.93,2.65,6.14,5.6,4.54,3.88,3.6
+Household Appliances,Commercial Appliances,Laundry Equipment,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Household Appliances,Commercial Appliances,Food Processing Equipment,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,7.2,5.19,4.65,3.59,2.93,2.65,6.14,5.6,4.54,3.88,3.6
+Household Appliances,Commercial Appliances,Commercial Appliance Parts,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,7.2,5.19,4.65,3.59,2.93,2.65,6.14,5.6,4.54,3.88,3.6
+Sports & Outdoor,Sports & Outdoor Accessories,Sports Bags,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Beauty & Personal Care,Perfume,Perfume Sets,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.59,6.89,6.23,5.47,4.63,10.29,8.59,7.93,7.17,6.33
+"Books, Magazines & Audio",Education & Schooling,,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Beauty & Personal Care,Skincare,Skin Care Kits,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Beauty & Personal Care,Skincare,Serums & Essences,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Beauty & Personal Care,Skincare,Moisturizers & Mists,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.57,6.98,6.3,5.57,4.76,10.27,8.68,8.0,7.27,6.46
+Beauty & Personal Care,Skincare,Facial Sunscreen & Sun Care,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.12,6.43,5.72,4.96,10.25,8.82,8.13,7.42,6.66
+Beauty & Personal Care,Skincare,Facial Cleansers,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.56,7.09,6.4,5.69,4.92,10.26,8.79,8.1,7.39,6.62
+Beauty & Personal Care,Skincare,Face Masks,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Beauty & Personal Care,Skincare,Acne Treatments,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.57,7.03,6.34,5.62,4.82,10.27,8.73,8.04,7.32,6.52
+Beauty & Personal Care,Skincare,Toners,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.58,6.92,6.26,5.51,4.68,10.28,8.62,7.96,7.21,6.38
+Beauty & Personal Care,Skincare,Lip Treatments,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Beauty & Personal Care,Skincare,Face Scrubs & Peels,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.59,6.85,6.19,5.43,4.57,10.29,8.55,7.89,7.13,6.27
+Beauty & Personal Care,Skincare,Eye Treatments,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.6,6.77,6.12,5.34,4.45,10.3,8.47,7.82,7.04,6.15
+Beauty & Personal Care,Skincare,Nasal Treatment,FMCG,Beauty & Personal Care,4.0,7.0,10.0,7.2,8.74,7.62,6.36,5.45,4.59,5.94,4.82,3.56,2.65,1.79
+Beauty & Personal Care,Skincare,Skincare Tools,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.57,7.02,6.34,5.61,4.81,10.27,8.72,8.04,7.31,6.51
+Beauty & Personal Care,Skincare,Facial Massage Cream,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Beauty & Personal Care,"Hand, Foot & Nail Care",,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.6,6.77,6.12,5.34,4.46,10.3,8.47,7.82,7.04,6.16
+Beauty & Personal Care,Bath & Body Care,Sunscreen & Sun Care,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,4.99,10.25,8.85,8.15,7.45,6.69
+Food & Beverages,Instant Food,"Canned, Jarred & Packaged Foods",FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.05,8.45,7.0,6.38,6.0,10.25,10.65,9.2,8.58,8.2
+Womenswear & Underwear,Women's Suits & Overalls,Sets,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.54,7.23,6.51,5.83,5.11,10.24,8.93,8.21,7.53,6.81
+Automotive & Motorcycle,Car Electronics,,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.41,8.14,7.88,7.62,11.18,10.61,10.34,10.07,9.82
+Food & Beverages,Instant Food,Instant Noodles,FMCG,Food & Beverages,5.0,6.5,7.75,8.2,6.3,6.7,5.25,4.62,4.25,6.75,7.15,5.7,5.08,4.7
+Beauty & Personal Care,Bath & Body Care,Body Scrubs & Peels,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.59,6.86,6.2,5.44,4.58,10.29,8.56,7.9,7.14,6.28
+Beauty & Personal Care,Bath & Body Care,"Hair Removal Cream, Wax & Shave",FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.59,6.88,6.22,5.46,4.62,10.29,8.58,7.92,7.16,6.32
+Baby & Maternity,Baby Care & Health,Nasal & Oral Care,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.55,7.13,6.43,5.73,4.97,7.75,6.33,5.63,4.93,4.17
+Beauty & Personal Care,Bath & Body Care,Deodorants & Antiperspirants,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.57,7.03,6.35,5.62,4.83,10.27,8.73,8.05,7.32,6.53
+Beauty & Personal Care,Bath & Body Care,Body & Massage Oil,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.56,7.05,6.36,5.64,4.86,10.26,8.75,8.06,7.34,6.56
+Beauty & Personal Care,Bath & Body Care,Body Masks,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.57,7.03,6.35,5.62,4.83,10.27,8.73,8.05,7.32,6.53
+Home Improvement,Kitchen Fixtures,,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Beauty & Personal Care,Bath & Body Care,Manual Massage Tools,FMCG,Beauty & Personal Care,4.0,7.0,10.0,8.2,8.71,7.81,6.52,5.65,4.86,6.91,6.01,4.72,3.85,3.06
+Beauty & Personal Care,Bath & Body Care,Neck Care,FMCG,Beauty & Personal Care,4.0,7.0,9.25,8.45,8.58,6.94,6.27,5.52,4.7,7.78,6.14,5.47,4.72,3.9
+Beauty & Personal Care,Bath & Body Care,Body Shaping Cream,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.62,6.68,6.05,5.25,4.33,10.32,8.38,7.75,6.95,6.03
+Beauty & Personal Care,Bath & Body Care,Talcum Powder,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.57,7.04,6.35,5.63,4.84,10.27,8.74,8.05,7.33,6.54
+Menswear & Underwear,Men's Underwear,,Fashion,Menswear & Underwear,5.0,8.0,9.25,10.95,8.57,6.99,6.31,5.58,4.77,10.27,8.69,8.01,7.28,6.47
+Health,Vaporizer,Liquid Vapes,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Beauty & Personal Care,Eye & Ear Care,Contact Lens,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.72,7.76,6.48,5.6,4.8,7.92,6.96,5.68,4.8,4.0
+Automotive & Motorcycle,Motorcycles,,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,2.5,2.5,2.44,0.09,0.04,0.35,0.0,2.44,0.09,0.04,0.35,0.0
+Beauty & Personal Care,Eye & Ear Care,Earwax Removal Products,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.72,7.75,6.47,5.59,4.78,7.92,6.95,5.67,4.79,3.98
+Phones & Electronics,Phone Accessories,Phone Holders & Mounts,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Beauty & Personal Care,Eye & Ear Care,Colored Contact Lens,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.77,7.43,6.2,5.25,4.34,7.97,6.63,5.4,4.45,3.54
+Beauty & Personal Care,Eye & Ear Care,Ear Drops,FMCG,Beauty & Personal Care,4.0,7.0,9.5,9.2,8.2,7.4,6.1,5.25,4.5,7.9,7.1,5.8,4.95,4.2
+Beauty & Personal Care,Eye & Ear Care,Sleep Masks,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Beauty & Personal Care,Eye & Ear Care,Reading Glasses,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.78,7.36,6.13,5.17,4.22,7.98,6.56,5.33,4.37,3.42
+Beauty & Personal Care,Eye & Ear Care,Ear Plugs,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.7,7.9,6.6,5.75,5.0,7.9,7.1,5.8,4.95,4.2
+Kids' Fashion,Boys' Footwear,,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.78,7.31,6.1,5.12,4.16,10.48,9.01,7.8,6.82,5.86
+Toys & Hobbies,Sports & Outdoor Play,,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.18,7.55,6.23,5.41,4.71,7.88,7.25,5.93,5.11,4.41
+Virtual Products,Physical Voucher,,Lifestyle 1,"Tickets, Travel Voucher",4.0,6.0,3.0,9.2,1.6,1.6,0.2,0.0,0.0,7.8,7.8,6.4,5.7,5.2
+Home Supplies,Laundry Tools & Accessories,,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.71,7.86,6.57,5.71,4.95,10.91,10.06,8.77,7.91,7.15
+Home Supplies,Home Decor,Decorative Stickers,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.67,8.13,6.8,6.0,5.33,10.87,10.33,9.0,8.2,7.53
+Home Supplies,Home Decor,Posters & Prints,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.72,7.79,6.5,5.63,4.84,10.92,9.99,8.7,7.83,7.04
+Home Supplies,Home Decor,Hanging Decor,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Supplies,Home Decor,Photo Albums,Lifestyle 2,Home Supplies,6.0,8.0,9.5,9.2,8.21,7.31,6.03,5.16,4.38,7.91,7.01,5.73,4.86,4.08
+Home Supplies,Home Decor,Fengshui Ornaments,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Supplies,Home Decor,Religious Decorations,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.7,7.91,6.61,5.76,5.01,10.9,10.11,8.81,7.96,7.21
+Home Supplies,Home Decor,Hooks & Shelves,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.66,8.15,6.82,6.02,5.36,10.86,10.35,9.02,8.22,7.56
+Home Supplies,Home Decor,Clocks,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.63,8.4,7.03,6.28,5.71,10.83,10.6,9.23,8.48,7.91
+Home Supplies,Home Decor,Photo Frames,Lifestyle 2,Home Supplies,6.0,8.0,9.5,12.2,8.14,7.82,6.46,5.7,5.11,10.84,10.52,9.16,8.4,7.81
+Home Supplies,Home Decor,"Decorative Flowers, Plants & Fruit",Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.65,8.23,6.89,6.11,5.48,10.85,10.43,9.09,8.31,7.68
+Home Supplies,Home Decor,Vase & Fillers,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.61,8.5,7.12,6.39,5.86,10.81,10.7,9.32,8.59,8.06
+Home Supplies,Home Decor,Mirrors,Lifestyle 2,Home Supplies,6.0,8.0,9.25,11.45,8.53,7.27,6.55,5.88,5.17,10.73,9.47,8.75,8.08,7.37
+Home Supplies,Home Decor,Piggy Banks,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.75,7.53,6.28,5.35,4.47,10.95,9.73,8.48,7.55,6.67
+Home Supplies,Home Decor,Hand Fans,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.63,8.37,7.0,6.25,5.67,10.83,10.57,9.2,8.45,7.87
+Home Supplies,Home Decor,Candles,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Supplies,Home Decor,Plaques & Signs,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.67,8.13,6.8,6.0,5.33,10.87,10.33,9.0,8.2,7.53
+Home Supplies,Home Decor,Refrigerator Magnets,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Supplies,Home Decor,Candle Holders,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.66,8.19,6.85,6.06,5.42,10.86,10.39,9.05,8.26,7.62
+Home Supplies,Home Decor,Tapestries,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.66,8.16,6.82,6.03,5.37,10.86,10.36,9.02,8.23,7.57
+Home Supplies,Home Decor,Statues & Figurines,Lifestyle 2,Home Supplies,6.0,8.0,10.0,9.2,8.6,8.6,7.2,6.5,6.0,7.8,7.8,6.4,5.7,5.2
+Home Supplies,Home Decor,Music Boxes,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Supplies,Home Decor,Cardboard Cutouts,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.73,7.69,6.42,5.53,4.7,10.93,9.89,8.62,7.73,6.9
+Food & Beverages,Instant Food,"Breakfast Cereal, Granola & Oatmeal",FMCG,Food & Beverages,5.0,6.5,7.75,11.7,6.3,6.7,5.25,4.62,4.25,10.25,10.65,9.2,8.58,8.2
+Furniture,Outdoor Furniture,,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.56,8.85,7.42,6.77,6.36,10.76,11.05,9.62,8.97,8.56
+Home Improvement,Security & Safety,,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Muslim Fashion,Men's Islamic Clothing,,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Home Supplies,Everyday Household Supplies,Others,Lifestyle 2,Home Supplies,6.0,8.0,10.2,10.2,8.8,8.8,7.4,6.7,6.2,8.8,8.8,7.4,6.7,6.2
+Furniture,Commercial Furniture,,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Kitchenware,Kitchen Knives,,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Phones & Electronics,Phone Accessories,SIM Cards & Accessories,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,8.2,9.9,9.81,9.7,9.62,9.5,8.1,8.01,7.9,7.83,7.7
+Beauty & Personal Care,Perfume,Perfume,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.57,7.02,6.34,5.61,4.81,10.27,8.72,8.04,7.31,6.51
+Automotive & Motorcycle,Car Exterior Accessories,,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Baby & Maternity,Baby Travel Essentials,Baby Carriers,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.71,7.81,6.52,5.66,4.87,10.41,9.51,8.22,7.36,6.57
+Sports & Outdoor,Ball Sports Equipment,,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Baby & Maternity,Baby Travel Essentials,Strollers and Bassinet Strollers,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.7,7.9,6.6,5.75,5.0,10.4,9.6,8.3,7.45,6.7
+Pet Supplies,Dog & Cat Litter,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Tools & Hardware,Garden Tools,,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.65,8.22,6.87,6.09,5.46,10.85,10.42,9.07,8.29,7.66
+Health,Prescription Medication,Diabetes Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Health,Vaporizer,E-Cigarettes,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Kids' Fashion,Kids' Fashion Accessories,Kids' Costume Jewelry & Accessories,FMCG,Kids' Fashion,4.0,7.5,5.25,10.7,4.65,2.51,1.91,1.31,0.33,10.1,7.96,7.36,6.76,5.78
+Phones & Electronics,Phone Accessories,Phone Batteries,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,9.2,9.9,9.81,9.7,9.62,9.5,9.1,9.01,8.9,8.82,8.7
+Kitchenware,Barbecue,Barbecue Utensils,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.69,7.97,6.66,5.82,5.1,10.89,10.17,8.86,8.02,7.3
+Kitchenware,Barbecue,Barbecues,Lifestyle 2,Kitchenware,6.0,8.0,7.75,12.2,6.38,6.12,4.75,4.0,3.42,10.83,10.57,9.2,8.45,7.87
+Shoes,Shoe Accessories,,Fashion,Shoes,5.0,8.0,10.0,11.7,8.7,7.9,6.6,5.75,5.0,10.4,9.6,8.3,7.45,6.7
+Health,Prescription Medication,Hypertension Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Kitchenware,Cookware,Pans & Woks,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Kitchenware,Cookware,Cookware Sets,Lifestyle 2,Kitchenware,6.0,8.0,8.0,5.2,6.63,6.39,5.02,4.27,3.7,3.83,3.59,2.22,1.47,0.9
+Kitchenware,Cookware,Pots,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.57,7.17,6.46,5.95,10.8,10.77,9.37,8.66,8.15
+Kitchenware,Cookware,Steamers,Lifestyle 2,Kitchenware,6.0,8.0,7.5,6.95,6.34,5.81,4.65,3.94,3.33,5.79,5.26,4.1,3.39,2.78
+Kitchenware,Cookware,Pressure Cookers,Lifestyle 2,Kitchenware,6.0,8.0,7.5,6.95,6.3,6.1,4.9,4.25,3.75,5.75,5.55,4.35,3.7,3.2
+Kitchenware,Cookware,Cookware Accessories,Lifestyle 2,Kitchenware,6.0,8.0,8.0,5.2,6.69,5.98,4.67,3.84,3.12,3.89,3.18,1.87,1.04,0.32
+Kitchenware,Cookware,Disposable Cookware,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Muslim Fashion,Kids' Islamic Clothing,,Fashion,Muslim Fashion,5.5,8.0,9.25,9.25,8.57,7.01,6.33,5.6,4.8,8.57,7.01,6.33,5.6,4.8
+Pet Supplies,Fish & Aquatic Supplies,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Kitchenware,Kitchen Utensils & Gadgets,Preserving Containers,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Kitchenware,Kitchen Utensils & Gadgets,Drinking Utensils,Lifestyle 2,Kitchenware,6.0,8.0,7.75,12.2,6.42,5.89,4.56,3.76,3.09,10.87,10.34,9.01,8.21,7.54
+Kitchenware,Kitchen Utensils & Gadgets,Cooking Utensils,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.64,8.35,6.98,6.23,5.64,10.84,10.55,9.18,8.43,7.84
+Kitchenware,Kitchen Utensils & Gadgets,Peelers & Cutters,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.72,7.75,6.47,5.59,4.78,10.92,9.95,8.67,7.79,6.98
+Kitchenware,Kitchen Utensils & Gadgets,Sieves and Colanders,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Kitchenware,Kitchen Utensils & Gadgets,Measuring Utensils,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Kitchenware,Kitchen Utensils & Gadgets,Specialty Kitchen Utensils,Lifestyle 2,Kitchenware,6.0,8.0,7.75,12.2,6.4,6.03,4.68,3.91,3.3,10.85,10.48,9.13,8.36,7.75
+Kitchenware,Kitchen Utensils & Gadgets,Seasoning Utensils,Lifestyle 2,Kitchenware,6.0,8.0,7.75,7.2,6.35,6.35,4.95,4.25,3.75,5.8,5.8,4.4,3.7,3.2
+Kitchenware,Kitchen Utensils & Gadgets,Egg Utensils,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Kitchenware,Kitchen Utensils & Gadgets,Ice Cream Utensils,Lifestyle 2,Kitchenware,6.0,8.0,7.5,6.95,6.38,5.52,4.41,3.63,2.93,5.83,4.97,3.86,3.08,2.38
+Kitchenware,Kitchen Utensils & Gadgets,Fruit & Vegetable Utensils,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.63,8.36,7.0,6.25,5.66,10.83,10.56,9.2,8.45,7.86
+Kitchenware,Kitchen Utensils & Gadgets,Oil Dispensers,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.66,8.2,6.86,6.07,5.43,10.86,10.4,9.06,8.27,7.63
+Kitchenware,Kitchen Utensils & Gadgets,Meat & Poultry Utensils,Lifestyle 2,Kitchenware,6.0,8.0,7.75,7.2,6.36,6.3,4.91,4.2,3.69,5.81,5.75,4.36,3.65,3.14
+Kitchenware,Kitchen Utensils & Gadgets,Kitchen Timers,Lifestyle 2,Kitchenware,6.0,8.0,8.0,5.2,6.6,6.6,5.2,4.5,4.0,3.8,3.8,2.4,1.7,1.2
+Kitchenware,Kitchen Utensils & Gadgets,Pasta & Pizza Utensils,Lifestyle 2,Kitchenware,6.0,8.0,7.75,12.2,6.35,6.35,4.95,4.25,3.75,10.8,10.8,9.4,8.7,8.2
+Kitchenware,Kitchen Utensils & Gadgets,Openers,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Kitchenware,Kitchen Utensils & Gadgets,Fire Starters,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.63,8.36,6.99,6.24,5.66,10.83,10.56,9.19,8.44,7.86
+Kitchenware,Kitchen Utensils & Gadgets,Seafood Utensils,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Kitchenware,Kitchen Utensils & Gadgets,Kitchen Thermometers,Lifestyle 2,Kitchenware,6.0,8.0,8.0,5.2,6.6,6.6,5.2,4.5,4.0,3.8,3.8,2.4,1.7,1.2
+Kitchenware,Kitchen Utensils & Gadgets,Kitchen Scales,Lifestyle 2,Kitchenware,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Health,Prescription Medication,Antimalarial Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Toys & Hobbies,Educational Toys,Language Toys,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.2,7.39,6.09,5.24,4.49,7.9,7.09,5.79,4.94,4.19
+Toys & Hobbies,Educational Toys,Musical Toys,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.18,7.53,6.21,5.39,4.68,7.88,7.23,5.91,5.09,4.38
+Toys & Hobbies,Educational Toys,Toy Tablets & Computers,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.21,7.36,6.06,5.2,4.44,7.91,7.06,5.76,4.9,4.14
+Toys & Hobbies,Educational Toys,Maths Toys,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.15,7.77,6.42,5.65,5.03,7.85,7.47,6.12,5.35,4.73
+Toys & Hobbies,Educational Toys,Arts & Crafts,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.21,7.32,6.03,5.17,4.39,7.91,7.02,5.73,4.87,4.09
+Toys & Hobbies,Educational Toys,Science & Technology Toys,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Toys & Hobbies,Educational Toys,Flash Cards,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.19,7.5,6.19,5.36,4.65,7.89,7.2,5.89,5.06,4.35
+Toys & Hobbies,Educational Toys,Shape Sorters,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.17,7.62,6.29,5.49,4.82,7.87,7.32,5.99,5.19,4.52
+Toys & Hobbies,Educational Toys,Detective & Spy,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.17,7.64,6.3,5.5,4.84,7.87,7.34,6.0,5.2,4.54
+Womenswear & Underwear,Women's Sleepwear & Loungewear,,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.56,7.1,6.41,5.69,4.93,10.26,8.8,8.11,7.39,6.63
+Phones & Electronics,Smart & Wearable Devices,GPS Trackers,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,8.2,9.9,9.81,9.7,9.62,9.5,8.1,8.01,7.9,7.83,7.7
+Jewelry Accessories & Derivatives,Platinum & Carat Gold,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.44,3.05,2.74,2.43,1.82,3.39,2.0,1.69,1.38,0.77
+Muslim Fashion,Outerwear,,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.55,7.18,6.48,5.79,5.05,10.25,8.88,8.18,7.49,6.75
+Food & Beverages,Staples & Cooking Essentials,"Jams, Dressings & Spreads",FMCG,Food & Beverages,5.0,6.5,7.75,11.7,6.3,6.7,5.25,4.62,4.25,10.25,10.65,9.2,8.58,8.2
+Health,Prescription Medication,Nervous System & Brain Disorder Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.0,5.0,5.0,5.0,5.0,3.7,3.7,3.7,3.7,3.7
+Health,Sexual Wellness,,FMCG,Health,4.0,6.5,9.5,9.2,8.15,7.75,6.4,5.62,5.0,7.85,7.45,6.1,5.32,4.7
+Furniture,Indoor Furniture,Mattresses,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.84,6.91,5.75,4.69,3.58,11.04,9.11,7.95,6.89,5.78
+Furniture,Indoor Furniture,Cupboards & Cabinets,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.59,8.7,7.29,6.61,6.15,10.79,10.9,9.49,8.81,8.35
+Furniture,Indoor Furniture,Wardrobes,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.69,7.99,6.67,5.84,5.12,10.89,10.19,8.87,8.04,7.32
+Furniture,Indoor Furniture,Beds,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.76,7.47,6.23,5.29,4.38,10.96,9.67,8.43,7.49,6.58
+Furniture,Indoor Furniture,Chairs,Lifestyle 2,Furniture,5.0,6.5,9.5,9.2,8.11,8.02,6.63,5.91,5.39,7.81,7.72,6.33,5.61,5.09
+Furniture,Indoor Furniture,Shelves & Racks,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.57,8.84,7.41,6.76,6.35,10.77,11.04,9.61,8.96,8.55
+Furniture,Indoor Furniture,TV Stands & Bedside Tables,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.92,7.48,6.85,6.46,10.75,11.12,9.68,9.05,8.66
+Furniture,Indoor Furniture,Tables & Desks,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Furniture,Indoor Furniture,Sofas,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.75,7.58,6.32,5.41,4.54,10.95,9.78,8.52,7.61,6.74
+Furniture,Indoor Furniture,Makeup Vanities,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Furniture,Indoor Furniture,Bed Frames & Headboards,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Furniture,Indoor Furniture,Stools & Benches,Lifestyle 2,Furniture,5.0,6.5,9.5,9.2,8.05,8.45,7.0,6.38,6.0,7.75,8.15,6.7,6.08,5.7
+Furniture,Indoor Furniture,Indoor Furniture Sets,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.84,6.95,5.78,4.73,3.64,11.04,9.15,7.98,6.93,5.84
+Furniture,Indoor Furniture,Room Dividers,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Furniture,Indoor Furniture,Gaming Furniture,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Furniture,Indoor Furniture,Coat Racks,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Health,Vaporizer,Vape MOD,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Health,Prescription Medication,Cholesterol Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Kids' Fashion,Girls' Footwear,,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.8,7.19,5.99,4.99,3.98,10.5,8.89,7.69,6.69,5.68
+Furniture,Home Furniture,Furniture Parts,Lifestyle 2,Furniture,5.0,6.5,9.5,9.5,8.23,7.21,5.94,5.04,4.23,8.23,7.21,5.94,5.04,4.23
+Pet Supplies,Dog & Cat Accessories,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Household Appliances,Kitchen Appliances,Microwaves,Automotive & Electronics,Home Appliances,4.0,6.0,6.5,5.95,5.79,5.44,4.73,4.36,4.03,5.24,4.89,4.18,3.81,3.48
+Tools & Hardware,Measuring Tools,Physical Measuring Instruments,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,8.2,8.55,8.95,7.5,6.88,6.5,6.75,7.15,5.7,5.07,4.7
+Tools & Hardware,Measuring Tools,Hand Measuring Tools,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Tools & Hardware,Measuring Tools,Optical Instruments,Lifestyle 2,Tools & Hardware,5.5,7.0,7.5,3.2,5.85,6.45,4.8,4.12,3.75,1.55,2.15,0.5,0.0,0.0
+Tools & Hardware,Measuring Tools,Electrical Measuring Instruments,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Tools & Hardware,Measuring Tools,Temperature Measuring Instruments,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,7.2,8.55,8.95,7.5,6.88,6.5,5.75,6.15,4.7,4.07,3.7
+Tools & Hardware,Measuring Tools,Pressure Measuring Instruments,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Kitchenware,Bakeware,,Lifestyle 2,Kitchenware,6.0,8.0,8.0,5.2,6.62,6.45,5.07,4.34,3.79,3.82,3.65,2.27,1.54,0.99
+Pet Supplies,Dog & Cat Furniture,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Pet Supplies,Dog & Cat Grooming,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Pet Supplies,Bird Supplies,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Home Improvement,Lights & Lighting,Novelty Lighting,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Improvement,Lights & Lighting,"Bulbs, Tubes & Strips",Lifestyle 2,Home Improvement,5.5,7.5,10.0,9.2,8.6,8.6,7.2,6.5,6.0,7.8,7.8,6.4,5.7,5.2
+Home Improvement,Lights & Lighting,Professional Lighting,Lifestyle 2,Home Improvement,5.5,7.5,7.75,7.75,6.35,6.35,4.95,4.25,3.75,6.35,6.35,4.95,4.25,3.75
+Home Improvement,Lights & Lighting,Indoor Lighting,Lifestyle 2,Home Improvement,5.5,7.5,10.0,9.2,8.6,8.6,7.2,6.5,6.0,7.8,7.8,6.4,5.7,5.2
+Home Improvement,Lights & Lighting,Portable Lighting,Lifestyle 2,Home Improvement,5.5,7.5,10.0,9.2,8.64,8.34,6.97,6.22,5.62,7.84,7.54,6.17,5.42,4.82
+Home Improvement,Lights & Lighting,Outdoor Lighting,Lifestyle 2,Home Improvement,5.5,7.5,10.0,9.2,8.6,8.59,7.19,6.49,5.99,7.8,7.79,6.39,5.69,5.19
+Home Improvement,Lights & Lighting,Lighting Accessories,Lifestyle 2,Home Improvement,5.5,7.5,10.0,9.2,8.6,8.6,7.2,6.5,6.0,7.8,7.8,6.4,5.7,5.2
+Home Improvement,Lights & Lighting,Commercial Lighting,Lifestyle 2,Home Improvement,5.5,7.5,10.0,9.2,8.61,8.53,7.14,6.43,5.9,7.81,7.73,6.34,5.63,5.1
+Home Improvement,Electrical Equipment & Supplies,Electrical Sockets & Accessories,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Improvement,Electrical Equipment & Supplies,Switches & Accessories,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Improvement,Electrical Equipment & Supplies,Relays & Breakers,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Improvement,Electrical Equipment & Supplies,Wires & Cables,Lifestyle 2,Home Improvement,5.5,7.5,6.25,12.2,4.85,4.85,3.45,2.75,2.25,10.8,10.8,9.4,8.7,8.2
+Home Improvement,Electrical Equipment & Supplies,Connectors & Terminals,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Improvement,Electrical Equipment & Supplies,Transformers,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Improvement,Electrical Equipment & Supplies,Power Supplies,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Improvement,Electrical Equipment & Supplies,Power Savers,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Improvement,Electrical Equipment & Supplies,"Motors, Generators & Accessories",Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Health,Prescription Medication,Heart Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Menswear & Underwear,Men's Suits & Overalls,,Fashion,Menswear & Underwear,5.0,8.0,9.25,10.95,8.62,6.66,6.03,5.22,4.3,10.32,8.36,7.73,6.92,6.0
+Beauty & Personal Care,Bath & Body Care,Breast Care,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.57,6.99,6.31,5.58,4.77,10.27,8.69,8.01,7.28,6.47
+Health,Prescription Medication,Urinary Tract & Prostate Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Health,Vaporizer,Vape Atomizer,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Toys & Hobbies,Games & Puzzles,,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Computers & Office Equipment,Office Stationery & Supplies,Office Binding Supplies,Lifestyle 1,Stationery,4.0,4.0,6.25,9.2,4.65,6.25,4.65,4.25,4.25,7.6,9.2,7.6,7.2,7.2
+Baby & Maternity,Formula Milk & Baby Food,Snack,FMCG,Mom & Babies,4.0,7.0,5.75,7.2,3.5,3.5,3.5,3.5,2.75,4.95,4.95,4.95,4.95,4.2
+Fashion Accessories,Hair Extensions & Wigs,,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.7,7.87,6.58,5.72,4.96,10.4,9.57,8.28,7.42,6.66
+Muslim Fashion,Islamic Sportswear,,Fashion,Muslim Fashion,5.5,8.0,10.0,12.2,8.68,8.03,6.71,5.89,5.18,10.88,10.23,8.91,8.09,7.38
+Health,Prescription Medication,"Fertility, Hormone & Contraception Drugs",FMCG,Health,4.0,6.5,7.5,6.2,5.0,5.0,5.0,5.0,5.0,3.7,3.7,3.7,3.7,3.7
+Baby & Maternity,Baby Safety,,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.7,7.9,6.6,5.75,5.0,10.4,9.6,8.3,7.45,6.7
+Fashion Accessories,Hair Accessories,,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.68,8.06,6.74,5.92,5.23,10.38,9.76,8.44,7.62,6.93
+Jewelry Accessories & Derivatives,Silver,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.43,2.7,2.38,2.05,1.32,3.38,1.65,1.33,1.0,0.27
+"Books, Magazines & Audio",Lifestyle & Hobbies,,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Baby & Maternity,Nursing & Feeding,Baby Bottles & Accessories,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Nursing & Feeding,Breast Pumps & Accessories,FMCG,Mom & Babies,4.0,7.0,9.5,11.7,8.2,7.4,6.1,5.25,4.5,10.4,9.6,8.3,7.45,6.7
+Baby & Maternity,Nursing & Feeding,Formula & Milk Storage & Organization,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Nursing & Feeding,Baby Utensils,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Nursing & Feeding,Baby Bottle Boxes & Drying Racks,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Nursing & Feeding,Dummies,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.56,7.07,6.38,5.66,4.88,10.26,8.77,8.08,7.36,6.58
+Baby & Maternity,Nursing & Feeding,"Baby Bottle Warmers, Coolers & Sterilizers",FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Nursing & Feeding,Food Processors,FMCG,Mom & Babies,4.0,7.0,7.75,11.7,6.45,5.65,4.35,3.5,2.75,10.4,9.6,8.3,7.45,6.7
+Baby & Maternity,Nursing & Feeding,Nursing Covers,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.86,6.77,5.63,4.54,3.39,10.56,8.47,7.33,6.24,5.09
+Baby & Maternity,Nursing & Feeding,Breast Pads,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.7,7.9,6.6,5.75,5.0,10.4,9.6,8.3,7.45,6.7
+Baby & Maternity,Nursing & Feeding,Baby Bottle Cleaners,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.59,6.84,6.19,5.42,4.56,10.29,8.54,7.89,7.12,6.26
+Baby & Maternity,Nursing & Feeding,Breastfeeding Pillows,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.75,7.56,6.31,5.38,4.51,10.45,9.26,8.01,7.08,6.21
+Baby & Maternity,Baby Furniture,Mattresses & Bedding,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Furniture,Potty Training & Commode Chairs,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.7,7.9,6.6,5.75,5.0,10.4,9.6,8.3,7.45,6.7
+Baby & Maternity,Baby Furniture,Baby Chairs,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Home Improvement,Smart Home Systems,,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Baby & Maternity,Baby Furniture,"Bouncers, Jumpers & Swings",FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.6,6.83,6.18,5.41,4.54,10.3,8.53,7.88,7.11,6.24
+Baby & Maternity,Baby Furniture,Baby Walkers,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Furniture,Changing Tables,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Furniture,Baby Tables & Desks,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Womenswear & Underwear,Women's Special Clothing,,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.54,7.21,6.5,5.82,5.09,10.24,8.91,8.2,7.52,6.79
+Baby & Maternity,Baby Toys,Playgyms & Playmats,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.56,7.1,6.41,5.7,4.93,10.26,8.8,8.11,7.4,6.63
+Baby & Maternity,Baby Toys,Playpens,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Baby Sports & Outdoor Play,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Rocking Horses & Animals,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Early Education & Smart Toys,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Bath Toys,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Baby Sound Toys,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.57,7.04,6.35,5.63,4.84,10.27,8.74,8.05,7.33,6.54
+Baby & Maternity,Baby Toys,Baby Pretend Play,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Dolls & Stuffed Toys,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.56,7.11,6.42,5.71,4.95,10.26,8.81,8.12,7.41,6.65
+Baby & Maternity,Baby Toys,Gift Sets,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Toy Figures & Models,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Roly-Poly Toys,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Mirrors,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Indoor Climbers & Play Structures,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Car Seat & Stroller Toys,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.75,7.57,6.31,5.39,4.52,10.45,9.27,8.01,7.09,6.22
+Baby & Maternity,Baby Toys,Balls,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Toys,Baby Electric & Remote Control Toys,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.62,6.69,6.05,5.25,4.34,10.32,8.39,7.75,6.95,6.04
+Baby & Maternity,Baby Care & Health,Baby Skincare,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.55,7.15,6.45,5.75,5.0,7.75,6.35,5.65,4.95,4.2
+"Books, Magazines & Audio",Magazines & Newspapers,,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,12.2,8.7,7.9,6.6,5.75,5.0,10.9,10.1,8.8,7.95,7.2
+Baby & Maternity,Baby Care & Health,Hair Care & Body Wash,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.55,7.15,6.45,5.75,5.0,7.75,6.35,5.65,4.95,4.2
+Household Appliances,Kitchen Appliances,Electric Steamers,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.47,5.96,4.93,4.29,3.97,5.92,5.41,4.38,3.74,3.42
+Baby & Maternity,Baby Care & Health,Baby Vitamins & Supplements,FMCG,Mom & Babies,4.0,7.0,7.5,8.95,6.4,5.4,4.3,3.5,2.75,7.85,6.85,5.75,4.95,4.2
+Baby & Maternity,Baby Care & Health,"Pacifiers, Teethers & Teething Relief",FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Care & Health,Baby Bath Supplies,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.55,7.15,6.45,5.75,5.0,7.75,6.35,5.65,4.95,4.2
+Baby & Maternity,Baby Care & Health,Baby Baths & Bath Seats,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Care & Health,Towels & Shower Caps,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Care & Health,Baby Hair Trimmers,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.55,7.15,6.45,5.75,5.0,7.75,6.35,5.65,4.95,4.2
+Baby & Maternity,Baby Care & Health,Wipes & Holders,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.55,7.15,6.45,5.75,5.0,7.75,6.35,5.65,4.95,4.2
+Baby & Maternity,Baby Care & Health,Fragrances,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.56,7.09,6.4,5.68,4.91,7.76,6.29,5.6,4.88,4.11
+Baby & Maternity,Baby Care & Health,Baby Grooming Tools,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.56,7.06,6.38,5.66,4.88,7.76,6.26,5.58,4.86,4.08
+Baby & Maternity,Baby Care & Health,Laundry Detergent,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.55,7.15,6.45,5.75,5.0,7.75,6.35,5.65,4.95,4.2
+Baby & Maternity,Baby Care & Health,Baby Hand Sanitizer,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.55,7.15,6.45,5.75,5.0,7.75,6.35,5.65,4.95,4.2
+Baby & Maternity,Baby Care & Health,Baby Hair Dryers,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.5,5.74,4.99,4.24,2.98,7.7,4.94,4.19,3.44,2.18
+Baby & Maternity,Baby Care & Health,Medicine Dispensers,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.59,6.87,6.21,5.45,4.61,7.79,6.07,5.41,4.65,3.81
+Baby & Maternity,Baby Care & Health,Scales,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.55,7.15,6.45,5.75,5.0,7.75,6.35,5.65,4.95,4.2
+Baby & Maternity,Baby Care & Health,Insect & Pest Repellents,FMCG,Mom & Babies,4.0,7.0,10.0,9.2,8.77,7.42,6.19,5.24,4.32,7.97,6.62,5.39,4.44,3.52
+Baby & Maternity,Baby Care & Health,Height & Circumference Measuring Devices,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.45,4.4,3.6,2.8,1.07,7.65,3.6,2.8,2.0,0.27
+Baby & Maternity,Baby Care & Health,Hand & Footprint Makers,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.59,6.85,6.19,5.43,4.57,7.79,6.05,5.39,4.63,3.77
+Baby & Maternity,Baby Care & Health,Baby Clothes Sterilizers,FMCG,Mom & Babies,4.0,7.0,9.25,8.45,8.59,6.89,6.23,5.48,4.63,7.79,6.09,5.43,4.68,3.83
+Baby & Maternity,Formula Milk & Baby Food,Growth Milk Formula,FMCG,Mom & Babies,4.0,7.0,5.75,7.2,3.5,3.5,3.5,3.5,2.75,4.95,4.95,4.95,4.95,4.2
+Baby & Maternity,Formula Milk & Baby Food,"Oatmeal, Puree & Cereal",FMCG,Mom & Babies,4.0,7.0,5.75,7.2,3.5,3.5,3.5,3.5,2.75,4.95,4.95,4.95,4.95,4.2
+Baby & Maternity,Formula Milk & Baby Food,Infant Formula,FMCG,Mom & Babies,4.0,7.0,5.75,7.2,2.75,2.75,2.75,2.75,2.75,4.2,4.2,4.2,4.2,4.2
+Health,Food Supplements,Weight Management,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Baby & Maternity,Formula Milk & Baby Food,Beverages,FMCG,Mom & Babies,4.0,7.0,5.25,7.2,3.0,3.0,3.0,3.0,2.25,4.95,4.95,4.95,4.95,4.2
+Baby & Maternity,Maternity Supplies,Maternity Vitamins & Supplement,FMCG,Mom & Babies,4.0,7.0,9.5,11.7,8.2,7.4,6.1,5.25,4.5,10.4,9.6,8.3,7.45,6.7
+Baby & Maternity,Maternity Supplies,Maternity Skincare,FMCG,Mom & Babies,4.0,7.0,9.5,11.7,8.23,7.17,5.9,5.0,4.17,10.43,9.37,8.1,7.2,6.37
+Baby & Maternity,Maternity Supplies,Maternity Clothing & Accessories,FMCG,Mom & Babies,4.0,7.0,9.25,11.45,8.16,7.07,5.98,5.16,4.39,10.36,9.27,8.18,7.36,6.59
+Baby & Maternity,Maternity Supplies,Supporting Belts,FMCG,Mom & Babies,4.0,7.0,9.5,11.7,8.23,7.16,5.89,4.99,4.15,10.43,9.36,8.09,7.19,6.35
+Baby & Maternity,Maternity Supplies,Milk Formula for Pregnant & Lactating Women,FMCG,Mom & Babies,4.0,7.0,9.5,11.7,8.2,7.4,6.1,5.25,4.5,10.4,9.6,8.3,7.45,6.7
+Baby & Maternity,Maternity Supplies,Maternity Underwear,FMCG,Mom & Babies,4.0,7.0,9.25,11.45,8.18,6.94,5.87,5.02,4.2,10.38,9.14,8.07,7.22,6.4
+Baby & Maternity,Maternity Supplies,Nursing Clothes,FMCG,Mom & Babies,4.0,7.0,9.25,11.45,8.15,7.15,6.05,5.25,4.5,10.35,9.35,8.25,7.45,6.7
+Baby & Maternity,Maternity Supplies,Maternity Pillows,FMCG,Mom & Babies,4.0,7.0,9.5,11.7,8.24,7.15,5.89,4.98,4.14,10.44,9.35,8.09,7.18,6.34
+Tools & Hardware,Soldering Equipment,,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Baby & Maternity,Maternity Supplies,Maternity Seat Belts & Accessories,FMCG,Mom & Babies,4.0,7.0,9.5,11.7,8.2,7.37,6.08,5.22,4.46,10.4,9.57,8.28,7.42,6.66
+"Books, Magazines & Audio",Economics & Management,,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.71,7.8,6.51,5.64,4.85,6.91,6.0,4.71,3.84,3.05
+Toys & Hobbies,Electric & Remote Control Toys,,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Baby & Maternity,Baby Travel Essentials,Diaper Bags,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.7,7.9,6.6,5.75,5.0,10.4,9.6,8.3,7.45,6.7
+Menswear & Underwear,Men's Special Clothing,,Fashion,Menswear & Underwear,5.0,8.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Luggage & Bags,Bag Accessories,,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.69,7.99,6.68,5.85,5.13,10.39,9.69,8.38,7.55,6.83
+Beauty & Personal Care,Eye & Ear Care,Lens Solutions & Eyedrops,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.71,7.85,6.56,5.7,4.93,7.91,7.05,5.76,4.9,4.13
+Muslim Fashion,Women's Islamic Clothing,Culottes & Palazzo Pants,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.54,7.25,6.54,5.86,5.15,10.24,8.95,8.24,7.56,6.85
+Phones & Electronics,Phone Accessories,Mobile Phone Parts,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Health,Prescription Medication,Antiviral Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Sports & Outdoor,Water Sports Equipment,,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Fashion Accessories,Clothes Accessories,Belts,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.62,8.45,7.07,6.34,5.78,10.32,10.15,8.77,8.04,7.48
+Fashion Accessories,Clothes Accessories,Hats,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.65,8.28,6.92,6.15,5.54,10.35,9.98,8.62,7.85,7.24
+Collectibles,Trading Cards & Accessories,,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Fashion Accessories,Clothes Accessories,Collar Clips & Brooches,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.63,8.42,7.04,6.3,5.74,10.33,10.12,8.74,8.0,7.44
+Fashion Accessories,Clothes Accessories,Face Covering Masks & Accessories,Fashion,Fashion Accessories,6.0,7.5,9.25,11.45,8.47,7.68,6.9,6.32,5.75,10.67,9.88,9.1,8.52,7.95
+Fashion Accessories,Clothes Accessories,Scarves & Shawls,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.61,8.52,7.13,6.41,5.88,10.31,10.22,8.83,8.11,7.58
+Fashion Accessories,Clothes Accessories,Ties & Bow ties,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Fashion Accessories,Clothes Accessories,Fashion Accessory Sets,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.66,8.17,6.83,6.04,5.39,10.36,9.87,8.53,7.74,7.09
+"Books, Magazines & Audio",Science & Technology,,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Fashion Accessories,Clothes Accessories,Handkerchiefs,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.63,8.4,7.03,6.28,5.71,10.33,10.1,8.73,7.98,7.41
+Fashion Accessories,Clothes Accessories,Earmuffs,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Instant Food,Instant Hotpot,FMCG,Food & Beverages,5.0,6.5,7.75,8.2,6.36,6.25,4.86,4.14,3.6,6.81,6.7,5.31,4.59,4.05
+Household Appliances,Home Appliances,Household Appliance Parts,Automotive & Electronics,Home Appliances,4.0,6.0,6.25,7.2,5.19,4.65,3.59,2.93,2.65,6.14,5.6,4.54,3.88,3.6
+Fashion Accessories,Costume Jewelry & Accessories,Bracelets & Bangles,Fashion,Fashion Accessories,6.0,7.5,5.25,7.2,4.74,3.19,2.69,2.04,1.31,6.69,5.14,4.64,3.99,3.26
+Fashion Accessories,Costume Jewelry & Accessories,Necklaces,Fashion,Fashion Accessories,6.0,7.5,5.25,7.2,4.74,3.25,2.73,2.1,1.39,6.69,5.2,4.68,4.05,3.34
+Fashion Accessories,Costume Jewelry & Accessories,Rings,Fashion,Fashion Accessories,6.0,7.5,5.25,7.2,4.67,3.13,2.55,1.98,1.22,6.62,5.08,4.5,3.93,3.17
+Fashion Accessories,Costume Jewelry & Accessories,Earrings,Fashion,Fashion Accessories,6.0,7.5,5.25,7.2,4.63,1.98,1.37,0.75,0.0,6.58,3.93,3.32,2.7,1.53
+Fashion Accessories,Costume Jewelry & Accessories,Keychains,Fashion,Fashion Accessories,6.0,7.5,8.0,9.7,5.23,6.36,3.59,2.49,1.9,6.93,8.06,5.29,4.19,3.6
+Fashion Accessories,Costume Jewelry & Accessories,Anklets,Fashion,Fashion Accessories,6.0,7.5,5.25,7.2,4.66,2.61,2.01,1.42,0.48,6.61,4.56,3.96,3.37,2.43
+Fashion Accessories,Costume Jewelry & Accessories,Jewelry Sets,Fashion,Fashion Accessories,6.0,7.5,4.75,3.7,4.44,2.97,2.65,2.34,1.7,3.39,1.92,1.6,1.29,0.65
+Fashion Accessories,Costume Jewelry & Accessories,Charms & Pendants,Fashion,Fashion Accessories,6.0,7.5,5.25,7.2,4.61,1.21,0.57,0.0,0.0,6.56,3.16,2.52,1.87,0.43
+Fashion Accessories,Costume Jewelry & Accessories,Body Jewelry,Fashion,Fashion Accessories,6.0,7.5,4.75,3.7,4.4,2.01,1.67,1.32,0.34,3.35,0.96,0.62,0.27,0.0
+Fashion Accessories,Costume Jewelry & Accessories,Jewelry Adjusters & Protectors,Fashion,Fashion Accessories,6.0,7.5,4.75,3.7,4.45,3.48,3.19,2.89,2.44,3.4,2.43,2.14,1.84,1.39
+Collectibles,Entertainment,,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Muslim Fashion,Islamic Accessories,,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.58,6.92,6.26,5.51,4.68,10.28,8.62,7.96,7.21,6.38
+Tools & Hardware,Tool Organizers,,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.58,8.71,7.29,6.62,6.16,10.78,10.91,9.49,8.82,8.36
+Health,OTC Medications & Treatments,Digestion & Nausea,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Household Appliances,Kitchen Appliances,Coffee Machines & Accessories,Automotive & Electronics,Home Appliances,4.0,6.0,7.5,6.95,6.51,6.02,5.03,4.41,4.13,5.96,5.47,4.48,3.86,3.58
+Pet Supplies,Small Animal Supplies,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Health,Prescription Medication,Anti-inflammatory Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Phones & Electronics,Phone Accessories,Phone Straps & Charms,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.88,9.78,9.65,9.57,9.37,11.58,11.48,11.35,11.27,11.07
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Airsoft,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Health,Prescription Medication,Eye Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Computers & Office Equipment,Office Stationery & Supplies,Calendars & Accessories,Lifestyle 1,Stationery,4.0,4.0,8.0,7.2,5.8,8.0,5.8,5.25,5.25,5.0,7.2,5.0,4.45,4.45
+"Books, Magazines & Audio",Education & Schooling,Counseling Books,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Phones & Electronics,Cameras & Photography,Security Cameras & Systems,Automotive & Electronics,Audio & Camera,4.0,3.0,7.75,8.2,7.63,7.57,7.45,7.38,7.25,8.08,8.02,7.9,7.83,7.7
+Phones & Electronics,Cameras & Photography,Drones & Accessories,Automotive & Electronics,Audio & Camera,4.0,3.0,7.5,7.5,7.4,7.36,7.26,7.2,7.13,7.4,7.36,7.26,7.2,7.13
+Phones & Electronics,Cameras & Photography,Camera Accessories,Automotive & Electronics,Audio & Camera,4.0,3.0,7.75,10.0,7.63,7.57,7.45,7.38,7.25,9.88,9.82,9.7,9.62,9.5
+Fashion Accessories,Clothes Accessories,Gloves,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.59,8.66,7.26,6.57,6.09,10.29,10.36,8.96,8.27,7.79
+Phones & Electronics,Cameras & Photography,Camera Lenses,Automotive & Electronics,Audio & Camera,4.0,3.0,7.5,6.95,7.4,7.36,7.26,7.2,7.13,6.85,6.81,6.71,6.65,6.58
+Phones & Electronics,Cameras & Photography,Mirrorless Cameras,Automotive & Electronics,Audio & Camera,4.0,3.0,7.5,6.95,7.4,7.36,7.26,7.2,7.13,6.85,6.81,6.71,6.65,6.58
+Phones & Electronics,Cameras & Photography,Camera Care,Automotive & Electronics,Audio & Camera,4.0,3.0,9.5,8.2,9.38,9.32,9.2,9.12,9.0,8.08,8.02,7.9,7.83,7.7
+Phones & Electronics,Cameras & Photography,Instant Cameras,Automotive & Electronics,Audio & Camera,4.0,3.0,7.5,6.95,7.4,7.36,7.26,7.2,7.13,6.85,6.81,6.71,6.65,6.58
+Phones & Electronics,Cameras & Photography,DSLRs,Automotive & Electronics,Audio & Camera,4.0,3.0,7.5,6.95,7.12,6.93,6.54,6.64,5.87,6.57,6.38,5.99,6.09,5.32
+Phones & Electronics,Cameras & Photography,Video Camcorders,Automotive & Electronics,Audio & Camera,4.0,3.0,7.5,6.95,7.4,7.36,7.26,7.2,7.13,6.85,6.81,6.71,6.65,6.58
+Phones & Electronics,Cameras & Photography,Point & Shoot Cameras,Automotive & Electronics,Audio & Camera,4.0,3.0,7.5,6.95,7.4,7.36,7.26,7.2,7.13,6.85,6.81,6.71,6.65,6.58
+Phones & Electronics,Cameras & Photography,Film Cameras,Automotive & Electronics,Audio & Camera,4.0,3.0,9.5,9.5,9.38,9.32,9.2,9.12,9.0,9.38,9.32,9.2,9.12,9.0
+Home Improvement,Solar & Wind Power,,Lifestyle 2,Home Improvement,5.5,7.5,9.25,11.45,8.45,7.85,7.05,6.5,6.0,10.65,10.05,9.25,8.7,8.2
+Phones & Electronics,Audio & Video,Speakers,Automotive & Electronics,Audio & Camera,4.0,3.0,9.5,9.2,9.38,9.32,9.2,9.12,9.0,9.08,9.02,8.9,8.82,8.7
+Phones & Electronics,Audio & Video,Microphones,Automotive & Electronics,Audio & Camera,4.0,3.0,7.75,9.2,7.63,7.57,7.45,7.38,7.25,9.08,9.02,8.9,8.82,8.7
+Phones & Electronics,Audio & Video,Projectors,Automotive & Electronics,Computers & Office Equipment,4.0,3.0,4.75,3.0,4.73,4.71,4.69,4.67,4.5,2.98,2.96,2.94,2.93,2.75
+Phones & Electronics,Audio & Video,Audio & Video Accessories,Automotive & Electronics,Audio & Camera,4.0,3.0,9.5,9.2,9.38,9.32,9.2,9.12,9.0,9.08,9.02,8.9,8.82,8.7
+Phones & Electronics,Audio & Video,AV Receivers,Automotive & Electronics,Audio & Camera,4.0,3.0,7.75,12.2,7.63,7.57,7.45,7.38,7.25,12.08,12.02,11.9,11.82,11.7
+Phones & Electronics,Audio & Video,Amplifiers & Mixers,Automotive & Electronics,Audio & Camera,4.0,3.0,9.5,9.2,9.37,9.31,9.18,9.1,8.95,9.07,9.01,8.88,8.8,8.65
+Phones & Electronics,Audio & Video,Walkie Talkies,Automotive & Electronics,Audio & Camera,4.0,3.0,6.25,9.2,6.13,6.07,5.95,5.88,5.75,9.08,9.02,8.9,8.82,8.7
+Phones & Electronics,Audio & Video,MP3 & MP4 Players,Automotive & Electronics,Audio & Camera,4.0,3.0,9.5,9.2,9.38,9.32,9.2,9.12,9.0,9.08,9.02,8.9,8.82,8.7
+Phones & Electronics,Audio & Video,Radio & Cassette Players,Automotive & Electronics,Audio & Camera,4.0,3.0,9.5,9.2,9.38,9.32,9.2,9.12,9.0,9.08,9.02,8.9,8.82,8.7
+Phones & Electronics,Audio & Video,Voice Recorders,Automotive & Electronics,Audio & Camera,4.0,3.0,9.5,9.2,9.38,9.32,9.2,9.12,9.0,9.08,9.02,8.9,8.82,8.7
+Phones & Electronics,Audio & Video,Home Cinema Systems,Automotive & Electronics,Audio & Camera,4.0,3.0,9.5,7.2,9.38,9.32,9.2,9.12,9.0,7.08,7.02,6.9,6.82,6.7
+Phones & Electronics,Audio & Video,CD & DVD Players,Automotive & Electronics,Audio & Camera,4.0,3.0,9.5,9.2,9.38,9.32,9.2,9.12,9.0,9.08,9.02,8.9,8.82,8.7
+Womenswear & Underwear,Women's Suits & Overalls,Overalls,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Phones & Electronics,Smart & Wearable Devices,Smart Watches,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,8.2,9.9,9.81,9.7,9.62,9.5,8.1,8.01,7.9,7.83,7.7
+Phones & Electronics,Smart & Wearable Devices,Wearable Accessories,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,8.2,9.9,9.81,9.7,9.62,9.5,8.1,8.01,7.9,7.83,7.7
+Phones & Electronics,Phone Accessories,Mobile Lenses & Flashes,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Smart & Wearable Devices,VR Devices,Automotive & Electronics,Wearable & Accessories,4.0,3.0,9.5,11.7,9.4,9.31,9.2,9.12,9.0,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Smart & Wearable Devices,Smart Glasses,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Smart & Wearable Devices,Fitness Trackers,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,8.2,9.9,9.81,9.7,9.62,9.5,8.1,8.01,7.9,7.83,7.7
+Phones & Electronics,Education Devices,Writing Tablets,Automotive & Electronics,Wearable & Accessories,4.0,3.0,7.75,8.2,7.65,7.56,7.45,7.38,7.25,8.1,8.01,7.9,7.83,7.7
+Phones & Electronics,Education Devices,Reading Pens & Devices,Automotive & Electronics,Wearable & Accessories,4.0,3.0,9.5,8.2,9.38,9.27,9.14,9.06,8.85,8.08,7.97,7.84,7.76,7.55
+Phones & Electronics,Education Devices,eReader Device,Automotive & Electronics,Wearable & Accessories,4.0,3.0,9.5,8.2,9.4,9.31,9.2,9.12,9.0,8.1,8.01,7.9,7.83,7.7
+Phones & Electronics,Education Devices,Electronic Notebooks,Automotive & Electronics,Wearable & Accessories,4.0,3.0,9.5,8.2,9.4,9.31,9.2,9.12,9.0,8.1,8.01,7.9,7.83,7.7
+Phones & Electronics,Education Devices,Electronic Learning Devices,Automotive & Electronics,Wearable & Accessories,4.0,3.0,9.5,8.2,9.4,9.31,9.2,9.12,9.0,8.1,8.01,7.9,7.83,7.7
+Phones & Electronics,Education Devices,Education Device Parts & Accessories,Automotive & Electronics,Wearable & Accessories,4.0,3.0,9.5,11.7,9.4,9.31,9.2,9.12,9.0,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Education Devices,E-dictionaries,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,8.2,9.9,9.81,9.7,9.62,9.5,8.1,8.01,7.9,7.83,7.7
+Phones & Electronics,Education Devices,Digital & Smart Pens,Automotive & Electronics,Wearable & Accessories,4.0,3.0,9.5,4.5,9.35,9.22,9.07,8.97,8.65,4.35,4.22,4.07,3.97,3.65
+Health,Vaporizer,Vape Coils,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Tools & Hardware,Industrial Automation,Gas Sensor,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Health,Prescription Medication,Cancer Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Jewelry Accessories & Derivatives,Semiprecious Stones,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.49,4.4,4.14,3.88,3.75,3.44,3.35,3.09,2.83,2.7
+Jewelry Accessories & Derivatives,Diamond,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.48,4.09,3.82,3.54,3.31,3.43,3.04,2.77,2.49,2.26
+Computers & Office Equipment,Office Stationery & Supplies,Cards,Lifestyle 1,Stationery,4.0,4.0,6.25,9.2,4.65,6.25,4.65,4.25,4.25,7.6,9.2,7.6,7.2,7.2
+Computers & Office Equipment,Desktop & Laptop Components,TV Tuner & Video Capture Cards,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.7,4.64,4.58,4.47,4.28,4.13,3.59,3.53,3.42,3.23,3.08
+Health,OTC Medications & Treatments,"Allergies, Sinus & Asthma",FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Womenswear & Underwear,Women's Suits & Overalls,Couples' Clothing Sets,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.57,7.02,6.34,5.61,4.82,10.27,8.72,8.04,7.31,6.52
+Food & Beverages,Staples & Cooking Essentials,Cooking Sauces,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Staples & Cooking Essentials,"Herbs, Spices & Seasonings",FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Staples & Cooking Essentials,Sugar & Sweeteners,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Staples & Cooking Essentials,Rice,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Baby & Maternity,Baby Furniture,Cribs & Beds,FMCG,Mom & Babies,4.0,7.0,9.25,10.95,8.58,6.96,6.29,5.55,4.73,10.28,8.66,7.99,7.25,6.43
+Food & Beverages,Staples & Cooking Essentials,Honey & Maple Syrup,FMCG,Food & Beverages,5.0,6.5,7.75,11.7,6.32,6.54,5.11,4.45,4.02,10.27,10.49,9.06,8.4,7.97
+Food & Beverages,Staples & Cooking Essentials,"Broth, Gravy & Instant Soup",FMCG,Food & Beverages,5.0,6.5,7.75,8.2,6.3,6.7,5.25,4.62,4.25,6.75,7.15,5.7,5.08,4.7
+Food & Beverages,Staples & Cooking Essentials,"Pasta, Noodles & Vermicelli",FMCG,Food & Beverages,5.0,6.5,7.75,8.2,6.3,6.7,5.25,4.62,4.25,6.75,7.15,5.7,5.08,4.7
+Food & Beverages,Staples & Cooking Essentials,Cooking Pastes & Seasoning Kits,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Staples & Cooking Essentials,Flavor Enhancers,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Staples & Cooking Essentials,Vinegar,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Staples & Cooking Essentials,Salt,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Staples & Cooking Essentials,Oils,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Staples & Cooking Essentials,Flour,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.67,5.22,4.59,4.21,5.75,6.12,4.67,4.04,3.66
+Food & Beverages,Staples & Cooking Essentials,Beans & Grains,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Staples & Cooking Essentials,Dried Foods,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.35,6.38,4.97,4.28,3.79,5.8,5.83,4.42,3.73,3.24
+"Books, Magazines & Audio",Video & Music,,Lifestyle 1,Music & Collectibles,5.0,8.0,9.5,8.2,8.2,7.4,6.1,5.25,4.5,6.9,6.1,4.8,3.95,3.2
+Food & Beverages,Baking,Condensed Milk,FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.05,8.45,7.0,6.38,6.0,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Baking,Cheese & Cheese Powder,FMCG,Food & Beverages,5.0,6.5,9.25,11.45,8.0,8.2,6.95,6.37,6.0,10.2,10.4,9.15,8.58,8.2
+Food & Beverages,Baking,Creamers,FMCG,Food & Beverages,5.0,6.5,9.25,11.45,8.0,8.2,6.95,6.37,6.0,10.2,10.4,9.15,8.58,8.2
+Food & Beverages,Baking,Marshmallows,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.59,8.69,7.27,6.59,6.12,10.29,10.39,8.97,8.29,7.82
+Food & Beverages,Baking,"Frosting, Icing & Decorations",FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Baking,Food Flavoring & Extracts,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Baking,Food Coloring,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Baking,Cream,FMCG,Food & Beverages,5.0,6.5,9.25,11.45,8.0,8.2,6.95,6.37,6.0,10.2,10.4,9.15,8.58,8.2
+Food & Beverages,Baking,Butter & Margarine,FMCG,Food & Beverages,5.0,6.5,9.25,11.45,8.0,8.2,6.95,6.37,6.0,10.2,10.4,9.15,8.58,8.2
+Food & Beverages,Baking,Breadcrumbs & Stuffing,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Baking,Baking Powder & Soda,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Baking,Baking Mixes,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Baking,Baking Flours,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.31,6.66,5.22,4.58,4.19,5.76,6.11,4.67,4.03,3.64
+Food & Beverages,Snacks,Dried Snacks,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.58,8.72,7.3,6.62,6.16,10.28,10.42,9.0,8.32,7.86
+Food & Beverages,Snacks,Chocolate & Chocolate Snacks,FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.05,8.45,7.0,6.38,6.0,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Snacks,"Biscuits, Cookies & Wafers",FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Snacks,Crisps & Puffed Snacks,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.55,8.94,7.49,6.86,6.48,10.25,10.64,9.19,8.56,8.18
+Food & Beverages,Snacks,Snack Cakes & Pastries,FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.05,8.45,7.0,6.38,6.0,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Snacks,Gift Sets,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Snacks,Popcorn,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Snacks,Seaweed,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Snacks,Candy,FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.08,8.27,6.85,6.19,5.75,10.28,10.47,9.05,8.39,7.95
+Food & Beverages,Snacks,Bars,FMCG,Food & Beverages,5.0,6.5,7.75,11.7,6.3,6.7,5.25,4.62,4.25,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Snacks,Nuts & Peas,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Snacks,Seeds,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Snacks,Plant-based & Gluten Snacks,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.6,8.57,7.18,6.47,5.96,10.3,10.27,8.88,8.17,7.66
+Food & Beverages,Snacks,Custard Puddings & Jelly,FMCG,Food & Beverages,5.0,6.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Snacks,Chewing & Bubble Gum,FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.12,7.98,6.6,5.87,5.33,10.32,10.18,8.8,8.07,7.53
+Food & Beverages,Fresh & Frozen Food,Cakes & Pies,FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.05,8.45,7.0,6.38,6.0,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Fresh & Frozen Food,Prepared Meals,FMCG,Food & Beverages,5.0,6.5,9.5,8.2,8.05,8.45,7.0,6.38,6.0,6.75,7.15,5.7,5.08,4.7
+Food & Beverages,Fresh & Frozen Food,Meat,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Fresh & Frozen Food,Processed Meat & Seafood,FMCG,Food & Beverages,5.0,6.5,7.75,11.7,6.3,6.7,5.25,4.62,4.25,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Fresh & Frozen Food,Soups & Stews,FMCG,Food & Beverages,5.0,6.5,7.5,9.7,6.05,6.45,5.0,4.38,4.0,8.25,8.65,7.2,6.58,6.2
+Food & Beverages,Fresh & Frozen Food,Frozen Food,FMCG,Food & Beverages,5.0,6.5,7.75,11.7,6.33,6.48,5.07,4.39,3.94,10.28,10.43,9.02,8.34,7.89
+Food & Beverages,Fresh & Frozen Food,Vegetarian Meat Alternatives,FMCG,Food & Beverages,5.0,6.5,7.75,11.7,6.32,6.54,5.11,4.45,4.01,10.27,10.49,9.06,8.4,7.96
+Food & Beverages,Fresh & Frozen Food,Vegetables,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Fresh & Frozen Food,Tofu,FMCG,Food & Beverages,5.0,6.5,7.75,8.2,6.3,6.7,5.25,4.62,4.25,6.75,7.15,5.7,5.08,4.7
+Food & Beverages,Fresh & Frozen Food,Seafood,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Fresh & Frozen Food,Sandwiches & Wraps,FMCG,Food & Beverages,5.0,6.5,7.5,9.7,6.05,6.45,5.0,4.38,4.0,8.25,8.65,7.2,6.58,6.2
+Food & Beverages,Fresh & Frozen Food,Pizza & Focaccia,FMCG,Food & Beverages,5.0,6.5,7.5,9.7,6.05,6.45,5.0,4.38,4.0,8.25,8.65,7.2,6.58,6.2
+Food & Beverages,Fresh & Frozen Food,Pastries,FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.05,8.45,7.0,6.38,6.0,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Fresh & Frozen Food,Pasta & Sauces,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Fresh & Frozen Food,Mushroom,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Fresh & Frozen Food,Meal Kits,FMCG,Food & Beverages,5.0,6.5,7.5,9.7,6.06,6.36,4.93,4.28,3.88,8.26,8.56,7.13,6.48,6.08
+Food & Beverages,Fresh & Frozen Food,Ice Cream,FMCG,Food & Beverages,5.0,6.5,7.75,11.7,6.3,6.7,5.25,4.62,4.25,10.25,10.65,9.2,8.58,8.2
+Food & Beverages,Fresh & Frozen Food,Fruit,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Food & Beverages,Fresh & Frozen Food,Eggs,FMCG,Food & Beverages,5.0,6.5,7.5,6.95,6.25,6.45,5.2,4.63,4.25,5.7,5.9,4.65,4.08,3.7
+Food & Beverages,Fresh & Frozen Food,Deli,FMCG,Food & Beverages,5.0,6.5,7.5,9.7,6.05,6.45,5.0,4.38,4.0,8.25,8.65,7.2,6.58,6.2
+Food & Beverages,Fresh & Frozen Food,Bread,FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.05,8.45,7.0,6.38,6.0,10.25,10.65,9.2,8.58,8.2
+Health,Medical Supplies,Bathroom Scales,FMCG,Health,4.0,6.5,7.5,6.2,6.15,5.75,4.4,3.62,3.0,4.85,4.45,3.1,2.32,1.7
+Health,Medical Supplies,Health Monitors & Tests,FMCG,Health,4.0,6.5,7.5,5.2,6.15,5.75,4.4,3.62,3.0,3.85,3.45,2.1,1.32,0.7
+Health,Medical Supplies,First Aid Supplies,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Health,Medical Supplies,Thermometers,FMCG,Health,4.0,6.5,7.5,5.2,6.15,5.75,4.4,3.62,3.0,3.85,3.45,2.1,1.32,0.7
+Health,Medical Supplies,PPE Masks,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Health,Medical Supplies,Medical Masks,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Health,Medical Supplies,Wheelchairs,FMCG,Health,4.0,6.5,9.5,7.2,8.15,7.75,6.4,5.62,5.0,5.85,5.45,4.1,3.32,2.7
+Health,Medical Supplies,Disinfectant Wipes,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Beauty & Personal Care,Eye & Ear Care,Contact Lens Conditioning Kits,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.7,7.9,6.6,5.75,5.0,7.9,7.1,5.8,4.95,4.2
+Health,Medical Supplies,Walking Sticks,FMCG,Health,4.0,6.5,7.5,5.2,6.15,5.75,4.4,3.62,3.0,3.85,3.45,2.1,1.32,0.7
+Health,Medical Supplies,Smoking Cessation,FMCG,Health,4.0,6.5,9.5,9.2,8.15,7.75,6.4,5.62,5.0,7.85,7.45,6.1,5.32,4.7
+Health,Medical Supplies,Sleep & Snoring,FMCG,Health,4.0,6.5,9.5,7.2,8.15,7.75,6.4,5.62,5.0,5.85,5.45,4.1,3.32,2.7
+Health,Medical Supplies,Respiratory Aids & Accessories,FMCG,Health,4.0,6.5,7.5,5.2,6.15,5.75,4.4,3.62,3.0,3.85,3.45,2.1,1.32,0.7
+Health,Medical Supplies,Laboratory Tools,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Health,Medical Supplies,Hearing Aids,FMCG,Health,4.0,6.5,9.5,7.2,8.15,7.75,6.4,5.62,5.0,5.85,5.45,4.1,3.32,2.7
+Health,Medical Supplies,Family Planning Tests,FMCG,Health,4.0,6.5,7.5,9.7,6.15,5.75,4.4,3.62,3.0,8.35,7.95,6.6,5.82,5.2
+Health,Medical Supplies,Electric Stimulators,FMCG,Health,4.0,6.5,7.5,5.2,6.15,5.75,4.4,3.62,3.0,3.85,3.45,2.1,1.32,0.7
+Health,Medical Supplies,Braces & Supports,FMCG,Health,4.0,6.5,10.0,9.2,8.65,8.25,6.9,6.12,5.5,7.85,7.45,6.1,5.32,4.7
+Sports & Outdoor,Sports & Outdoor Accessories,Shoe Bags,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Health,Vaporizer,Vaporizer Package,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Pre-Owned,Refurbished Phones & Electronics,,Automotive & Electronics,Handphone (Devices),4.0,4.0,4.75,3.0,4.42,2.39,2.05,1.72,0.87,2.67,0.64,0.3,0.0,0.0
+Food & Beverages,Instant Food,Instant Rice & Porridge,FMCG,Food & Beverages,5.0,6.5,7.75,8.2,6.35,6.33,4.93,4.23,3.72,6.8,6.78,5.38,4.68,4.17
+Womenswear & Underwear,Women's Suits & Overalls,Family Clothing Sets,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.57,6.99,6.32,5.58,4.78,10.27,8.69,8.02,7.28,6.48
+Health,OTC Medications & Treatments,Scars & Stretchmarks,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Automotive & Motorcycle,Car,SUV & MPV Car,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,2.5,2.5,2.48,1.66,1.64,1.75,1.5,2.48,1.66,1.64,1.75,1.5
+Automotive & Motorcycle,Car Repair Tools,Assembly & Disassembly Tools,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.97,8.01,7.73,7.51,7.14,11.17,10.21,9.93,9.71,9.34
+Automotive & Motorcycle,Car Repair Tools,Tire Repair & Fitting Tools,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.41,8.14,7.88,7.62,11.18,10.61,10.34,10.07,9.82
+Automotive & Motorcycle,Car Repair Tools,Engine & Transmission Repair Tools,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.41,8.14,7.88,7.62,11.18,10.61,10.34,10.07,9.82
+Automotive & Motorcycle,Car Repair Tools,Diagnostic Tools,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,9.25,8.98,8.32,8.05,7.8,7.52,8.98,8.32,8.05,7.8,7.52
+Automotive & Motorcycle,Car Repair Tools,Car Body Repair Tools,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.97,7.89,7.61,7.41,7.01,11.17,10.09,9.81,9.61,9.21
+Automotive & Motorcycle,Car Repair Tools,Code Readers & Scanners,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.94,6.9,6.59,6.52,5.82,11.14,9.1,8.79,8.72,8.02
+Automotive & Motorcycle,Car Repair Tools,Sheet Metal Tools,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.4,8.13,7.86,7.61,11.18,10.6,10.33,10.06,9.81
+Automotive & Motorcycle,Car Repair Tools,Car Inspection Tools,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.45,8.98,8.41,8.14,7.88,7.62,11.18,10.61,10.34,10.07,9.82
+Automotive & Motorcycle,Car Repair Tools,Car Battery Repair Tools,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Automotive & Motorcycle,Car Lights,Headlight Bulbs (LED),Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.55,8.13,7.65,7.37,11.78,11.25,10.83,10.35,10.07
+Automotive & Motorcycle,Car Lights,Fog Lights,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.07,8.16,7.73,7.3,6.9,11.77,10.86,10.43,10.0,9.6
+Automotive & Motorcycle,Car Lights,Indicator Lights,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.07,8.45,8.02,7.56,7.25,11.77,11.15,10.72,10.26,9.95
+Automotive & Motorcycle,Car Lights,Wires,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.54,8.11,7.64,7.35,11.78,11.24,10.81,10.34,10.05
+Automotive & Motorcycle,Car Lights,Light Bars & Work Lights,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.07,8.36,7.94,7.48,7.15,11.77,11.06,10.64,10.18,9.85
+Automotive & Motorcycle,Car Lights,Headlight Bulbs (Xenon),Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.07,8.41,7.98,7.52,7.2,11.77,11.11,10.68,10.22,9.9
+Automotive & Motorcycle,Car Lights,Headlight Bulbs (Halogen),Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.66,8.24,7.75,7.5,11.78,11.36,10.94,10.45,10.2
+Automotive & Motorcycle,Car Lights,Decorative Lights,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.07,8.23,7.79,7.36,6.98,11.77,10.93,10.49,10.06,9.68
+Automotive & Motorcycle,Car Lights,Covers,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Automotive & Motorcycle,Car Lights,Bases,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.5,12.2,9.08,8.65,8.23,7.74,7.49,11.78,11.35,10.93,10.44,10.19
+Fashion Accessories,Dressmaking Fabrics,,Fashion,Womenswear & Underwear,6.0,7.5,9.25,10.95,8.48,7.61,6.84,6.24,5.65,10.18,9.31,8.54,7.94,7.35
+Baby & Maternity,Baby Travel Essentials,Baby Car Seats,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.7,7.9,6.6,5.75,5.0,10.4,9.6,8.3,7.45,6.7
+Pet Supplies,Dog & Cat Clothing,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Computers & Office Equipment,Desktop & Laptop Components,Thermal Paste & Pads,Automotive & Electronics,Computers & Office Equipment,4.0,4.0,4.75,3.7,4.67,4.63,4.55,4.35,4.25,3.62,3.58,3.5,3.3,3.2
+Health,OTC Medications & Treatments,Pain Relief,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Health,OTC Medications & Treatments,"Eczema, Psoriasis and Rosacea Care",FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Tools & Hardware,Industrial Automation,Contactor,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Health,Prescription Medication,Mouth Drugs,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Health,OTC Medications & Treatments,Coughs & Colds,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Health,OTC Medications & Treatments,Baby & Child Medicine,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Health,OTC Medications & Treatments,Antifungals,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Menswear & Underwear,Men's Sleepwear & Loungewear,,Fashion,Menswear & Underwear,5.0,8.0,9.25,10.95,8.62,6.67,6.04,5.23,4.31,10.32,8.37,7.74,6.93,6.01
+Collectibles,Sports Collectibles,,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.22,7.27,5.99,5.11,4.32,7.92,6.97,5.69,4.81,4.02
+Toys & Hobbies,DIY,DIY Painting Supplies,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Toys & Hobbies,DIY,Scrapbooking & Stamping,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.23,7.17,5.9,5.0,4.17,7.93,6.87,5.6,4.7,3.87
+Toys & Hobbies,DIY,Specialty DIY Supplies,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Toys & Hobbies,DIY,DIY Woodwork,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.14,7.83,6.47,5.71,5.11,7.84,7.53,6.17,5.41,4.81
+Toys & Hobbies,DIY,Pottery & Ceramics,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Toys & Hobbies,DIY,Needlework,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Toys & Hobbies,DIY,Leathercraft,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Toys & Hobbies,DIY,Knitting & Crochet,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Toys & Hobbies,DIY,Felt Crafts,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.19,7.5,6.18,5.35,4.64,7.89,7.2,5.88,5.05,4.34
+Toys & Hobbies,DIY,Candle & Soap Making,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Toys & Hobbies,DIY,Beading & Jewelry Making,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.13,7.86,6.5,5.75,5.16,7.83,7.56,6.2,5.45,4.86
+Toys & Hobbies,DIY,Badge Making,Lifestyle 1,Toys & Hobbies,6.0,8.0,9.5,9.2,8.19,7.46,6.15,5.31,4.58,7.89,7.16,5.85,5.01,4.28
+Collectibles,Collectible Coins & Money,Coins & Bullion,Lifestyle 1,Gaming & Consoles,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Jewelry Accessories & Derivatives,Natural Crystal,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.48,4.25,3.98,3.71,3.53,3.43,3.2,2.93,2.66,2.48
+Household Appliances,Commercial Appliances,Food Warmer,Automotive & Electronics,Home Appliances,4.0,6.0,8.0,5.2,6.94,6.4,5.34,4.68,4.4,4.14,3.6,2.54,1.88,1.6
+Baby & Maternity,Baby Travel Essentials,Stroller Accessories,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.73,7.69,6.42,5.53,4.71,10.43,9.39,8.12,7.23,6.41
+Womenswear & Underwear,Women's Suits & Overalls,Suits,Fashion,Womenswear & Underwear,5.5,8.0,9.25,9.25,8.56,7.1,6.41,5.7,4.93,8.56,7.1,6.41,5.7,4.93
+Pet Supplies,Farm Animal & Poultry Supplies,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.16,7.7,6.36,5.57,4.93,7.86,7.4,6.06,5.27,4.63
+Pet Supplies,Pet,Fish & Aquatic Animal,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Pet Supplies,Reptile & Amphibian Supplies,,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Bookings & Vouchers,Property,House Rent,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Baby & Maternity,Baby Fashion Accessories,Baby Hats & Caps,FMCG,Kids' Fashion,4.0,7.0,10.0,11.7,8.76,7.47,6.23,5.29,4.39,10.46,9.17,7.93,6.99,6.09
+Baby & Maternity,Baby Fashion Accessories,Bibs & Burp Cloths,FMCG,Kids' Fashion,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Baby & Maternity,Baby Fashion Accessories,Baby Bags,FMCG,Kids' Fashion,4.0,7.0,10.0,11.7,8.7,7.9,6.6,5.75,5.0,10.4,9.6,8.3,7.45,6.7
+Baby & Maternity,Baby Fashion Accessories,Gift Sets,FMCG,Kids' Fashion,4.0,7.0,9.25,10.95,8.59,6.85,6.19,5.43,4.57,10.29,8.55,7.89,7.13,6.27
+Baby & Maternity,Baby Fashion Accessories,Baby Earmuffs,FMCG,Kids' Fashion,4.0,7.0,10.0,11.7,8.7,7.9,6.6,5.75,5.0,10.4,9.6,8.3,7.45,6.7
+Baby & Maternity,Baby Fashion Accessories,Baby Costume Jewelry,FMCG,Kids' Fashion,4.0,7.0,5.25,10.7,4.67,3.03,2.45,1.87,1.08,10.12,8.48,7.9,7.32,6.53
+Baby & Maternity,Baby Fashion Accessories,Baby Hair Accessories,FMCG,Kids' Fashion,4.0,7.0,10.0,11.7,8.76,7.47,6.23,5.29,4.39,10.46,9.17,7.93,6.99,6.09
+Baby & Maternity,Baby Fashion Accessories,Baby Gloves,FMCG,Kids' Fashion,4.0,7.0,10.0,11.7,8.74,7.63,6.37,5.46,4.61,10.44,9.33,8.07,7.16,6.31
+Baby & Maternity,Baby Fashion Accessories,Sunglasses,FMCG,Kids' Fashion,4.0,7.0,10.0,11.7,8.7,7.9,6.6,5.75,5.0,10.4,9.6,8.3,7.45,6.7
+Baby & Maternity,Baby Fashion Accessories,Baby Scarves,FMCG,Kids' Fashion,4.0,7.0,10.0,11.7,8.71,7.8,6.51,5.64,4.86,10.41,9.5,8.21,7.34,6.56
+Baby & Maternity,Baby Fashion Accessories,Baby Face Masks,FMCG,Kids' Fashion,4.0,7.0,9.25,10.95,8.55,7.15,6.45,5.75,5.0,10.25,8.85,8.15,7.45,6.7
+Health,Prescription Medication,Menstrual Medicine,FMCG,Health,4.0,6.5,7.5,6.2,5.62,5.62,5.62,5.62,5.0,4.32,4.32,4.32,4.32,3.7
+Tools & Hardware,Industrial Automation,Programmable Logic Controllers (PLC),Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Jewelry Accessories & Derivatives,"Ruby, Sapphire & Emerald",,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.43,2.91,2.59,2.27,1.61,3.38,1.86,1.54,1.22,0.56
+Jewelry Accessories & Derivatives,Artificial Gemstones,Artificial Gemstone Rings,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.49,4.4,4.14,3.88,3.75,3.44,3.35,3.09,2.83,2.7
+Jewelry Accessories & Derivatives,Artificial Gemstones,Artificial Gemstone Necklaces & Pendants,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.49,4.4,4.14,3.88,3.75,3.44,3.35,3.09,2.83,2.7
+Jewelry Accessories & Derivatives,Artificial Gemstones,Artificial Gemstone Earrings,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.42,2.57,2.24,1.91,1.13,3.37,1.52,1.19,0.86,0.08
+Jewelry Accessories & Derivatives,Artificial Gemstones,Artificial Gemstone Bracelets & Anklets,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.43,2.7,2.38,2.05,1.32,3.38,1.65,1.33,1.0,0.27
+Jewelry Accessories & Derivatives,Artificial Gemstones,Artificial Gemstone Jewelry Sets,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.48,4.25,3.99,3.72,3.54,3.43,3.2,2.94,2.67,2.49
+Jewelry Accessories & Derivatives,Artificial Gemstones,Artificial Gemstone Clothes Accessories,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.43,2.69,2.37,2.04,1.31,3.38,1.64,1.32,0.99,0.26
+Health,Vaporizer,Vape Chargers,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Sports & Outdoor,"Swimwear, Surfwear & Wetsuits",,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Tools & Hardware,Industrial Automation,Push Button,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Phones & Electronics,Universal Accessories,USB & Mobile Fans,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,8.2,9.88,9.78,9.67,9.59,9.41,8.08,7.98,7.87,7.79,7.61
+Phones & Electronics,Universal Accessories,USB & Mobile Lights,Automotive & Electronics,Wearable & Accessories,4.0,3.0,8.0,7.2,7.9,7.81,7.7,7.62,7.5,7.09,7.0,6.9,6.82,6.7
+Phones & Electronics,Universal Accessories,USB Vacuums,Automotive & Electronics,Wearable & Accessories,4.0,3.0,8.0,5.2,7.9,7.81,7.7,7.62,7.5,5.09,5.0,4.9,4.83,4.7
+Phones & Electronics,Universal Accessories,Universal Battery Chargers,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Universal Accessories,Pocket Wi-Fi,Automotive & Electronics,Computers & Office Equipment,4.0,3.0,7.75,9.2,7.63,7.53,7.42,7.34,7.16,9.08,8.98,8.87,8.79,8.61
+Phones & Electronics,Universal Accessories,Dry Cell Batteries,Automotive & Electronics,Wearable & Accessories,4.0,3.0,9.5,9.2,9.4,9.31,9.2,9.12,9.0,9.1,9.01,8.9,8.82,8.7
+Phones & Electronics,Universal Accessories,Button Batteries,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,9.2,9.9,9.81,9.7,9.62,9.5,9.1,9.01,8.9,8.82,8.7
+Muslim Fashion,Women's Islamic Clothing,Couples' Clothing Sets,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.54,7.23,6.52,5.84,5.12,10.24,8.93,8.22,7.54,6.82
+Beauty & Personal Care,Special Personal Care,Adult Diapers,FMCG,Beauty & Personal Care,4.0,7.0,10.0,9.2,8.7,7.9,6.6,5.75,5.0,7.9,7.1,5.8,4.95,4.2
+Beauty & Personal Care,Special Personal Care,Incontinence Bed Pads,FMCG,Beauty & Personal Care,4.0,7.0,9.5,9.2,8.2,7.4,6.1,5.25,4.5,7.9,7.1,5.8,4.95,4.2
+Beauty & Personal Care,Special Personal Care,Ice Packs,FMCG,Beauty & Personal Care,4.0,7.0,9.5,9.2,8.2,7.4,6.1,5.25,4.5,7.9,7.1,5.8,4.95,4.2
+Beauty & Personal Care,Special Personal Care,Insect Repellents,FMCG,Beauty & Personal Care,4.0,7.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Beauty & Personal Care,Special Personal Care,Heat Patches,FMCG,Beauty & Personal Care,4.0,7.0,9.5,9.2,8.2,7.4,6.1,5.25,4.5,7.9,7.1,5.8,4.95,4.2
+Phones & Electronics,Tablet & Computer Accessories,Styluses,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,9.2,9.9,9.81,9.7,9.62,9.5,9.1,9.01,8.9,8.82,8.7
+Phones & Electronics,Tablet & Computer Accessories,Tablet Covers & Cases,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Tablet & Computer Accessories,Tablet Screen Protectors,Automotive & Electronics,Wearable & Accessories,4.0,3.0,7.75,11.7,7.65,7.56,7.45,7.38,7.25,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Tablet & Computer Accessories,Tablet Bags & Sleeves,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Tablet & Computer Accessories,Tablet Chargers & Adapters,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Tablet & Computer Accessories,Tablet Keyboards,Automotive & Electronics,Wearable & Accessories,4.0,3.0,7.5,7.2,7.4,7.31,7.2,7.12,7.0,7.09,7.0,6.9,6.82,6.7
+Phones & Electronics,Tablet & Computer Accessories,Tablet Stands & Bases,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Phones & Electronics,Tablet & Computer Accessories,Tablet Parts,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,11.7,9.9,9.81,9.7,9.62,9.5,11.6,11.51,11.4,11.33,11.2
+Fashion Accessories,Clothes Accessories,Cufflinks,Fashion,Fashion Accessories,6.0,7.5,10.0,8.2,8.67,8.11,6.78,5.98,5.31,6.87,6.31,4.98,4.18,3.51
+"Books, Magazines & Audio",Literature & Art,Novel,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Literature & Art,Literature,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Literature & Art,Painting & Design,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Literature & Art,Music,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Literature & Art,Biographies & Memoirs,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Literature & Art,Photography & Video,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Literature & Art,Performing Arts,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Literature & Art,Film & Television Arts,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Sports & Outdoor,Sports & Outdoor Accessories,Coach & Referee Gear,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Health,Vaporizer,Vape Tools & Kits,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Jewelry Accessories & Derivatives,Non-natural Crystal,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.43,2.84,2.52,2.2,1.52,3.38,1.79,1.47,1.15,0.47
+Food & Beverages,Instant Food,Bird's Nest,FMCG,Food & Beverages,5.0,6.5,9.5,11.7,8.05,8.45,7.0,6.38,6.0,10.25,10.65,9.2,8.58,8.2
+Health,Medical Supplies,Medication Aids,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Roller Skating,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Baby & Maternity,Baby Travel Essentials,Child Harnesses & Reins,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.76,7.47,6.23,5.29,4.38,10.46,9.17,7.93,6.99,6.08
+Bookings & Vouchers,Travel & Tickets,Domestic Attraction Tickets,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Jewelry Accessories & Derivatives,Pearl,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.43,2.66,2.33,2.01,1.26,3.38,1.61,1.28,0.96,0.21
+Home Supplies,Bathroom Supplies,Toothbrush Holders,Lifestyle 2,Home Supplies,6.0,8.0,9.5,12.2,8.1,8.1,6.7,6.0,5.5,10.8,10.8,9.4,8.7,8.2
+Home Supplies,Bathroom Supplies,Toilet Seat Covers,Lifestyle 2,Home Supplies,6.0,8.0,9.5,12.2,8.1,8.1,6.7,6.0,5.5,10.8,10.8,9.4,8.7,8.2
+Sports & Outdoor,Ball Sports,Football,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Sports & Outdoor,Ball Sports,Badminton,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Home Supplies,Bathroom Supplies,Towels,Lifestyle 2,Home Supplies,6.0,8.0,9.5,12.2,8.1,8.1,6.7,6.0,5.5,10.8,10.8,9.4,8.7,8.2
+Beauty & Personal Care,Bath & Body Care,Bathing Accessories,Lifestyle 2,Home Supplies,4.0,7.0,9.5,12.2,8.21,7.33,6.04,5.17,4.4,10.91,10.03,8.74,7.87,7.1
+Tools & Hardware,Hardware,Door Hardware,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+"Books, Magazines & Audio",Humanities & Social Sciences,Career & Self-Help,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.71,7.81,6.52,5.65,4.87,6.91,6.01,4.72,3.85,3.07
+"Books, Magazines & Audio",Science & Technology,Medical,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Education & Schooling,Language & Dictionaries,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.73,7.71,6.44,5.55,4.73,6.93,5.91,4.64,3.75,2.93
+Bookings & Vouchers,Automotive,Hatchback & City Car,Automotive & Electronics,Automotive & Motorcycle,4.0,6.0,2.5,2.5,2.48,1.66,1.64,1.75,1.5,2.48,1.66,1.64,1.75,1.5
+Tools & Hardware,Industrial Automation,Human Machine Interface,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Pet Supplies,Pet,Farm Animal & Poultry,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.16,7.71,6.37,5.59,4.95,7.86,7.41,6.07,5.29,4.65
+Pet Supplies,Pet,Cat,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Kitchenware,Bar & Wine Utensils,,Lifestyle 2,Kitchenware,6.0,8.0,10.0,11.7,8.6,8.6,7.2,6.5,6.0,10.3,10.3,8.9,8.2,7.7
+Sports & Outdoor,Fan Shop,,Fashion,Sportswear,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Bookings & Vouchers,Travel & Tickets,Rail Pass Ticket,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Health,Vaporizer,Vape Case,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Baby & Maternity,Baby Travel Essentials,Car Seat Accessories,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.72,7.74,6.46,5.58,4.77,10.42,9.44,8.16,7.28,6.47
+Health,Vaporizer,Vape Accessories,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Health,Vaporizer,Vape Cotton,Automotive & Electronics,Audio & Camera,4.0,6.5,7.5,6.0,7.5,7.5,7.5,7.5,7.5,6.0,6.0,6.0,6.0,6.0
+Phones & Electronics,Phone Accessories,Casting Devices,Automotive & Electronics,Wearable & Accessories,4.0,3.0,10.0,8.2,9.9,9.81,9.7,9.62,9.5,8.1,8.01,7.9,7.83,7.7
+Tools & Hardware,Industrial Automation,Switched-Mode Power Supply (SMPS),Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Bookings & Vouchers,Property,Building Full Payment,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Automotive & Motorcycle,Car,Commercial Car,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,2.5,2.5,2.48,1.66,1.64,1.75,1.5,2.48,1.66,1.64,1.75,1.5
+Pet Supplies,Pet,Dog,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Tools & Hardware,Industrial Automation,Encoder,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Bookings & Vouchers,Automotive,New Car Booking Fee,Automotive & Electronics,Automotive & Motorcycle,4.0,6.0,2.5,2.5,2.48,1.66,1.64,1.75,1.5,2.48,1.66,1.64,1.75,1.5
+Bookings & Vouchers,Travel & Tickets,Travel Insurance,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Tools & Hardware,Industrial Automation,Pilot Light,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Collectibles,Contemporary Culture Collectibles,,Lifestyle 1,Gaming & Consoles,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Tools & Hardware,Industrial Automation,Capacitor,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Muslim Fashion,Umroh Equipment,,Fashion,Muslim Fashion,5.5,8.0,9.25,10.95,8.5,7.5,6.75,6.12,5.5,10.2,9.2,8.45,7.82,7.2
+Beauty & Personal Care,Skincare,Tanning Oils & Self Tanners,FMCG,Beauty & Personal Care,4.0,7.0,9.25,10.95,8.7,6.13,5.57,4.66,3.54,10.4,7.83,7.27,6.36,5.24
+Bookings & Vouchers,Automotive,New Motorcycle Booking Fee,Automotive & Electronics,Automotive & Motorcycle,4.0,6.0,2.5,2.5,2.48,1.66,1.64,1.75,1.5,2.48,1.66,1.64,1.75,1.5
+Sports & Outdoor,Camping & Hiking,Hammocks,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.46,9.6,8.05,7.57,7.42,8.96,10.1,8.55,8.07,7.92
+Fashion Accessories,Fashion Watches & Accessories,Fashion Men's Watches,Fashion,Fashion Accessories,6.0,7.5,10.0,10.5,8.64,8.32,6.96,6.2,5.61,9.14,8.82,7.46,6.7,6.11
+Fashion Accessories,Fashion Watches & Accessories,Fashion Women's Watches,Fashion,Fashion Accessories,6.0,7.5,10.0,10.5,8.65,8.23,6.89,6.11,5.48,9.15,8.73,7.39,6.61,5.98
+Sports & Outdoor,Water Sports,Boating,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.46,9.55,8.01,7.51,7.35,8.96,10.05,8.51,8.01,7.85
+Sports & Outdoor,Fitness,Exercise Machines,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.73,7.67,6.41,5.51,4.68,9.23,8.17,6.91,6.01,5.18
+Sports & Outdoor,Fitness,Pull-Up Bars,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Sports & Outdoor,Ball Sports,Table Tennis,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Sports & Outdoor,Ball Sports,Volleyball,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.49,9.38,7.87,7.33,7.11,8.99,9.88,8.37,7.83,7.61
+Home Supplies,Miscellaneous Home,Lighter Accessories,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.66,8.17,6.83,6.04,5.39,10.86,10.37,9.03,8.24,7.59
+Furniture,Outdoor Furniture,Patio Swings,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.7,7.92,6.62,5.77,5.03,10.9,10.12,8.82,7.97,7.23
+Furniture,Commercial Furniture,Office Furniture,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+Home Improvement,Building Supplies,Wallpaper & Wall Trim,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.65,8.27,6.92,6.15,5.53,10.85,10.47,9.12,8.35,7.73
+Home Improvement,Bathroom Fixtures,Bathroom Mirrors,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Luggage & Bags,Functional Bags,Lunch Bags,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.7,7.89,6.59,5.74,4.99,10.4,9.59,8.29,7.44,6.69
+"Books, Magazines & Audio",Economics & Management,Business & Management,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.72,7.74,6.46,5.58,4.77,6.92,5.94,4.66,3.78,2.97
+"Books, Magazines & Audio",Education & Schooling,Textbooks,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.88,6.59,5.73,4.98,6.9,6.08,4.79,3.93,3.18
+"Books, Magazines & Audio",Humanities & Social Sciences,Religion & Philosophy,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.73,7.72,6.44,5.56,4.74,6.93,5.92,4.64,3.76,2.94
+Kids' Fashion,Kids' Fashion Accessories,Ties & Bow ties,FMCG,Kids' Fashion,4.0,7.5,10.0,11.7,8.75,7.55,6.3,5.38,4.5,10.45,9.25,8.0,7.08,6.2
+Food & Beverages,Instant Food,"Pickled Vegetables, Pickles & Chutney",FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Home Supplies,Bathroom Supplies,Shower Curtains & Rods,Lifestyle 2,Home Supplies,6.0,8.0,9.5,12.2,8.1,8.1,6.7,6.0,5.5,10.8,10.8,9.4,8.7,8.2
+Home Supplies,Home Organizers,Storage Baskets,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.69,8.0,6.69,5.86,5.14,10.89,10.2,8.89,8.06,7.34
+Sports & Outdoor,Ball Sports,Golf,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Sports & Outdoor,Camping & Hiking,Knives & Tools,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Menswear & Underwear,Men's Special Occasion Clothing,Workwear & Uniforms,Fashion,Menswear & Underwear,5.0,8.0,9.25,9.75,8.55,7.15,6.45,5.75,5.0,9.05,7.65,6.95,6.25,5.5
+Menswear & Underwear,Men's Underwear & Socks,Men's Thermal Underwear,Fashion,Menswear & Underwear,5.0,8.0,9.25,9.75,8.55,7.15,6.45,5.75,5.0,9.05,7.65,6.95,6.25,5.5
+Furniture,Outdoor Furniture,Outdoor Sofas,Lifestyle 2,Furniture,5.0,6.5,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+"Books, Magazines & Audio",Science & Technology,Architecture,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Lifestyle & Hobbies,Fashion & Beauty,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Lifestyle & Hobbies,Sports & Fitness,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Children's & Infants' Books,Children's Science & Technology,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Jewelry Accessories & Derivatives,Jade,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.44,3.19,2.88,2.58,2.02,3.39,2.14,1.83,1.53,0.97
+Automotive & Motorcycle,Car,Electric Car,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,2.5,2.5,2.48,1.66,1.64,1.75,1.5,2.48,1.66,1.64,1.75,1.5
+Pet Supplies,Pet,Birds,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Home Supplies,Bathroom Supplies,Soap Dispensers,Lifestyle 2,Home Supplies,6.0,8.0,9.5,12.2,8.1,8.1,6.7,6.0,5.5,10.8,10.8,9.4,8.7,8.2
+Textiles & Soft Furnishings,Bedding and Linens,Pillows & Bed Wedges,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,10.5,8.7,7.9,6.6,5.75,5.0,9.2,8.4,7.1,6.25,5.5
+Home Supplies,Home Organizers,Storage Bottles & Jars,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Tools & Hardware,Hardware,Furniture Hardware,Lifestyle 2,Tools & Hardware,5.5,7.0,10.0,12.2,8.55,8.95,7.5,6.88,6.5,10.75,11.15,9.7,9.07,8.7
+"Books, Magazines & Audio",Lifestyle & Hobbies,Crafts & DIY,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Lifestyle & Hobbies,"Health, Fitness & Dieting",Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Lifestyle & Hobbies,Travel & Maps,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Pet Supplies,Pet,Small Animal,Lifestyle 1,Pet Supplies,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+"Books, Magazines & Audio",Lifestyle & Hobbies,Game & Entertainment,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Bookings & Vouchers,Travel & Tickets,Cruise Tour,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Bookings & Vouchers,Property,Villa Full Payment,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+"Books, Magazines & Audio",Lifestyle & Hobbies,Automotive,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Automotive & Motorcycle,Car,Sedan Car,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,2.5,2.5,2.48,1.66,1.64,1.75,1.5,2.48,1.66,1.64,1.75,1.5
+Bookings & Vouchers,Travel & Tickets,International Attraction Tickets,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Horse Riding,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.46,9.61,8.06,7.58,7.44,8.46,9.61,8.06,7.58,7.44
+Jewelry Accessories & Derivatives,Amber,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.43,2.71,2.38,2.06,1.33,3.38,1.66,1.33,1.01,0.28
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Nunchucks,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Fashion Accessories,Wedding Accessories,,Fashion,Fashion Accessories,6.0,7.5,10.0,11.7,8.55,8.95,7.5,6.88,6.5,10.25,10.65,9.2,8.58,8.2
+Sports & Outdoor,Camping & Hiking,Camp Kitchen,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Sports & Outdoor,Camping & Hiking,Lights & Lanterns,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.52,9.18,7.69,7.12,6.82,9.02,9.68,8.19,7.62,7.32
+Sports & Outdoor,Camping & Hiking,Binoculars & Telescopes,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Textiles & Soft Furnishings,Bedding and Linens,Bedding Accessories,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,10.5,8.77,7.41,6.18,5.22,4.29,9.27,7.91,6.68,5.72,4.79
+Sports & Outdoor,Fitness,Weight Training,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Sports & Outdoor,Fitness,Exercise Hoop,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Home Supplies,Laundry Tools & Accessories,Washboards,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.83,7.02,5.84,4.8,3.74,11.03,9.22,8.04,7.0,5.94
+Home Improvement,Kitchen Fixtures,Kitchen Fixture Accessories,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Luggage & Bags,Functional Bags,Cooler Bags,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.65,8.25,6.9,6.12,5.5,10.35,9.95,8.6,7.83,7.2
+Bookings & Vouchers,Property,Boarding House Rent,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Textiles & Soft Furnishings,Bedding and Linens,Blankets & Throws,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,10.5,8.71,7.84,6.54,5.68,4.91,9.21,8.34,7.04,6.18,5.41
+Home Supplies,Miscellaneous Home,Raincoats,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.67,8.1,6.77,5.97,5.29,10.87,10.3,8.97,8.17,7.49
+Home Supplies,Laundry Tools & Accessories,Drying Racks,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.62,8.47,7.09,6.36,5.82,10.82,10.67,9.29,8.56,8.02
+Menswear & Underwear,Men's Underwear & Socks,Men's Tanks & Undershirts,Fashion,Menswear & Underwear,5.0,8.0,9.25,9.75,8.59,6.85,6.19,5.43,4.57,9.09,7.35,6.69,5.93,5.07
+"Books, Magazines & Audio",Magazines & Newspapers,Business,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,12.2,8.76,7.46,6.22,5.27,4.36,10.96,9.66,8.42,7.47,6.56
+"Books, Magazines & Audio",Economics & Management,Finance & Investment,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.73,7.66,6.4,5.5,4.66,6.93,5.86,4.6,3.7,2.86
+"Books, Magazines & Audio",Children's & Infants' Books,Picture Books,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Science & Technology,"Agriculture, Forestry & Fishery",Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Lifestyle & Hobbies,Maternity & Antenatal Education,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.74,7.65,6.38,5.48,4.64,6.94,5.85,4.58,3.68,2.84
+Sports & Outdoor,Fitness,Exercise Machine Accessories,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Luggage & Bags,Functional Bags,Toiletry Bags,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.74,7.62,6.36,5.45,4.6,10.44,9.32,8.06,7.15,6.3
+Bookings & Vouchers,Property,Apartment Booking Fee,Digital Goods,Property Services,4.0,6.0,9.5,6.0,8.1,8.1,6.7,6.0,5.5,4.6,4.6,3.2,2.5,2.0
+Bookings & Vouchers,Travel & Tickets,International Tour,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Textiles & Soft Furnishings,Bedding and Linens,Sheets & Pillowcases,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,10.5,8.73,7.72,6.45,5.56,4.74,9.23,8.22,6.95,6.06,5.24
+Luggage & Bags,Luggage & Travel Bags,Travel Bags,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.65,8.25,6.9,6.12,5.5,10.35,9.95,8.6,7.83,7.2
+Luggage & Bags,Functional Bags,Backpacks,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.67,8.13,6.8,5.99,5.33,10.37,9.83,8.5,7.69,7.03
+Sports & Outdoor,Ball Sports,Tennis,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Home Supplies,Home Organizers,Storage Holders & Racks,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.66,8.18,6.84,6.05,5.4,10.86,10.38,9.04,8.25,7.6
+"Books, Magazines & Audio",Lifestyle & Hobbies,Recipes & Cooking,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Lifestyle & Hobbies,Comics & Manga,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Bookings & Vouchers,Travel & Tickets,Religious Tour,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Bookings & Vouchers,Property,Building Booking Fee,Digital Goods,Property Services,4.0,6.0,9.5,6.0,8.1,8.1,6.7,6.0,5.5,4.6,4.6,3.2,2.5,2.0
+Baby & Maternity,Baby Travel Essentials,Seat Belts & Accessories,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.79,7.28,6.07,5.09,4.12,10.49,8.98,7.77,6.79,5.82
+Bookings & Vouchers,Property,Land Rent,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Sports & Outdoor,Winter Sports Equipment,,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,12.2,8.45,9.65,8.1,7.62,7.5,10.65,11.85,10.3,9.82,9.7
+Bookings & Vouchers,Travel & Tickets,Costume Rent,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Bookings & Vouchers,Property,Apartment Full Payment,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Bookings & Vouchers,Property,Land Booking Fee,Digital Goods,Property Services,4.0,6.0,9.5,6.0,8.1,8.1,6.7,6.0,5.5,4.6,4.6,3.2,2.5,2.0
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Paintball,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Sports & Outdoor,Leisure & Outdoor Recreation Equipment,Hunting,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.0,8.45,9.65,8.1,7.62,7.5,8.45,9.65,8.1,7.62,7.5
+Pre-Owned,Collectible Trading Cards,,Lifestyle 1,Music & Collectibles,4.0,4.0,9.5,9.5,7.9,9.5,7.9,7.5,7.5,7.9,9.5,7.9,7.5,7.5
+Pre-Owned,Fashion Accessories,,Fashion,Fashion Accessories,4.0,4.0,10.0,11.7,8.4,10.0,8.4,8.0,8.0,10.1,11.7,10.1,9.7,9.7
+Pre-Owned,Bags,,Fashion,Luggage & Bags,4.0,4.0,10.0,11.7,8.4,10.0,8.4,8.0,8.0,10.1,11.7,10.1,9.7,9.7
+Sports & Outdoor,Camping & Hiking,Sleeping Gear,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Fashion Accessories,Fashion Watches & Accessories,Fashion Couple Watches,Fashion,Fashion Accessories,6.0,7.5,10.0,10.5,8.64,8.31,6.95,6.19,5.58,9.14,8.81,7.45,6.69,6.08
+Sports & Outdoor,Camping & Hiking,Hiking Sticks,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Sports & Outdoor,Fitness,Ab Training,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.52,9.18,7.69,7.12,6.82,9.02,9.68,8.19,7.62,7.32
+Sports & Outdoor,Fitness,Skipping Ropes,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Home Supplies,Miscellaneous Home,Hot Water Bottles,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Home Improvement,Bathroom Fixtures,Hooks & Bars,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.63,8.4,7.03,6.28,5.71,10.83,10.6,9.23,8.48,7.91
+Home Improvement,Bathroom Fixtures,Bathroom Fixture Accessories,Lifestyle 2,Home Improvement,5.5,7.5,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+"Books, Magazines & Audio",Humanities & Social Sciences,Psychology & Relationships,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.71,7.82,6.53,5.66,4.88,6.91,6.02,4.73,3.86,3.08
+"Books, Magazines & Audio",Science & Technology,Natural Sciences,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Pre-Owned,Footwear,,Fashion,Shoes,4.0,4.0,10.0,11.7,8.4,10.0,8.4,8.0,8.0,10.1,11.7,10.1,9.7,9.7
+Pre-Owned,Menswear,,Fashion,Sportswear,4.0,4.0,9.25,10.95,8.25,9.25,8.25,8.0,8.0,9.95,10.95,9.95,9.7,9.7
+Home Supplies,Home Organizers,Storage Boxes & Bins,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.65,8.27,6.91,6.14,5.52,10.85,10.47,9.11,8.34,7.72
+Sports & Outdoor,Ball Sports,Basketball,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Sports & Outdoor,Ball Sports,Baseballs,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.47,9.49,7.97,7.46,7.28,8.97,9.99,8.47,7.96,7.78
+Womenswear & Underwear,Women's Sleepwear & Loungewear,Bathrobes & Dressing Gowns,Fashion,Womenswear & Underwear,5.5,8.0,9.25,10.95,8.57,7.03,6.34,5.62,4.82,10.27,8.73,8.04,7.32,6.52
+"Books, Magazines & Audio",Magazines & Newspapers,Fashion,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,12.2,8.7,7.9,6.6,5.75,5.0,10.9,10.1,8.8,7.95,7.2
+"Books, Magazines & Audio",Science & Technology,Industrial Technology,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Pre-Owned,Womenswear,,Fashion,Sportswear,4.0,4.0,9.25,10.95,8.25,9.25,8.25,8.0,8.0,9.95,10.95,9.95,9.7,9.7
+Sports & Outdoor,Fitness,Hand Strengtheners,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.46,9.58,8.04,7.55,7.41,8.96,10.08,8.54,8.05,7.91
+Pre-Owned,Luggage & Travel,,Fashion,Luggage & Bags,4.0,4.0,10.0,11.7,8.4,10.0,8.4,8.0,8.0,10.1,11.7,10.1,9.7,9.7
+Pre-Owned,Watches,,Fashion,Fashion Accessories,4.0,4.0,10.0,11.7,8.4,10.0,8.4,8.0,8.0,10.1,11.7,10.1,9.7,9.7
+Baby & Maternity,Maternity Supplies,Prenatal Monitoring Devices,FMCG,Mom & Babies,4.0,7.0,9.5,11.7,8.2,7.4,6.1,5.25,4.5,10.4,9.6,8.3,7.45,6.7
+Food & Beverages,"Beer, Wine & Spirits",,FMCG,Food & Beverages,5.0,6.5,7.5,9.7,7.46,6.45,6.41,6.38,6.0,9.66,8.65,8.61,8.58,8.2
+Food & Beverages,Staples & Cooking Essentials,Cooking Wine,FMCG,Food & Beverages,5.0,6.5,7.75,7.2,6.3,6.7,5.25,4.62,4.25,5.75,6.15,4.7,4.07,3.7
+Textiles & Soft Furnishings,Household Textiles,Chair Covers,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,12.2,8.7,7.9,6.6,5.75,5.0,10.9,10.1,8.8,7.95,7.2
+Luggage & Bags,Functional Bags,Make-up Bags,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.7,7.89,6.59,5.74,4.99,10.4,9.59,8.29,7.44,6.69
+Textiles & Soft Furnishings,Bedding and Linens,Mattress & Mattress Pads/ Toppers/Protectors,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,10.5,8.7,7.9,6.6,5.75,5.0,9.2,8.4,7.1,6.25,5.5
+Textiles & Soft Furnishings,Household Textiles,Sofa Covers,Lifestyle 2,Textiles & Soft Furnishings,5.0,8.0,10.0,12.2,8.7,7.9,6.6,5.75,5.0,10.9,10.1,8.8,7.95,7.2
+"Books, Magazines & Audio",Science & Technology,Computers & Networking,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Sports & Outdoor,Fitness,Resistance Bands,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.49,9.37,7.86,7.32,7.1,8.99,9.87,8.36,7.82,7.6
+Sports & Outdoor,Fitness,Scooters Equipment,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.58,8.72,7.3,6.62,6.17,9.08,9.22,7.8,7.12,6.67
+Automotive & Motorcycle,"Quads, Motorhomes & Boats",,Automotive & Electronics,Automotive & Motorcycle,5.5,7.5,9.25,11.95,8.88,8.41,8.04,7.62,7.38,11.58,11.11,10.74,10.32,10.07
+Health,OTC Medications & Treatments,Cuts & Wounds,FMCG,Health,4.0,6.5,9.5,8.2,8.15,7.75,6.4,5.62,5.0,6.85,6.45,5.1,4.32,3.7
+Collectibles,Collectible Coins & Money,Banknotes,Lifestyle 1,Gaming & Consoles,6.0,8.0,9.5,9.2,8.1,8.1,6.7,6.0,5.5,7.8,7.8,6.4,5.7,5.2
+Jewelry Accessories & Derivatives,Mellite,,Fashion,Jewellery Accessories & Derivatives,4.0,4.5,4.75,3.7,4.44,2.98,2.67,2.35,1.72,3.39,1.93,1.62,1.3,0.67
+Virtual Products,Telecommunications,,Digital Goods,Telecommunication,4.0,6.0,3.0,11.7,1.6,1.6,0.2,0.0,0.0,10.3,10.3,8.9,8.2,7.7
+Pre-Owned,Car & Motorcycles,Electric Car,Automotive & Electronics,Automotive & Motorcycle,4.0,4.0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5
+Pre-Owned,Car & Motorcycles,Sedan Car,Automotive & Electronics,Automotive & Motorcycle,4.0,4.0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5
+Bookings & Vouchers,Property,Villa Booking Fee,Digital Goods,Property Services,4.0,6.0,9.5,6.0,8.1,8.1,6.7,6.0,5.5,4.6,4.6,3.2,2.5,2.0
+Bookings & Vouchers,Property,Building Rent,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Bookings & Vouchers,Property,Shophouse Rent,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Bookings & Vouchers,Travel & Tickets,Bus Rent,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.99,5.85,4.85,3.56,2.08,6.99,3.85,2.85,1.56,0.08
+Pre-Owned,Car & Motorcycles,SUV & MPV Car,Automotive & Electronics,Automotive & Motorcycle,4.0,4.0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5
+Bookings & Vouchers,Property,Shophouse Full Payment,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Bookings & Vouchers,Property,House Full Payment,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Sports & Outdoor,Ball Sports,Billiards & Snooker,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.49,9.36,7.85,7.32,7.09,8.99,9.86,8.35,7.82,7.59
+Home Supplies,Laundry Tools & Accessories,Laundry Balls & Discs,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.85,6.87,5.72,4.65,3.53,11.05,9.07,7.92,6.85,5.73
+Luggage & Bags,Luggage & Travel Bags,Luggage,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.65,8.25,6.9,6.12,5.5,10.35,9.95,8.6,7.83,7.2
+"Books, Magazines & Audio",Children's & Infants' Books,Children's Literature & Art,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,4.99,6.9,6.1,4.8,3.95,3.19
+"Books, Magazines & Audio",Humanities & Social Sciences,"Politics, Law & Social Sciences",Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+"Books, Magazines & Audio",Humanities & Social Sciences,History & Culture,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Bookings & Vouchers,Property,Apartment Rent,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Bookings & Vouchers,Property,Villa Rent,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Home Supplies,Miscellaneous Home,Umbrellas,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.67,8.11,6.78,5.98,5.3,10.87,10.31,8.98,8.18,7.5
+Home Supplies,Home Organizers,Hangers & Pegs,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.64,8.31,6.95,6.19,5.58,10.84,10.51,9.15,8.39,7.78
+Home Supplies,Laundry Tools & Accessories,Ironing Boards,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Menswear & Underwear,Men's Underwear & Socks,Socks,Fashion,Menswear & Underwear,5.0,8.0,9.25,9.75,8.58,6.91,6.25,5.5,4.66,9.08,7.41,6.75,6.0,5.16
+Sports & Outdoor,Fitness,Sports Mats,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+"Books, Magazines & Audio",Magazines & Newspapers,Lifestyle,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,12.2,8.7,7.9,6.6,5.75,5.0,10.9,10.1,8.8,7.95,7.2
+"Books, Magazines & Audio",Economics & Management,Economics,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Sports & Outdoor,Fitness,Trampolines & Accessories,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Bookings & Vouchers,Travel & Tickets,Land Tour,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Bookings & Vouchers,Travel & Tickets,Indonesia Tour,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Pre-Owned,Car & Motorcycles,Hatchback & City Car,Automotive & Electronics,Automotive & Motorcycle,4.0,4.0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5
+Luggage & Bags,Functional Bags,Laptop Bags,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.65,8.25,6.9,6.12,5.5,10.35,9.95,8.6,7.83,7.2
+Luggage & Bags,Luggage & Travel Bags,Luggage Accessories,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.65,8.25,6.9,6.12,5.5,10.35,9.95,8.6,7.83,7.2
+Sports & Outdoor,Fitness,Agility Training Equipment,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Home Supplies,Bathroom Supplies,Bath Mats,Lifestyle 2,Home Supplies,6.0,8.0,9.5,12.2,8.13,7.89,6.52,5.77,5.2,10.83,10.59,9.22,8.47,7.9
+Baby & Maternity,Baby Safety,Mosquito Netting,FMCG,Mom & Babies,4.0,7.0,10.0,11.7,8.73,7.72,6.44,5.55,4.74,10.43,9.42,8.14,7.25,6.44
+"Books, Magazines & Audio",Humanities & Social Sciences,Parenting & Family,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.7,7.9,6.6,5.75,5.0,6.9,6.1,4.8,3.95,3.2
+Pre-Owned,Car & Motorcycles,Commercial Car,Automotive & Electronics,Automotive & Motorcycle,4.0,4.0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5
+Pre-Owned,Car & Motorcycles,Sport Motorcycle,Automotive & Electronics,Automotive & Motorcycle,4.0,4.0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5
+Bookings & Vouchers,Property,Shophouse Booking Fee,Digital Goods,Property Services,4.0,6.0,9.5,6.0,8.1,8.1,6.7,6.0,5.5,4.6,4.6,3.2,2.5,2.0
+Bookings & Vouchers,Property,Land Full Payment,Digital Goods,Property Services,4.0,6.0,9.5,4.5,8.1,8.1,6.7,6.0,5.5,3.1,3.1,1.7,1.0,0.5
+Bookings & Vouchers,Property,House Booking Fee,Digital Goods,Property Services,4.0,6.0,9.5,6.0,8.1,8.1,6.7,6.0,5.5,4.6,4.6,3.2,2.5,2.0
+Sports & Outdoor,Camping & Hiking,Tents & Accessories,Lifestyle 1,Sports & Outdoor Equipment,6.0,6.5,10.0,10.5,8.45,9.65,8.1,7.62,7.5,8.95,10.15,8.6,8.12,8.0
+Luggage & Bags,Luggage & Travel Bags,Travel Organizers,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.65,8.25,6.9,6.12,5.5,10.35,9.95,8.6,7.83,7.2
+Luggage & Bags,Luggage & Travel Bags,Passport Holders & Covers,Fashion,Luggage & Bags,5.5,8.0,10.0,11.7,8.65,8.25,6.9,6.12,5.5,10.35,9.95,8.6,7.83,7.2
+Bookings & Vouchers,Travel & Tickets,Visa Processing Service,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Home Supplies,Laundry Tools & Accessories,Washing Bags,Lifestyle 2,Home Supplies,6.0,8.0,10.0,12.2,8.6,8.6,7.2,6.5,6.0,10.8,10.8,9.4,8.7,8.2
+Menswear & Underwear,Men's Special Occasion Clothing,Traditional Clothing,Fashion,Menswear & Underwear,5.0,8.0,9.25,9.75,8.55,7.15,6.45,5.75,5.0,9.05,7.65,6.95,6.25,5.5
+"Books, Magazines & Audio",Magazines & Newspapers,Teenager,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,12.2,8.7,7.9,6.6,5.75,5.0,10.9,10.1,8.8,7.95,7.2
+"Books, Magazines & Audio",Children's & Infants' Books,Activity Books,Lifestyle 1,Books & Magazine,5.0,8.0,10.0,8.2,8.75,7.53,6.28,5.36,4.47,6.95,5.73,4.48,3.56,2.67
+Bookings & Vouchers,Travel & Tickets,Car Rent,Digital Goods,Travel Services,4.0,6.0,10.0,8.0,8.6,8.6,7.2,6.5,6.0,6.6,6.6,5.2,4.5,4.0
+Beauty & Personal Care,Nail Care,,FMCG,Beauty & Personal Care,4.0,7.0,8.0,9.7,6.75,5.52,4.27,3.34,2.46,8.45,7.22,5.97,5.04,4.16
