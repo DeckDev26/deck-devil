@@ -1,0 +1,99 @@
+{% extends "reviews/base.html" %}
+{% block title %}{{ deck.title }} · Deck Devil{% endblock %}
+{% block content %}
+<a href="{% url 'reviews:history' %}">← All deck files</a>
+<h1>{{ deck.title }}</h1>
+<p class="meta">{{ deck.original_filename }} · {{ deck.slide_count }} slides · Uploaded {{ deck.uploaded_at|date:"j M Y H:i" }}{% if deck.category %} · {{ deck.category }}{% endif %}</p>
+
+<nav class="tabs" aria-label="Deck">
+  <a href="?tab=questions" {% if tab == 'questions' %}aria-current="page"{% endif %}>AI questions ({{ deck.findings|length }})</a>
+  <a href="?tab=records" {% if tab == 'records' %}aria-current="page"{% endif %}>Presentation records ({{ records|length }})</a>
+  <a href="?tab=file" {% if tab == 'file' %}aria-current="page"{% endif %}>File details</a>
+</nav>
+
+{% if tab == 'questions' %}
+  <p class="status status--{{ deck.status }}">{{ deck.get_status_display }}{% if deck.reviewed_at %} · {{ deck.reviewed_at|date:"j M Y H:i" }}{% endif %}</p>
+  {% if deck.is_demo %}
+    <p class="demo-label" role="note">Demo fixture — hasil tetap untuk uji tampilan, bukan review AI dari file ini.</p>
+  {% endif %}
+  {% if deck.status == 'failed' %}
+    <p class="field-error" role="alert">{{ deck.error_message }}</p>
+    {% if deck.can_retry %}
+      <form method="post" action="{% url 'reviews:deck_retry' deck.id %}" data-prevent-double-submit>
+        {% csrf_token %}<button type="submit" data-loading-text="Processing…">Retry</button>
+      </form>
+    {% endif %}
+  {% endif %}
+  {% for w in deck.warnings %}<p class="warning">{{ w }}</p>{% endfor %}
+
+  <section aria-labelledby="topline-h">
+    <h2 id="topline-h">Number check</h2>
+    {% for c in deck.topline_checks %}
+      <div class="check check--{{ c.status }}">
+        <p><strong>{{ c.status }}</strong> · {{ c.scope }} · {{ c.metric }} · {{ c.month }}{% if c.slide_no %} · Slide {{ c.slide_no }}{% endif %}</p>
+        <p>Deck: {{ c.declared_value|default:"–" }} · Data: {{ c.reference_value|default:"–" }} · Tahun lalu: {{ c.prior_value|default:"–" }} · YoY: {% if c.computed_yoy_pct %}{{ c.computed_yoy_pct }}%{% else %}–{% endif %}</p>
+        {% if c.reason %}<p class="meta">{{ c.reason }}</p>{% endif %}
+      </div>
+    {% empty %}
+      <p class="meta">Belum ada angka yang dicek.</p>
+    {% endfor %}
+  </section>
+
+  <section aria-labelledby="findings-h">
+    <h2 id="findings-h">Your feedback questions</h2>
+    <p class="meta">AI-generated · use these as a rehearsal guide, not a scorecard.</p>
+    {% for f in deck.findings %}
+      <article class="finding">
+        <p>{{ forloop.counter|stringformat:"02d" }} · <span class="priority priority--{{ f.priority }}">{{ f.priority }}</span> · {{ f.category }}</p>
+        <p class="finding__question">{{ f.question }}</p>
+        <p class="meta">{% if f.anchor_kind == 'slide' and f.slide_no %}Slide {{ f.slide_no }}{% else %}Belum dibahas{% endif %}</p>
+        <p><strong>Dampak:</strong> {{ f.decision_impact }}</p>
+        <p><strong>Bukti yang dibutuhkan:</strong> {{ f.evidence_needed }}</p>
+        {% if f.claim_excerpt %}<blockquote>{{ f.claim_excerpt }}</blockquote>{% endif %}
+        {% if f.source_ids %}<p class="meta">Sumber: {{ f.source_ids|join:", " }}</p>{% endif %}
+      </article>
+    {% empty %}
+      <p class="meta">Belum ada pertanyaan.</p>
+    {% endfor %}
+  </section>
+  <a href="?tab=records">Add presentation feedback</a>
+
+{% elif tab == 'records' %}
+  <div class="two-col">
+    <section aria-labelledby="records-h">
+      <h2 id="records-h">Every presentation is a step forward.</h2>
+      {% for r in records %}
+        <article class="record">
+          <p class="meta">{{ r.presented_on|date:"M d, Y" }} · {{ r.get_session_type_display }}</p>
+          <p><a href="{% url 'reviews:reviewer_detail' r.reviewer.id %}"><strong>{{ r.reviewer.name }}</strong></a>{% if r.reviewer.role %} · {{ r.reviewer.role }}{% endif %}</p>
+          <p>{{ r.note|linebreaksbr }}</p>
+          <p class="meta">Disimpan {{ r.created_at|date:"j M Y H:i" }}{% if r.was_edited %} · diedit {{ r.updated_at|date:"j M Y H:i" }}{% endif %}</p>
+          <a href="{% url 'reviews:feedback_edit' r.id %}">Edit record</a>
+        </article>
+      {% empty %}
+        <p class="meta">Belum ada presentation record.</p>
+      {% endfor %}
+    </section>
+
+    <section aria-labelledby="capture-h" class="card">
+      <h2 id="capture-h">Capture the conversation</h2>
+      <form method="post" action="{% url 'reviews:deck_feedback' deck.id %}" data-prevent-double-submit novalidate>
+        {% csrf_token %}
+        {% include "reviews/_record_fields.html" with form=record_form picker_id="record-reviewer" %}
+        <button type="submit" class="btn-primary" data-loading-text="Menyimpan…">Save presentation record</button>
+      </form>
+    </section>
+  </div>
+
+{% else %}
+  <dl class="details">
+    <dt>File</dt><dd>{{ deck.original_filename }}</dd>
+    <dt>Slides</dt><dd>{{ deck.slide_count }}</dd>
+    <dt>Business question</dt><dd>{{ deck.business_question }}</dd>
+    <dt>Prepared for</dt><dd><a href="{% url 'reviews:reviewer_detail' deck.reviewer.id %}">{{ deck.reviewer.name }}</a></dd>
+    <dt>Status</dt><dd>{{ deck.get_status_display }}</dd>
+    <dt>Uploaded</dt><dd>{{ deck.uploaded_at|date:"j M Y H:i" }}</dd>
+    <dt>Reviewed</dt><dd>{{ deck.reviewed_at|date:"j M Y H:i"|default:"–" }}</dd>
+  </dl>
+{% endif %}
+{% endblock %}

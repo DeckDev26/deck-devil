@@ -1,0 +1,13 @@
+{% extends "reviews/base.html" %}
+{% block title %}Edit record · Deck Devil{% endblock %}
+{% block content %}
+<a href="{% url 'reviews:deck_detail' record.deck.id %}?tab=records">← {{ record.deck.title }}</a>
+<h1>Edit presentation record</h1>
+<p class="meta">Menyimpan perubahan membuat versi baru di KB reviewer. Hasil AI deck tidak berubah.</p>
+<form method="post" data-prevent-double-submit novalidate class="card">
+  {% csrf_token %}
+  {% include "reviews/_record_fields.html" with picker_id="edit-reviewer" %}
+  <button type="submit" class="btn-primary" data-loading-text="Menyimpan…">Save changes</button>
+  <a href="{% url 'reviews:deck_detail' record.deck.id %}?tab=records">Cancel</a>
+</form>
+{% endblock %}

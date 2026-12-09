@@ -1,0 +1,20 @@
+{# Presentation record fields (create + edit). Needs: form, reviewers, picker_id. #}
+{% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+<label for="{{ picker_id }}-date">Presentation date</label>
+<input type="date" name="presented_on" id="{{ picker_id }}-date"
+       value="{{ form.presented_on.value|date:'Y-m-d'|default:form.presented_on.value|default_if_none:'' }}" required>
+{% if form.presented_on.errors %}<div class="field-error" role="alert">{{ form.presented_on.errors }}</div>{% endif %}
+
+{% include "reviews/_reviewer_picker.html" %}
+
+<label for="{{ picker_id }}-session">Session type</label>
+<select name="session_type" id="{{ picker_id }}-session">
+  {% for value, label in form.fields.session_type.choices %}
+    <option value="{{ value }}" {% if form.session_type.value == value %}selected{% endif %}>{{ label }}</option>
+  {% endfor %}
+</select>
+
+<label for="{{ picker_id }}-note">Reviewer feedback</label>
+<textarea name="note" id="{{ picker_id }}-note" rows="5" required placeholder="What worked well? What could be clearer?">{{ form.note.value|default_if_none:'' }}</textarea>
+{% if form.note.errors %}<div class="field-error" role="alert">{{ form.note.errors }}</div>{% endif %}
