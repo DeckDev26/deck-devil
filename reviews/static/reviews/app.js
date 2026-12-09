@@ -43,32 +43,6 @@
     });
   });
 
-  // Hamburger menu: on narrow screens the sidebar is an off-canvas drawer.
-  (function () {
-    var toggle = document.querySelector("[data-nav-toggle]");
-    var nav = document.getElementById("site-nav");
-    var overlay = document.querySelector("[data-nav-overlay]");
-    if (!toggle || !nav || !overlay) return;
-    var root = document.documentElement;
-    var narrow = window.matchMedia("(max-width: 900px)");
-
-    function setOpen(open) {
-      nav.classList.toggle("is-open", open);
-      overlay.hidden = !open;
-      root.classList.toggle("nav-locked", open);
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
-    }
-
-    toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
-    overlay.addEventListener("click", function () { setOpen(false); });
-    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
-    });
-    narrow.addEventListener("change", function () { if (!narrow.matches) setOpen(false); });
-  })();
-
   // Prevent double submit; the button text becomes data-loading-text.
   document.addEventListener("submit", function (e) {
     var form = e.target;

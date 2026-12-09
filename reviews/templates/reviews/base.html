@@ -4,27 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Deck Devil{% endblock %}</title>
-  <link rel="icon" type="image/svg+xml" href="{% static 'reviews/img/deckdevil-mascot.svg' %}">
   <link rel="stylesheet" href="{% static 'reviews/app.css' %}">
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <header class="topbar">
-    <button type="button" class="nav-toggle" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Buka menu">
-      <span class="nav-toggle__bar" aria-hidden="true"></span>
-    </button>
-    <a class="brand brand--bar" href="{% url 'reviews:home' %}" aria-label="Deck Devil, ke Home">
-      <img class="brand__mascot" src="{% static 'reviews/img/deckdevil-mascot.svg' %}" alt="" width="147" height="97">
-      <img class="brand__type" src="{% static 'reviews/img/deckdevil-typography.svg' %}" alt="Deck Devil" width="298" height="82">
-    </a>
-  </header>
-  <div class="nav-overlay" data-nav-overlay hidden></div>
   <div class="layout">
-    <aside class="sidebar" id="site-nav">
-      <a class="brand" href="{% url 'reviews:home' %}" aria-label="Deck Devil, ke Home">
-        <img class="brand__mascot" src="{% static 'reviews/img/deckdevil-mascot.svg' %}" alt="" width="147" height="97">
-        <img class="brand__type" src="{% static 'reviews/img/deckdevil-typography.svg' %}" alt="Deck Devil" width="298" height="82">
-      </a>
+    <aside class="sidebar">
+      <a class="app-name" href="{% url 'reviews:home' %}">Deck Devil</a>
       <nav aria-label="Workspace">
         <a href="{% url 'reviews:home' %}" {% if active_nav == 'home' %}aria-current="page"{% endif %}>Home</a>
         <a href="{% url 'reviews:kb_list' %}" {% if active_nav == 'kb' %}aria-current="page"{% endif %}>KB</a>
