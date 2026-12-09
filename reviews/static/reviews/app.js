@@ -8,9 +8,19 @@
   document.querySelectorAll('input[type="file"][name="deck_file"]').forEach(function (input) {
     var zone = input.closest("[data-dropzone]");
     var out = zone && zone.querySelector("[data-file-name]");
+    // Deck title follows the file name until the user types their own title.
+    var title = input.form && input.form.querySelector('input[name="title"]');
+    var autoTitle = "";
     input.addEventListener("change", function () {
       if (out) out.textContent = input.files.length ? input.files[0].name : "";
       if (zone) zone.classList.toggle("has-file", input.files.length > 0);
+      if (title && input.files.length && (!title.value.trim() || title.value === autoTitle)) {
+        var name = input.files[0].name;
+        var dot = name.lastIndexOf(".");
+        autoTitle = (dot > 0 ? name.slice(0, dot) : name).slice(0, 255);
+        title.value = autoTitle;
+        title.dispatchEvent(new Event("input", { bubbles: true }));
+      }
     });
   });
   document.querySelectorAll("[data-dropzone]").forEach(function (zone) {
