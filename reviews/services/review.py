@@ -31,8 +31,8 @@ def _payload(business_question, extract, checks, context):
         ],
         "topline_checks": checks,
         "extraction_warnings": extract["warnings"],
-        "reviewer_notes": [{"id": n["id"], "text": n["text"], "presented_on": n.get("presented_on", ""),
-                            "session_type": n.get("session_type", "")}
+        "reviewer_notes": [{"id": n["id"], "text": n["text"], "origin": n.get("origin", "manual"),
+                            "presented_on": n.get("presented_on", ""), "session_type": n.get("session_type", "")}
                            for n in context["reviewer_notes"]],
         "public_sources": [{k: s.get(k) for k in ("id", "library", "kind", "title", "as_of", "text")}
                            for s in context["public_sources"]],
@@ -73,7 +73,14 @@ def validate_findings(candidate, *, slides, allowed_source_ids):
         if question.lower() in seen_questions:
             continue  # exact duplicate: drop, do not pad
         seen_questions.add(question.lower())
+        indonesian = None
+        raw_id = f.get("indonesian")
+        if raw_id is not None:
+            if not isinstance(raw_id, dict) or any(not isinstance(raw_id.get(k), str) for k in TEXT_FIELDS):
+                raise InvalidProviderResponse("bad indonesian block")
+            indonesian = {k: raw_id[k].strip()[:MAX_FIELD_CHARS] for k in TEXT_FIELDS}
         clean.append({
+            "indonesian": indonesian,
             "category": f["category"], "priority": f["priority"],
             "question": question[:MAX_FIELD_CHARS],
             "decision_impact": f["decision_impact"].strip()[:MAX_FIELD_CHARS],

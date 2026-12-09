@@ -304,3 +304,32 @@ class KnowledgeBaseVersion(models.Model):
 
     def __str__(self):
         return f"{self.kb} v{self.number}"
+
+
+class QuestionFlag(models.Model):
+    """A person marked one AI question as unhelpful. Saved once per question;
+    it also becomes a note in the deck reviewer's KB so the next review avoids it."""
+
+    class Reason(models.TextChoices):
+        NOT_RELEVANT = "not_relevant", "Tidak relevan dengan deck ini"
+        WRONG_FACT = "wrong_fact", "Faktanya salah"
+        ALREADY_ANSWERED = "already_answered", "Sudah dijawab di deck"
+        TOO_VAGUE = "too_vague", "Terlalu umum atau sulit dipahami"
+        OTHER = "other", "Lainnya"
+
+    deck = models.ForeignKey(Deck, on_delete=models.CASCADE, related_name="flags")
+    finding_index = models.PositiveIntegerField()           # 1-based position in result findings
+    question = models.TextField()                           # snapshot of the flagged question
+    reason = models.CharField(max_length=24, choices=Reason.choices)
+    comment = models.TextField(blank=True)
+    kb_key = models.CharField(max_length=64, blank=True)    # key of the reviewer-KB note it created
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["finding_index"]
+        constraints = [
+            models.UniqueConstraint(fields=["deck", "finding_index"], name="one_flag_per_question")
+        ]
+
+    def __str__(self):
+        return f"Flag #{self.finding_index} on {self.deck}"

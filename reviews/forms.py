@@ -265,3 +265,15 @@ class NoteEditForm(EntryMetaForm):
         if not text:
             raise forms.ValidationError("Catatan tidak boleh kosong.")
         return text
+
+
+class QuestionFlagForm(forms.Form):
+    reason = forms.ChoiceField(label="Kenapa kurang pas?", widget=forms.RadioSelect)
+    comment = forms.CharField(label="Komentar (opsional)", max_length=1000, required=False,
+                              widget=forms.Textarea(attrs={"rows": 2}))
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from .models import QuestionFlag
+
+        self.fields["reason"].choices = QuestionFlag.Reason.choices

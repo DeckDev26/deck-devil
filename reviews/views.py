@@ -16,11 +16,11 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from . import kb as kb_ops
 from .forms import (
     ArchiveForm, DeckUploadForm, DocEditForm, DocFormSet, KBEditMetaForm, NoteEditForm,
-    PresentationRecordForm,
+    PresentationRecordForm, QuestionFlagForm,
     ReviewerForm, ReviewerItemFormSet, ToplineCSVForm,
 )
 from .kb_loader import DEFAULT_SOURCES
-from .models import Deck, KnowledgeBase, Reviewer, ReviewerFeedback
+from .models import Deck, KnowledgeBase, QuestionFlag, Reviewer, ReviewerFeedback
 from .runner import claim_for_retry, run_review
 
 DECK_TABS = ("questions", "records", "file")
@@ -122,8 +122,13 @@ def history(request):
 
 
 def _deck_detail_context(request, deck, record_form=None, tab="questions"):
+    flags = {f.finding_index: f for f in deck.flags.all()}
+    questions = [{"n": i, "f": f, "flag": flags.get(i)} for i, f in enumerate(deck.findings, start=1)]
     return {
         "deck": deck,
+        "questions": questions,
+        "flag_count": len(flags),
+        "flag_reasons": QuestionFlag.Reason.choices,
         "tab": tab,
         "records": deck.feedback.select_related("reviewer"),
         "record_form": record_form or PresentationRecordForm(workspace_key=deck.workspace_key),
@@ -184,6 +189,45 @@ def feedback_edit(request, feedback_id):
         "record": record, "form": form, "reviewers": _reviewers(record.deck.workspace_key),
         "active_nav": "decks",
     }, status=status)
+
+
+def _question_url(deck_id, n):
+    return f"{reverse('reviews:deck_detail', args=[deck_id])}?tab=questions#q-{n}"
+
+
+@require_POST
+def question_flag(request, deck_id, n):
+    deck = _scoped_deck(request, deck_id)
+    if not 1 <= n <= len(deck.findings):
+        raise Http404("Pertanyaan tidak ditemukan.")
+    form = QuestionFlagForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, "Pilih alasan kenapa pertanyaan ini kurang pas.")
+        return redirect(_question_url(deck.pk, n))
+    if deck.flags.filter(finding_index=n).exists():
+        messages.info(request, "Pertanyaan ini sudah ditandai.")
+        return redirect(_question_url(deck.pk, n))
+    with transaction.atomic():
+        finding = deck.findings[n - 1]
+        flag = QuestionFlag.objects.create(
+            deck=deck, finding_index=n, question=finding.get("question", "")[:2000],
+            reason=form.cleaned_data["reason"], comment=form.cleaned_data["comment"].strip(),
+        )
+        kb, version = kb_ops.record_flag(flag)
+    messages.success(request, f"Terima kasih! Pertanyaan ditandai. {kb.name} mencatatnya (v{version.number}), "
+                              "jadi review berikutnya tidak mengulanginya.")
+    return redirect(_question_url(deck.pk, n))
+
+
+@require_POST
+def question_unflag(request, deck_id, n):
+    deck = _scoped_deck(request, deck_id)
+    flag = get_object_or_404(QuestionFlag, deck=deck, finding_index=n)
+    with transaction.atomic():
+        kb_ops.withdraw_flag(flag)
+        flag.delete()
+    messages.info(request, "Tanda dibatalkan. Catatannya juga dicabut dari KB reviewer (versi lama tetap tersimpan).")
+    return redirect(_question_url(deck.pk, n))
 
 
 @require_POST

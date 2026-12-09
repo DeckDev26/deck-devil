@@ -106,7 +106,7 @@ def validate_reviewer_items(items):
             raise KBError(f"Item '{key}' dobel.")
         seen.add(key)
         origin = item.get("origin") or "manual"
-        if origin not in ("feedback", "manual"):
+        if origin not in ("feedback", "manual", "flag"):
             raise KBError(f"Item #{i}: origin tidak valid.")
         clean.append({
             "key": key,
@@ -335,7 +335,7 @@ def reviewer_notes_for(deck):
     if not kb:
         return []
     return [
-        {"id": f"note-{item['key']}", "text": item["text"],
+        {"id": f"note-{item['key']}", "text": item["text"], "origin": item.get("origin", "manual"),
          "presented_on": item["presented_on"], "session_type": item["session_type"],
          "deck_title": item["deck_title"]}
         for item in kb.content.get("items", [])
@@ -396,3 +396,35 @@ def change_summary(before, after):
     removed = [name(b[k]) for k in b.keys() - a.keys()]
     edited = [name(a[k]) for k in a.keys() & b.keys() if a[k] != b[k]]
     return {"added": added, "removed": removed, "edited": edited, "text": ""}
+
+
+# --- Flagged AI questions -> reviewer KB ----------------------------------------
+
+def flag_note_text(flag):
+    text = f"Pertanyaan AI yang ditandai kurang pas: “{flag.question}”. Alasan: {flag.get_reason_display()}."
+    if flag.comment:
+        text += f" Komentar: {flag.comment}"
+    return text
+
+
+def record_flag(flag):
+    """Add the flag as a note in the deck reviewer's KB (new version)."""
+    kb = reviewer_kb(flag.deck.reviewer, create=True)
+    if kb.version_number == 0:
+        create_version(kb, {"items": []}, source=Source.SEED, change_note="KB reviewer dibuat")
+    key = f"flag-{flag.pk}"
+    item = {"key": key, "origin": "flag", "feedback_id": None, "text": flag_note_text(flag)[:4000],
+            "presented_on": "", "session_type": "", "deck_title": flag.deck.title}
+    version = upsert_entry(kb, item, expected_number=None, note=f"Menandai pertanyaan #{flag.finding_index}")
+    flag.kb_key = key
+    flag.save(update_fields=["kb_key"])
+    return kb, version
+
+
+def withdraw_flag(flag):
+    """Remove the flag's note from the reviewer KB (new version), if it is still there."""
+    kb = reviewer_kb(flag.deck.reviewer)
+    if kb and flag.kb_key and get_entry(kb, flag.kb_key):
+        return remove_entry(kb, flag.kb_key, expected_number=None,
+                            note=f"Membatalkan tanda pertanyaan #{flag.finding_index}")
+    return None

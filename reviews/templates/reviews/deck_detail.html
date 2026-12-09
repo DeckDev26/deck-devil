@@ -25,7 +25,7 @@
 </nav>
 
 {% if tab == 'questions' %}
-  <div class="summary">
+  <div class="summary summary--{{ deck.status }}">
     <span class="file-tile file-label">PPT</span>
     <div class="grow">
       <p class="deck-title lg">{{ deck.title }}</p>
@@ -45,7 +45,15 @@
       </form>
     {% endif %}
   {% endif %}
-  {% for w in deck.warnings %}<p class="warning">{{ w }}</p>{% endfor %}
+  {% if deck.warnings %}
+  <details class="notes">
+    <summary><span class="notes-title">Notes</span> <span class="notes-count">{{ deck.warnings|length }}</span>
+      <span class="meta-xs">Hal yang tidak bisa dibaca atau dicek dari file ini</span></summary>
+    <ul class="notes-list">
+      {% for w in deck.warnings %}<li>{{ w }}</li>{% endfor %}
+    </ul>
+  </details>
+  {% endif %}
 
   <section aria-labelledby="topline-h" class="stack">
     <div class="section-head">
@@ -93,6 +101,9 @@
         <p class="meta-xs">Latih jawabannya. Centang setiap pertanyaan yang sudah bisa kamu jawab.</p>
       </div>
       <div class="action-row">
+        <div class="lang-toggle" role="group" aria-label="Bahasa pertanyaan">
+          <button type="button" data-set-lang="id">ID</button><button type="button" data-set-lang="en">EN</button>
+        </div>
         <button class="btn btn-ghost btn-sm" type="button" data-copy-questions>Copy all questions</button>
         <p class="eyebrow">AI-GENERATED{% if deck.is_demo %} &nbsp;·&nbsp; DEMO FIXTURE{% endif %}</p>
       </div>
@@ -104,18 +115,46 @@
     </div>
     {% endif %}
     <ol class="questions" id="question-list">
-      {% for f in deck.findings %}
-      <li class="card q">
-        <p class="q-head"><span class="q-n">{{ forloop.counter|stringformat:"02d" }}</span><span class="priority priority--{{ f.priority }}">{{ f.priority }}</span><span class="eyebrow">{{ f.category }}</span></p>
-        <p class="q-text">{{ f.question }}</p>
-        <p class="meta-xs">{% if f.anchor_kind == 'slide' and f.slide_no %}Slide {{ f.slide_no }}{% else %}Belum dibahas{% endif %}</p>
-        <p class="q-detail"><strong>Dampak:</strong> {{ f.decision_impact }}</p>
-        <p class="q-detail"><strong>Bukti yang dibutuhkan:</strong> {{ f.evidence_needed }}</p>
+      {% for item in questions %}{% with f=item.f n=item.n flag=item.flag %}
+      <li class="card q{% if flag %} is-flagged{% endif %}" id="q-{{ n }}">
+        <p class="q-head"><span class="q-n">{{ n|stringformat:"02d" }}</span>
+          <span class="priority priority--{{ f.priority }}"><span data-lang="id">{{ f.priority|friendly:"id" }}</span><span data-lang="en">{{ f.priority|friendly:"en" }}</span></span>
+          <span class="eyebrow"><span data-lang="id">{{ f.category|friendly:"id" }}</span><span data-lang="en">{{ f.category|friendly:"en" }}</span></span></p>
+        <p class="q-text"><span data-lang="id">{{ f.indonesian.question|default:f.question }}</span><span data-lang="en">{{ f.question }}</span></p>
+        <p class="meta-xs">{% if f.anchor_kind == 'slide' and f.slide_no %}Slide {{ f.slide_no }}{% else %}<span data-lang="id">Belum dibahas di deck</span><span data-lang="en">Not covered in the deck</span>{% endif %}</p>
+        <p class="q-detail"><strong><span data-lang="id">Kenapa penting:</span><span data-lang="en">Why it matters:</span></strong>
+          <span data-lang="id">{{ f.indonesian.decision_impact|default:f.decision_impact }}</span><span data-lang="en">{{ f.decision_impact }}</span></p>
+        <p class="q-detail"><strong><span data-lang="id">Yang perlu kamu siapkan:</span><span data-lang="en">What to prepare:</span></strong>
+          <span data-lang="id">{{ f.indonesian.evidence_needed|default:f.evidence_needed }}</span><span data-lang="en">{{ f.evidence_needed }}</span></p>
         {% if f.claim_excerpt %}<blockquote class="claim">{{ f.claim_excerpt }}</blockquote>{% endif %}
         {% if f.source_ids %}<p class="meta-xs">Sumber: {{ f.source_ids|join:", " }}</p>{% endif %}
-        <label class="ready-toggle"><input type="checkbox" data-ready-toggle="{{ forloop.counter }}"><span>Aku bisa menjawab ini</span></label>
+        <div class="q-foot">
+          <label class="ready-toggle"><input type="checkbox" data-ready-toggle="{{ n }}"><span>Aku bisa menjawab ini</span></label>
+          {% if flag %}
+            <form method="post" action="{% url 'reviews:question_unflag' deck.id n %}" class="flag-done" data-prevent-double-submit>
+              {% csrf_token %}
+              <span class="flag-badge">⚑ Ditandai: {{ flag.get_reason_display }}</span>
+              <button class="btn-text xs" type="submit">Batalkan</button>
+            </form>
+          {% else %}
+            <details class="flag">
+              <summary class="link-muted xs">⚑ Pertanyaan ini kurang pas?</summary>
+              <form method="post" action="{% url 'reviews:question_flag' deck.id n %}" class="flag-form" data-prevent-double-submit>
+                {% csrf_token %}
+                <fieldset class="flag-reasons">
+                  <legend class="meta-xs">Kenapa? Ini membantu AI belajar untuk reviewer ini.</legend>
+                  {% for value, label in flag_reasons %}
+                    <label class="chip-radio"><input type="radio" name="reason" value="{{ value }}" required><span>{{ label }}</span></label>
+                  {% endfor %}
+                </fieldset>
+                <textarea class="input textarea" name="comment" rows="2" maxlength="1000" placeholder="Komentar (opsional): apa yang seharusnya ditanyakan?"></textarea>
+                <button class="btn btn-ghost btn-sm" type="submit" data-loading-text="Menyimpan…">Tandai pertanyaan</button>
+              </form>
+            </details>
+          {% endif %}
+        </div>
       </li>
-      {% empty %}
+      {% endwith %}{% empty %}
       <li class="muted">Belum ada pertanyaan.</li>
       {% endfor %}
     </ol>

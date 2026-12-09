@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Deck Devil{% endblock %}</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'reviews/img/deckdevil-mascot.svg' %}">
-  <link rel="stylesheet" href="{% static 'reviews/app.css' %}">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="{% static 'reviews/app.css' %}?v={{ asset_version }}">
+  <script>document.documentElement.classList.add("js");
+    try { document.documentElement.dataset.uiLang = localStorage.getItem("deckdevil:lang") || "id"; } catch (e) {}</script>
 </head>
 <body>
 <div class="nav-overlay" data-nav-overlay hidden></div>
@@ -98,6 +99,6 @@
   </div>
 </div>
 
-<script src="{% static 'reviews/app.js' %}" defer></script>
+<script src="{% static 'reviews/app.js' %}?v={{ asset_version }}" defer></script>
 </body>
 </html>

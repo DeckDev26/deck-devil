@@ -248,13 +248,28 @@
     }
   }
 
+  // ---- Question language: ID / EN (remembered per browser) ------------------
+  var root = document.documentElement;
+  var langButtons = document.querySelectorAll("[data-set-lang]");
+  var applyLang = function (lang) {
+    root.dataset.uiLang = lang;
+    langButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false"); });
+    try { localStorage.setItem("deckdevil:lang", lang); } catch (err) { /* private mode */ }
+  };
+  langButtons.forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-set-lang")); });
+  });
+  if (langButtons.length) applyLang(root.dataset.uiLang === "en" ? "en" : "id");
+
   // ---- Copy all questions ----------------------------------------------------
   var copyBtn = document.querySelector("[data-copy-questions]");
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
       var lines = [];
       document.querySelectorAll("#question-list .q").forEach(function (q, i) {
-        lines.push((i + 1) + ". " + q.querySelector(".q-text").textContent.trim());
+        var lang = root.dataset.uiLang === "en" ? "en" : "id";
+        var span = q.querySelector('.q-text [data-lang="' + lang + '"]') || q.querySelector(".q-text");
+        lines.push((i + 1) + ". " + span.textContent.trim());
       });
       var done = function () { toast(lines.length + " pertanyaan disalin. Tempel ke catatan latihanmu."); };
       if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n")).then(done, done);

@@ -439,3 +439,49 @@ dialog.confirm .action-row { justify-content: flex-end; margin-top: 18px; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+
+/* Deck status colours on the summary bar */
+.summary--ready { background: #eaf6ee; border: 1px solid #bfe3cb; }
+.summary--ready .status { background: #d6efdf; color: #1f6b3d; }
+.summary--failed { background: #fdeeee; border: 1px solid #f2c2c2; }
+.summary--failed .status { background: #f9d8d8; color: var(--danger); }
+.summary--processing { background: #fff8e6; border: 1px solid #f0d58a; }
+
+/* Notes: extraction warnings folded into one toggle */
+.notes { background: #fffaf0; border: 1px solid #f0d58a; border-radius: 10px; padding: 10px 14px; }
+.notes summary { cursor: pointer; display: flex; align-items: center; gap: 10px; list-style: none; font-size: 13px; }
+.notes summary::-webkit-details-marker { display: none; }
+.notes summary::before { content: "▸"; color: #8a6516; transition: transform .2s ease; }
+.notes[open] summary::before { transform: rotate(90deg); }
+.notes-title { font-weight: 600; color: #6b4a00; }
+.notes-count { background: #f0d58a; color: #5a3d00; border-radius: 10px; font-size: 11px; font-weight: 700; padding: 1px 8px; }
+.notes-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6b4a00; padding-left: 18px; list-style: disc; }
+
+/* Question language toggle: Bahasa Indonesia by default, English on request */
+html:not([data-ui-lang="en"]) [data-lang="en"], html[data-ui-lang="en"] [data-lang="id"] { display: none; }
+.lang-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.lang-toggle button { border: 0; background: none; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.lang-toggle button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+
+/* Question footer: ready toggle + flag */
+.q-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 6px;
+  padding-top: 10px; border-top: 1px dashed var(--border); }
+.link-muted { color: var(--muted); cursor: pointer; }
+.link-muted:hover { color: var(--danger); }
+.flag summary { list-style: none; }
+.flag summary::-webkit-details-marker { display: none; }
+.flag[open] { flex-basis: 100%; }
+.flag-form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; background: var(--bg); border-radius: 8px; padding: 12px; animation: pop-in .2s ease; }
+.flag-reasons { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; }
+.flag-reasons legend { margin-bottom: 6px; }
+.chip-radio input { position: absolute; opacity: 0; pointer-events: none; }
+.chip-radio span { display: inline-flex; padding: 6px 10px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+  font-size: 12px; cursor: pointer; transition: all .15s ease; }
+.chip-radio input:checked + span { background: var(--primary); border-color: var(--primary); color: #fff; }
+.chip-radio input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+.flag-done { display: flex; align-items: center; gap: 10px; }
+.flag-badge { font-size: 11px; font-weight: 600; color: var(--danger); background: #fdf0f0; border-radius: 12px; padding: 3px 10px; }
+.q.is-flagged { opacity: .72; border-style: dashed; }
+.q.is-flagged .q-text { text-decoration: line-through; text-decoration-color: rgba(164,22,26,.35); }
+.lang-toggle { flex: none; }
+.lang-toggle button { white-space: nowrap; min-width: 38px; }
