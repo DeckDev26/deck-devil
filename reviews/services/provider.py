@@ -67,6 +67,10 @@ class OpenAIProvider:
 
 def get_provider():
     """The configured provider, or raise ProviderUnavailable."""
+    from django.conf import settings
+
+    if getattr(settings, "TESTING", False):
+        raise ProviderUnavailable("Real AI calls are disabled while testing")
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
     model = os.environ.get("OPENAI_MODEL", "").strip()
     if not api_key or not model:
