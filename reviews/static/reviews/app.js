@@ -248,6 +248,20 @@
     }
   }
 
+  // ---- Slide lightbox ------------------------------------------------------
+  var lightbox = document.getElementById("slide-lightbox");
+  if (lightbox) {
+    var lbImg = lightbox.querySelector("img");
+    document.querySelectorAll("[data-slide-zoom]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        lbImg.src = btn.getAttribute("data-slide-zoom");
+        lbImg.alt = btn.getAttribute("aria-label") || "Slide";
+        lightbox.showModal();
+      });
+    });
+    lightbox.addEventListener("click", function () { lightbox.close(); });
+  }
+
   // ---- Question language: ID / EN (remembered per browser) ------------------
   var root = document.documentElement;
   var langButtons = document.querySelectorAll("[data-set-lang]");

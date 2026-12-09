@@ -70,8 +70,25 @@ def _run_service(deck):
     return result, None
 
 
+def render_previews(deck):
+    """Best-effort slide pictures; never fails the review."""
+    from .slide_render import render_slides
+
+    try:
+        count = render_slides(deck)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Slide preview error: %s", type(exc).__name__)
+        count = 0
+    if count != deck.slide_previews:
+        deck.slide_previews = count
+        deck.save(update_fields=["slide_previews"])
+    return count
+
+
 def run_review(deck):
     """Review a deck that is in 'processing' and store ready/failed."""
+    if settings.SLIDE_PREVIEWS:
+        render_previews(deck)
     if settings.DECK_REVIEW_MODE == "demo_fixture":
         result, error_code = demo_result(), None
     else:

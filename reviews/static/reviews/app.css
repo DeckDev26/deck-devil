@@ -485,3 +485,40 @@ html:not([data-ui-lang="en"]) [data-lang="en"], html[data-ui-lang="en"] [data-la
 .q.is-flagged .q-text { text-decoration: line-through; text-decoration-color: rgba(164,22,26,.35); }
 .lang-toggle { flex: none; }
 .lang-toggle button { white-space: nowrap; min-width: 38px; }
+
+/* Responsive question toolbar: never clip the ID/EN toggle */
+.section-head { flex-wrap: wrap; row-gap: 10px; }
+.section-head > .action-row { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
+.lang-toggle { flex: none; display: inline-flex; }
+.lang-toggle button { flex: none; min-width: 40px; padding: 6px 12px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .section-head > .action-row { width: 100%; justify-content: space-between; }
+}
+
+.flags-head { margin-top: 18px; }
+.flag-record { border-left: 4px solid var(--danger); }
+.flag-done { flex-wrap: wrap; }
+
+/* Slide pictures */
+.slide-shot { display: flex; flex-direction: column; gap: 6px; padding: 0; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); cursor: zoom-in; overflow: hidden; width: min(360px, 100%); text-align: left; }
+.slide-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; }
+.slide-shot-label { font-size: 11px; color: var(--muted); padding: 0 10px 8px; }
+.slide-shot:hover { box-shadow: 0 8px 24px rgba(60,20,25,.12); transform: translateY(-1px); }
+.slide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.slide-grid .slide-shot { width: 100%; }
+dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+dialog.lightbox::backdrop { background: rgba(20,8,10,.75); }
+dialog.lightbox img { display: block; max-width: 92vw; max-height: 88vh; border-radius: 10px; box-shadow: 0 24px 64px rgba(0,0,0,.4); cursor: zoom-out; }
+dialog.lightbox[open] { animation: pop-in .2s ease; }
+.lightbox-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 16px; border: 0;
+  background: rgba(255,255,255,.9); font-size: 20px; cursor: pointer; }
+
+/* KB tiles: plain description + photo background at ~30% (text stays readable) */
+.kb-tile { position: relative; overflow: hidden; isolation: isolate; }
+.kb-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--kb-bg, none);
+  background-size: cover; background-position: center; opacity: .3; transition: opacity .25s ease, transform .4s ease; }
+.kb-tile::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.85) 70%); }
+.kb-tile:hover::before { opacity: .4; transform: scale(1.03); }
+.kb-desc { font-size: 12px; line-height: 1.5; color: var(--text); opacity: .85; }

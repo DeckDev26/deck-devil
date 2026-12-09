@@ -123,11 +123,14 @@ def history(request):
 
 def _deck_detail_context(request, deck, record_form=None, tab="questions"):
     flags = {f.finding_index: f for f in deck.flags.all()}
+    reviewer_kb = kb_ops.reviewer_kb(deck.reviewer)
     questions = [{"n": i, "f": f, "flag": flags.get(i)} for i, f in enumerate(deck.findings, start=1)]
     return {
         "deck": deck,
         "questions": questions,
         "flag_count": len(flags),
+        "flags": sorted(flags.values(), key=lambda f: f.finding_index),
+        "reviewer_kb": reviewer_kb,
         "flag_reasons": QuestionFlag.Reason.choices,
         "tab": tab,
         "records": deck.feedback.select_related("reviewer"),
@@ -191,6 +194,22 @@ def feedback_edit(request, feedback_id):
     }, status=status)
 
 
+@require_GET
+def deck_slide(request, deck_id, n):
+    """Private slide picture, only inside the deck's workspace."""
+    from django.http import FileResponse
+
+    from .slide_render import slide_path
+
+    deck = _scoped_deck(request, deck_id)
+    path = slide_path(deck, n)
+    if not 1 <= n <= deck.slide_previews or not path.exists():
+        raise Http404("Gambar slide tidak tersedia.")
+    response = FileResponse(path.open("rb"), content_type="image/png")
+    response["Cache-Control"] = "private, max-age=3600"
+    return response
+
+
 def _question_url(deck_id, n):
     return f"{reverse('reviews:deck_detail', args=[deck_id])}?tab=questions#q-{n}"
 
@@ -202,7 +221,7 @@ def question_flag(request, deck_id, n):
         raise Http404("Pertanyaan tidak ditemukan.")
     form = QuestionFlagForm(request.POST)
     if not form.is_valid():
-        messages.error(request, "Pilih alasan kenapa pertanyaan ini kurang pas.")
+        messages.error(request, "Pilih minimal satu alasan kenapa pertanyaan ini kurang pas.")
         return redirect(_question_url(deck.pk, n))
     if deck.flags.filter(finding_index=n).exists():
         messages.info(request, "Pertanyaan ini sudah ditandai.")
@@ -211,11 +230,11 @@ def question_flag(request, deck_id, n):
         finding = deck.findings[n - 1]
         flag = QuestionFlag.objects.create(
             deck=deck, finding_index=n, question=finding.get("question", "")[:2000],
-            reason=form.cleaned_data["reason"], comment=form.cleaned_data["comment"].strip(),
+            reasons=form.cleaned_data["reasons"], comment=form.cleaned_data["comment"].strip(),
         )
         kb, version = kb_ops.record_flag(flag)
-    messages.success(request, f"Terima kasih! Pertanyaan ditandai. {kb.name} mencatatnya (v{version.number}), "
-                              "jadi review berikutnya tidak mengulanginya.")
+    messages.success(request, f"Terima kasih! Pertanyaan #{n} ditandai dan tercatat di {kb.name} sebagai v{version.number}. "
+                              "Lihat di tab Presentation records atau di menu KB.")
     return redirect(_question_url(deck.pk, n))
 
 
@@ -289,6 +308,29 @@ def reviewer_detail(request, reviewer_id):
 
 # --- Knowledge bases ----------------------------------------------------------
 
+KB_DESCRIPTIONS = {
+    "macro": "Kondisi ekonomi Indonesia: pertumbuhan, inflasi, suku bunga, dan kalender belanja. "
+             "AI memakainya saat deck menyalahkan “daya beli” atau musim.",
+    "shopee": "Biaya, program, logistik, dan aturan seller Shopee dari sumber publik. "
+              "AI memakainya saat deck membahas biaya atau program seller.",
+    "content": "Cara kerja Live, Video, kreator, dan MCN, plus arti metriknya. "
+               "AI memakainya untuk pertanyaan soal pertumbuhan konten.",
+    "competitor": "Biaya dan program TikTok Shop sebagai pembanding. "
+                  "AI memakainya saat deck menyebut kompetitor.",
+    "topline": "Angka acuan ADO dan ADG per bulan. Dipakai untuk mencocokkan angka di slide.",
+    "reviewer": "Apa yang biasanya ditanyakan reviewer ini, dari catatan rapat dan pertanyaan yang ditandai.",
+}
+
+
+def _kb_background(kind):
+    """Static URL of the card background if the image exists, else ''."""
+    from django.contrib.staticfiles import finders
+    from django.templatetags.static import static
+
+    name = f"reviews/img/kb/{kind}.jpg"
+    return static(name) if finders.find(name) else ""
+
+
 @require_GET
 def kb_list(request):
     workspace_key = workspace_key_for(request)
@@ -297,11 +339,16 @@ def kb_list(request):
     all_kbs = KnowledgeBase.objects.filter(workspace_key=workspace_key).select_related(
         "current_version", "reviewer")
     reviewer_kbs = all_kbs.filter(kind=KnowledgeBase.Kind.REVIEWER, is_archived=show_archived)
+    default_kbs = sorted(
+        all_kbs.filter(kind__in=KnowledgeBase.DEFAULT_KINDS),
+        key=lambda k: KnowledgeBase.DEFAULT_KINDS.index(k.kind))
+    reviewer_kbs = list(reviewer_kbs.order_by("name"))
+    for kb in default_kbs + reviewer_kbs:
+        kb.description = KB_DESCRIPTIONS.get(kb.kind, "")
+        kb.background = _kb_background(kb.kind)
     return render(request, "reviews/kb_list.html", {
-        "default_kbs": sorted(
-            all_kbs.filter(kind__in=KnowledgeBase.DEFAULT_KINDS),
-            key=lambda k: KnowledgeBase.DEFAULT_KINDS.index(k.kind)),
-        "reviewer_kbs": reviewer_kbs.order_by("name"),
+        "default_kbs": default_kbs,
+        "reviewer_kbs": reviewer_kbs,
         "show_archived": show_archived,
         "archived_count": all_kbs.filter(is_archived=True).count(),
         "active_nav": "kb",

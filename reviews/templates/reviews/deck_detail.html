@@ -20,7 +20,7 @@
 
 <nav class="tabs" aria-label="Deck">
   <a href="?tab=questions"{% if tab == 'questions' %} class="is-active" aria-current="page"{% endif %}>AI questions &nbsp;({{ deck.findings|length }})</a>
-  <a href="?tab=records"{% if tab == 'records' %} class="is-active" aria-current="page"{% endif %}>Presentation records &nbsp;({{ records|length }})</a>
+  <a href="?tab=records"{% if tab == 'records' %} class="is-active" aria-current="page"{% endif %}>Presentation records &nbsp;({{ records|length }}){% if flag_count %} · ⚑ {{ flag_count }}{% endif %}</a>
   <a href="?tab=file"{% if tab == 'file' %} class="is-active" aria-current="page"{% endif %}>File details</a>
 </nav>
 
@@ -121,7 +121,14 @@
           <span class="priority priority--{{ f.priority }}"><span data-lang="id">{{ f.priority|friendly:"id" }}</span><span data-lang="en">{{ f.priority|friendly:"en" }}</span></span>
           <span class="eyebrow"><span data-lang="id">{{ f.category|friendly:"id" }}</span><span data-lang="en">{{ f.category|friendly:"en" }}</span></span></p>
         <p class="q-text"><span data-lang="id">{{ f.indonesian.question|default:f.question }}</span><span data-lang="en">{{ f.question }}</span></p>
+        {% if f.anchor_kind == 'slide' and f.slide_no and f.slide_no <= deck.slide_previews %}
+          <button type="button" class="slide-shot" data-slide-zoom="{% url 'reviews:deck_slide' deck.id f.slide_no %}" aria-label="Perbesar slide {{ f.slide_no }}">
+            <img src="{% url 'reviews:deck_slide' deck.id f.slide_no %}" alt="Slide {{ f.slide_no }}" loading="lazy" width="320" height="180">
+            <span class="slide-shot-label">Slide {{ f.slide_no }} · klik untuk perbesar</span>
+          </button>
+        {% else %}
         <p class="meta-xs">{% if f.anchor_kind == 'slide' and f.slide_no %}Slide {{ f.slide_no }}{% else %}<span data-lang="id">Belum dibahas di deck</span><span data-lang="en">Not covered in the deck</span>{% endif %}</p>
+        {% endif %}
         <p class="q-detail"><strong><span data-lang="id">Kenapa penting:</span><span data-lang="en">Why it matters:</span></strong>
           <span data-lang="id">{{ f.indonesian.decision_impact|default:f.decision_impact }}</span><span data-lang="en">{{ f.decision_impact }}</span></p>
         <p class="q-detail"><strong><span data-lang="id">Yang perlu kamu siapkan:</span><span data-lang="en">What to prepare:</span></strong>
@@ -133,7 +140,8 @@
           {% if flag %}
             <form method="post" action="{% url 'reviews:question_unflag' deck.id n %}" class="flag-done" data-prevent-double-submit>
               {% csrf_token %}
-              <span class="flag-badge">⚑ Ditandai: {{ flag.get_reason_display }}</span>
+              <span class="flag-badge">⚑ Ditandai: {{ flag.reason_labels|join:", " }}</span>
+              {% if reviewer_kb and flag.kb_version %}<a class="link-strong xs" href="{% url 'reviews:kb_version' reviewer_kb.id flag.kb_version %}">Tercatat di {{ reviewer_kb.name }} v{{ flag.kb_version }} →</a>{% endif %}
               <button class="btn-text xs" type="submit">Batalkan</button>
             </form>
           {% else %}
@@ -142,9 +150,9 @@
               <form method="post" action="{% url 'reviews:question_flag' deck.id n %}" class="flag-form" data-prevent-double-submit>
                 {% csrf_token %}
                 <fieldset class="flag-reasons">
-                  <legend class="meta-xs">Kenapa? Ini membantu AI belajar untuk reviewer ini.</legend>
+                  <legend class="meta-xs">Kenapa? Pilih satu atau lebih. Ini membantu AI belajar untuk {{ deck.reviewer.name }}.</legend>
                   {% for value, label in flag_reasons %}
-                    <label class="chip-radio"><input type="radio" name="reason" value="{{ value }}" required><span>{{ label }}</span></label>
+                    <label class="chip-radio"><input type="checkbox" name="reasons" value="{{ value }}"><span>{{ label }}</span></label>
                   {% endfor %}
                 </fieldset>
                 <textarea class="input textarea" name="comment" rows="2" maxlength="1000" placeholder="Komentar (opsional): apa yang seharusnya ditanyakan?"></textarea>
@@ -190,6 +198,23 @@
       {% empty %}
         <div class="card"><p class="muted">Belum ada presentation record. Simpan yang pertama lewat form di samping.</p></div>
       {% endfor %}
+
+      {% if flags %}
+      <div class="section-head flags-head">
+        <h2 class="h3">Pertanyaan AI yang ditandai <span class="notes-count">{{ flags|length }}</span></h2>
+        <p class="meta-xs">Tersimpan di KB {{ deck.reviewer.name }}; review berikutnya tidak akan mengulanginya.</p>
+      </div>
+      {% for flag in flags %}
+        <article class="card record flag-record">
+          <p class="record-top"><span class="eyebrow accent">Pertanyaan #{{ flag.finding_index }} · {{ flag.created_at|date:"j M Y H:i" }}</span>
+            <span class="flag-badge">⚑ {{ flag.reason_labels|join:", " }}</span></p>
+          <p class="q-text small">“{{ flag.question }}”</p>
+          {% if flag.comment %}<div class="quote"><p class="human-label">KOMENTAR</p><p>{{ flag.comment|linebreaksbr }}</p></div>{% endif %}
+          <p class="record-foot"><span class="meta-xs">Dicatat sebagai versi baru KB reviewer</span>
+            {% if reviewer_kb and flag.kb_version %}<a class="link-strong xs" href="{% url 'reviews:kb_version' reviewer_kb.id flag.kb_version %}">Lihat {{ reviewer_kb.name }} v{{ flag.kb_version }} →</a>{% endif %}</p>
+        </article>
+      {% endfor %}
+      {% endif %}
     </section>
 
     <aside class="capture" aria-labelledby="capture-h">
@@ -227,5 +252,22 @@
       <dt>Reviewed</dt><dd>{{ deck.reviewed_at|date:"j M Y H:i"|default:"–" }}</dd>
     </dl>
   </div>
+  {% if deck.slide_previews %}
+  <section class="stack" aria-labelledby="slides-h">
+    <h2 class="h3" id="slides-h">Slides ({{ deck.slide_previews }})</h2>
+    <div class="slide-grid">
+      {% for n in deck.preview_numbers %}
+        <button type="button" class="slide-shot" data-slide-zoom="{% url 'reviews:deck_slide' deck.id n %}" aria-label="Perbesar slide {{ n }}">
+          <img src="{% url 'reviews:deck_slide' deck.id n %}" alt="Slide {{ n }}" loading="lazy" width="320" height="180">
+          <span class="slide-shot-label">Slide {{ n }}</span>
+        </button>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 {% endif %}
+<dialog class="lightbox" id="slide-lightbox" aria-label="Slide">
+  <img alt="">
+  <button type="button" class="lightbox-close" aria-label="Tutup">×</button>
+</dialog>
 {% endblock %}

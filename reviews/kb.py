@@ -401,7 +401,7 @@ def change_summary(before, after):
 # --- Flagged AI questions -> reviewer KB ----------------------------------------
 
 def flag_note_text(flag):
-    text = f"Pertanyaan AI yang ditandai kurang pas: “{flag.question}”. Alasan: {flag.get_reason_display()}."
+    text = f"Pertanyaan AI yang ditandai kurang pas: “{flag.question}”. Alasan: {', '.join(flag.reason_labels)}."
     if flag.comment:
         text += f" Komentar: {flag.comment}"
     return text
@@ -415,9 +415,11 @@ def record_flag(flag):
     key = f"flag-{flag.pk}"
     item = {"key": key, "origin": "flag", "feedback_id": None, "text": flag_note_text(flag)[:4000],
             "presented_on": "", "session_type": "", "deck_title": flag.deck.title}
-    version = upsert_entry(kb, item, expected_number=None, note=f"Menandai pertanyaan #{flag.finding_index}")
+    version = upsert_entry(kb, item, expected_number=None,
+                           note=f"Menandai pertanyaan #{flag.finding_index} di “{flag.deck.title}”")
     flag.kb_key = key
-    flag.save(update_fields=["kb_key"])
+    flag.kb_version = version.number
+    flag.save(update_fields=["kb_key", "kb_version"])
     return kb, version
 
 
@@ -426,5 +428,5 @@ def withdraw_flag(flag):
     kb = reviewer_kb(flag.deck.reviewer)
     if kb and flag.kb_key and get_entry(kb, flag.kb_key):
         return remove_entry(kb, flag.kb_key, expected_number=None,
-                            note=f"Membatalkan tanda pertanyaan #{flag.finding_index}")
+                            note=f"Membatalkan tanda pertanyaan #{flag.finding_index} di “{flag.deck.title}”")
     return None

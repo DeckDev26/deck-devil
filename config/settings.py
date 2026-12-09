@@ -172,5 +172,9 @@ DECK_REVIEW_MODE = 'demo_fixture' if TESTING else os.environ.get('DECK_REVIEW_MO
 # Safe KB set (public-source or synthetic only) that seeds the 5 default KBs.
 # Never point this at kb-deck-devil/ (the team's git-ignored internal master).
 DEFAULT_KB_DIR = BASE_DIR / 'kb-deck-devil-synthetic'
+# Slide pictures for questions (needs LibreOffice + PyMuPDF; off in tests).
+SLIDE_PREVIEWS = not TESTING and os.environ.get('SLIDE_PREVIEWS', '1') != '0'
+SOFFICE_PATH = os.environ.get('SOFFICE_PATH', '')
+
 # Synthetic fixture for the Live +12% test decks (tests and services only).
 TOPLINE_CSV = BASE_DIR / 'demo' / 'topline.csv'

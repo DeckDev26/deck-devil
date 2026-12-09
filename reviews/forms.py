@@ -268,7 +268,8 @@ class NoteEditForm(EntryMetaForm):
 
 
 class QuestionFlagForm(forms.Form):
-    reason = forms.ChoiceField(label="Kenapa kurang pas?", widget=forms.RadioSelect)
+    reasons = forms.MultipleChoiceField(label="Kenapa kurang pas? (boleh lebih dari satu)",
+                                        widget=forms.CheckboxSelectMultiple)
     comment = forms.CharField(label="Komentar (opsional)", max_length=1000, required=False,
                               widget=forms.Textarea(attrs={"rows": 2}))
 
@@ -276,4 +277,4 @@ class QuestionFlagForm(forms.Form):
         super().__init__(*args, **kwargs)
         from .models import QuestionFlag
 
-        self.fields["reason"].choices = QuestionFlag.Reason.choices
+        self.fields["reasons"].choices = QuestionFlag.Reason.choices

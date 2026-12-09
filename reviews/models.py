@@ -76,6 +76,7 @@ class Deck(models.Model):
     original_filename = models.CharField(max_length=255, blank=True)
     slide_count = models.PositiveIntegerField(default=0)
     category = models.CharField(max_length=80, blank=True)  # e.g. "Product & strategy"
+    slide_previews = models.PositiveIntegerField(default=0)  # PNGs rendered by reviews.slide_render
     private_file = models.FileField(
         upload_to=private_deck_path, storage=private_deck_storage, max_length=255
     )
@@ -114,6 +115,10 @@ class Deck(models.Model):
     @property
     def topline_checks(self):
         return list((self.result or {}).get("topline_checks") or [])
+
+    @property
+    def preview_numbers(self):
+        return range(1, self.slide_previews + 1)
 
     @property
     def sorted_checks(self):
@@ -320,9 +325,10 @@ class QuestionFlag(models.Model):
     deck = models.ForeignKey(Deck, on_delete=models.CASCADE, related_name="flags")
     finding_index = models.PositiveIntegerField()           # 1-based position in result findings
     question = models.TextField()                           # snapshot of the flagged question
-    reason = models.CharField(max_length=24, choices=Reason.choices)
+    reasons = models.JSONField(default=list)                # one or more Reason values
     comment = models.TextField(blank=True)
     kb_key = models.CharField(max_length=64, blank=True)    # key of the reviewer-KB note it created
+    kb_version = models.PositiveIntegerField(null=True, blank=True)  # reviewer-KB version it created
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -330,6 +336,11 @@ class QuestionFlag(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["deck", "finding_index"], name="one_flag_per_question")
         ]
+
+    @property
+    def reason_labels(self):
+        labels = dict(self.Reason.choices)
+        return [labels.get(r, r) for r in self.reasons]
 
     def __str__(self):
         return f"Flag #{self.finding_index} on {self.deck}"

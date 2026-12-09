@@ -14,9 +14,10 @@
 </div>
 <div class="guides">
   {% for kb in default_kbs %}
-    <article class="card guide">
+    <article class="card guide kb-tile kb-tile--{{ kb.kind }}"{% if kb.background %} style="--kb-bg: url('{{ kb.background }}')"{% endif %}>
       <p class="guide-top"><span class="eyebrow accent">{{ kb.get_kind_display }}</span><span class="meta">v{{ kb.version_number }}</span></p>
       <h3 class="h3"><a href="{% url 'reviews:kb_detail' kb.id %}">{{ kb.name }}</a></h3>
+      <p class="kb-desc">{{ kb.description }}</p>
       <p class="guide-foot"><span class="meta-xs">{{ kb.entry_count }} {% if kb.kind == 'topline' %}baris{% else %}dokumen{% endif %} · diperbarui {{ kb.updated_at|date:"j M Y H:i" }}</span><a class="link-strong xs" href="{% url 'reviews:kb_detail' kb.id %}">Open ↗</a></p>
     </article>
   {% endfor %}
@@ -31,9 +32,10 @@
 </div>
 <div class="guides">
   {% for kb in reviewer_kbs %}
-    <article class="card guide">
+    <article class="card guide kb-tile kb-tile--reviewer"{% if kb.background %} style="--kb-bg: url('{{ kb.background }}')"{% endif %}>
       <p class="guide-top"><span class="eyebrow accent">{{ kb.reviewer.role|default:"Reviewer" }}</span><span class="meta">v{{ kb.version_number }}</span></p>
       <h3 class="h3"><a href="{% url 'reviews:kb_detail' kb.id %}">{{ kb.name }}</a></h3>
+      <p class="kb-desc">{{ kb.description }}</p>
       <p class="guide-foot"><span class="meta-xs">{{ kb.entry_count }} catatan</span><a class="link-strong xs" href="{% url 'reviews:kb_detail' kb.id %}">Open ↗</a></p>
     </article>
   {% empty %}
