@@ -1,39 +1,46 @@
 {% extends "reviews/base.html" %}
-{% block title %}History · Deck Devil{% endblock %}
+{% block title %}Deck files · Deck Devil{% endblock %}
 {% block content %}
-<h1>History</h1>
+<h1>Deck files</h1>
+<a class="btn-primary" href="{% url 'reviews:home' %}">Upload a deck</a>
+
+<div class="stats">
+  <p><strong>{{ deck_count }}</strong> decks</p>
+  <p><strong>{{ presentation_count }}</strong> presentations</p>
+  <p><strong>{{ reviewer_count }}</strong> reviewers</p>
+</div>
+
+<form method="get" class="toolbar">
+  <label for="deck-q">Search your decks</label>
+  <input type="search" name="q" id="deck-q" value="{{ q }}">
+  <label for="deck-sort">Sort</label>
+  <select name="sort" id="deck-sort">
+    <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest first</option>
+    <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>Oldest first</option>
+    <option value="title" {% if sort == 'title' %}selected{% endif %}>Title A–Z</option>
+  </select>
+  <button type="submit">Apply</button>
+</form>
 
 {% if not decks %}
-  <p>Belum ada deck. <a href="{% url 'reviews:upload' %}">Upload deck</a></p>
+  <p>{% if q %}Tidak ada deck yang cocok dengan "{{ q }}".{% else %}Belum ada deck. <a href="{% url 'reviews:home' %}">Upload deck</a>{% endif %}</p>
 {% else %}
-  <ul class="deck-list">
+  <table class="table">
+    <thead><tr><th>Deck name</th><th>Uploaded</th><th>AI review</th><th>Presentations</th><th></th></tr></thead>
+    <tbody>
     {% for deck in decks %}
-      <li class="deck-row" id="deck-{{ deck.id }}">
-        <div class="deck-row__preview" aria-hidden="true">{{ deck.title|truncatechars:40 }}</div>
-        <div class="deck-row__main">
-          <h2 class="deck-row__title">{{ deck.title }}</h2>
-          <p class="meta">
-            {{ deck.reviewer.name }} ·
-            Upload {{ deck.uploaded_at|date:"j M Y H:i" }}
-            {% if deck.reviewed_at %} · Review {{ deck.reviewed_at|date:"j M Y H:i" }}{% endif %}
-          </p>
-          <p class="status status--{{ deck.status }}">{{ deck.get_status_display }}{% if deck.is_demo %} · Demo fixture{% endif %}</p>
-          {% for f in deck.top_findings %}
-            <p class="finding-preview"><span class="priority priority--{{ f.priority }}">{{ f.priority }}</span> {{ f.question }}</p>
-          {% endfor %}
-          {% if deck.status == 'failed' %}<p class="field-error">{{ deck.error_message }}</p>{% endif %}
-        </div>
-        <button type="button" class="btn-link" data-drawer-open="{% url 'reviews:deck_detail' deck.id %}"
-                aria-controls="deck-drawer">Show more</button>
-      </li>
+      <tr id="deck-{{ deck.id }}">
+        <td><strong>{{ deck.title }}</strong><br><span class="meta">{{ deck.original_filename }} · {{ deck.slide_count }} slides · for {{ deck.reviewer.name }}</span></td>
+        <td>{{ deck.uploaded_at|date:"j M Y" }}</td>
+        <td>
+          <span class="status status--{{ deck.status }}">{% if deck.status == 'ready' %}{{ deck.findings|length }} question{{ deck.findings|length|pluralize }}{% else %}{{ deck.get_status_display }}{% endif %}</span>
+          {% if deck.is_demo %}<span class="demo-tag">Demo fixture</span>{% endif %}
+        </td>
+        <td>{{ deck.record_count }} presentation{{ deck.record_count|pluralize }}</td>
+        <td><a href="{% url 'reviews:deck_detail' deck.id %}">View</a></td>
+      </tr>
     {% endfor %}
-  </ul>
+    </tbody>
+  </table>
 {% endif %}
-
-<aside id="deck-drawer" class="drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-title"
-       {% if not open_deck %}hidden{% endif %} tabindex="-1">
-  <div data-drawer-body>
-    {% if open_deck %}{% include "reviews/partials/deck_drawer.html" with deck=open_deck %}{% endif %}
-  </div>
-</aside>
 {% endblock %}

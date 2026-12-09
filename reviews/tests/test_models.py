@@ -25,14 +25,12 @@ class ReviewerTests(TestCase):
 
 
 class FeedbackTests(TempUploadsMixin, TestCase):
-    def test_feedback_reviewer_is_derived_from_deck(self):
+    def test_record_reviewer_must_share_workspace(self):
         a = Reviewer.objects.create(workspace_key="demo", name="A")
-        b = Reviewer.objects.create(workspace_key="demo", name="B")
+        outsider = Reviewer.objects.create(workspace_key="other", name="X")
         deck = Deck.objects.create(
             workspace_key="demo", title="d", private_file=pptx_upload(),
             business_question="q", reviewer=a,
         )
-        fb = ReviewerFeedback(deck=deck, note="n")
-        fb.reviewer = b  # ignored: always taken from the deck
-        fb.save()
-        self.assertEqual(fb.reviewer_id, a.pk)
+        with self.assertRaises(ValueError):
+            ReviewerFeedback.objects.create(deck=deck, reviewer=outsider, note="n")

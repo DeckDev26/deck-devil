@@ -7,22 +7,28 @@
   <link rel="stylesheet" href="{% static 'reviews/app.css' %}">
 </head>
 <body>
-  <header class="app-header">
-    <a class="app-name" href="{% url 'reviews:upload' %}">Deck Devil</a>
-    <nav aria-label="Utama">
-      <a href="{% url 'reviews:upload' %}" {% if active_nav == 'upload' %}aria-current="page"{% endif %}>Upload</a>
-      <a href="{% url 'reviews:history' %}" {% if active_nav == 'history' %}aria-current="page"{% endif %}>History</a>
-    </nav>
-  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="app-name" href="{% url 'reviews:home' %}">Deck Devil</a>
+      <nav aria-label="Workspace">
+        <a href="{% url 'reviews:home' %}" {% if active_nav == 'home' %}aria-current="page"{% endif %}>Home</a>
+        <a href="{% url 'reviews:kb_list' %}" {% if active_nav == 'kb' %}aria-current="page"{% endif %}>KB</a>
+        <a href="{% url 'reviews:reviewers' %}" {% if active_nav == 'reviewers' %}aria-current="page"{% endif %}>Reviewers</a>
+        <a href="{% url 'reviews:history' %}" {% if active_nav == 'decks' %}aria-current="page"{% endif %}>Deck files</a>
+      </nav>
+      <a class="help-link" href="{% url 'reviews:help' %}" {% if active_nav == 'help' %}aria-current="page"{% endif %}>Help &amp; getting started</a>
+      <p class="meta">Demo workspace · data sintetis</p>
+    </aside>
 
-  {% if messages %}
-    <div class="messages" role="status">
-      {% for message in messages %}<p class="message message--{{ message.tags }}">{{ message }}</p>{% endfor %}
+    <div class="main">
+      {% if messages %}
+        <div class="messages" role="status">
+          {% for message in messages %}<p class="message message--{{ message.tags }}">{{ message }}</p>{% endfor %}
+        </div>
+      {% endif %}
+      <main class="page">{% block content %}{% endblock %}</main>
     </div>
-  {% endif %}
-
-  <main class="page">{% block content %}{% endblock %}</main>
-
+  </div>
   <script src="{% static 'reviews/app.js' %}" defer></script>
 </body>
 </html>

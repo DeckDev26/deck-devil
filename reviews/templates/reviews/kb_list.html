@@ -1,0 +1,33 @@
+{% extends "reviews/base.html" %}
+{% block title %}KB · Deck Devil{% endblock %}
+{% block content %}
+<p class="eyebrow">KB / Knowledge base</p>
+<h1>A little knowledge. A stronger presentation.</h1>
+<p class="meta">AI hanya membaca versi aktif dari KB yang tidak diarsipkan. Setiap perubahan disimpan sebagai versi baru.</p>
+
+<h2>Default KB</h2>
+<div class="grid">
+  {% for kb in default_kbs %}
+    <article class="card">
+      <h3><a href="{% url 'reviews:kb_detail' kb.id %}">{{ kb.name }}</a></h3>
+      <p class="meta">v{{ kb.version_number }} · {{ kb.entry_count }} {% if kb.kind == 'topline' %}baris{% else %}kartu{% endif %} · diperbarui {{ kb.updated_at|date:"j M Y H:i" }}</p>
+    </article>
+  {% endfor %}
+</div>
+
+<h2>Reviewer KB{% if show_archived %} (diarsipkan){% endif %}</h2>
+<p>
+  {% if show_archived %}<a href="{% url 'reviews:kb_list' %}">Lihat yang aktif</a>
+  {% else %}<a href="?archived=1">Lihat yang diarsipkan ({{ archived_count }})</a>{% endif %}
+</p>
+<div class="grid">
+  {% for kb in reviewer_kbs %}
+    <article class="card">
+      <h3><a href="{% url 'reviews:kb_detail' kb.id %}">{{ kb.name }}</a></h3>
+      <p class="meta">{{ kb.reviewer.role|default:"Reviewer" }} · v{{ kb.version_number }} · {{ kb.entry_count }} item</p>
+    </article>
+  {% empty %}
+    <p class="meta">{% if show_archived %}Tidak ada KB yang diarsipkan.{% else %}KB reviewer dibuat otomatis dari presentation record pertama tiap reviewer.{% endif %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "reviews/base.html" %}
+{% block title %}Update {{ kb.name }} · Deck Devil{% endblock %}
+{% block content %}
+<a href="{% url 'reviews:kb_detail' kb.id %}">← {{ kb.name }}</a>
+<h1>Update {{ kb.name }}</h1>
+<p class="meta">Mulai dari v{{ kb.version_number }}. Menyimpan membuat versi baru; versi lama tetap bisa dipulihkan.</p>
+
+<form method="post" novalidate data-prevent-double-submit>
+  {% csrf_token %}
+  {{ meta_form.expected_version }}
+  {% if meta_form.non_field_errors %}<div class="form-error" role="alert">{{ meta_form.non_field_errors }}</div>{% endif %}
+
+  {% if kb.kind == 'topline' %}
+    <label for="id_csv_text">Topline CSV (month,scope,metric,value,unit)</label>
+    <textarea name="csv_text" id="id_csv_text" rows="20" spellcheck="false">{{ body_form.csv_text.value|default_if_none:'' }}</textarea>
+    {% if body_form.csv_text.errors %}<div class="field-error" role="alert">{{ body_form.csv_text.errors }}</div>{% endif %}
+  {% else %}
+    {{ body_form.management_form }}
+    {% if body_form.non_form_errors %}<div class="form-error" role="alert">{{ body_form.non_form_errors }}</div>{% endif %}
+    {% for f in body_form %}
+      <fieldset class="card">
+        <legend>{% if kb.is_public %}Kartu {{ forloop.counter }}{% else %}Item {{ forloop.counter }}{% endif %}{% if forloop.last %} (baru){% endif %}</legend>
+        {% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
+        {% for field in f.visible_fields %}
+          {% if field.name == 'DELETE' %}
+            <label>{{ field }} Hapus dari versi baru</label>
+          {% else %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="field-error" role="alert">{{ field.errors }}</div>{% endif %}
+          {% endif %}
+        {% endfor %}
+        {% if not kb.is_public and f.origin.value == 'feedback' %}
+          <p class="meta">Dari presentation record. Kalau record itu diedit lagi, item ini ditimpa versi record terbaru.</p>
+        {% endif %}
+      </fieldset>
+    {% endfor %}
+  {% endif %}
+
+  <label for="id_change_note">Catatan perubahan</label>
+  <input type="text" name="change_note" id="id_change_note" maxlength="255" value="{{ meta_form.change_note.value|default_if_none:'' }}">
+
+  <button type="submit" class="btn-primary" data-loading-text="Menyimpan…">Simpan sebagai versi baru</button>
+  <a href="{% url 'reviews:kb_detail' kb.id %}">Cancel</a>
+</form>
+{% endblock %}

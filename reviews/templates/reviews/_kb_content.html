@@ -1,0 +1,34 @@
+{# Read-only KB content. Needs: kb, content. #}
+{% if kb.is_public %}
+  {% for c in content.cards %}
+    <article class="card kb-card">
+      <p class="meta">{{ c.card_id }}{% if c.topic %} · {{ c.topic }}{% endif %}{% if c.market %} · {{ c.market }}{% endif %} · {{ c.published_date }}</p>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.summary }}</p>
+      {% if c.implication %}<p><em>Implikasi (inferensi):</em> {{ c.implication }}</p>{% endif %}
+      <p class="meta"><a href="{{ c.source_url }}" rel="noopener noreferrer" target="_blank">Sumber</a></p>
+    </article>
+  {% empty %}
+    <p class="meta">Belum ada kartu. Tambahkan lewat Update KB.</p>
+  {% endfor %}
+{% elif kb.kind == 'topline' %}
+  <table class="table">
+    <thead><tr><th>Month</th><th>Scope</th><th>Metric</th><th>Value</th><th>Unit</th></tr></thead>
+    <tbody>
+      {% for r in content.rows %}
+        <tr><td>{{ r.month }}</td><td>{{ r.scope }}</td><td>{{ r.metric }}</td><td>{{ r.value }}</td><td>{{ r.unit }}</td></tr>
+      {% empty %}
+        <tr><td colspan="5">Belum ada baris.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  {% for item in content.items %}
+    <article class="record">
+      <p class="meta">{% if item.origin == 'feedback' %}Dari presentation record{% if item.deck_title %} · {{ item.deck_title }}{% endif %}{% if item.presented_on %} · {{ item.presented_on }}{% endif %}{% else %}Ditambah manual{% endif %}</p>
+      <p>{{ item.text|linebreaksbr }}</p>
+    </article>
+  {% empty %}
+    <p class="meta">Belum ada item.</p>
+  {% endfor %}
+{% endif %}

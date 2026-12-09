@@ -56,49 +56,4 @@
     }
   });
 
-  // Drawer: open from [data-drawer-open="<url>"], close with [data-drawer-close] or Escape.
-  var drawer = document.getElementById("deck-drawer");
-  if (!drawer) return;
-  var body = drawer.querySelector("[data-drawer-body]");
-  var lastTrigger = null;
-
-  function openDrawer() {
-    drawer.hidden = false;
-    drawer.focus();
-  }
-
-  function closeDrawer() {
-    drawer.hidden = true;
-    var url = new URL(window.location.href);
-    if (url.searchParams.has("open")) {
-      url.searchParams.delete("open");
-      window.history.replaceState(null, "", url);
-    }
-    if (lastTrigger) lastTrigger.focus();
-  }
-
-  document.addEventListener("click", function (e) {
-    var opener = e.target.closest("[data-drawer-open]");
-    if (opener) {
-      lastTrigger = opener;
-      fetch(opener.getAttribute("data-drawer-open"), { headers: { "X-Requested-With": "fetch" } })
-        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
-        .then(function (html) { body.innerHTML = html; openDrawer(); })
-        .catch(function () { body.innerHTML = '<p role="alert">Detail gagal dimuat. Coba lagi.</p>'; openDrawer(); });
-      return;
-    }
-    if (e.target.closest("[data-drawer-close]")) closeDrawer();
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !drawer.hidden) closeDrawer();
-  });
-
-  // Drawer opened by the server (?open=<id>): remember its row for focus return.
-  if (!drawer.hidden) {
-    var openId = new URL(window.location.href).searchParams.get("open");
-    var row = openId && document.getElementById("deck-" + openId);
-    lastTrigger = row ? row.querySelector("[data-drawer-open]") : null;
-    drawer.focus();
-  }
 })();

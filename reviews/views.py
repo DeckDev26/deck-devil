@@ -1,16 +1,24 @@
-"""Views for Upload, History, the detail drawer, feedback and retry.
-
-Template names and context keys are the UI contract documented in
+"""Views. Template names and context keys are the UI contract documented in
 handbook/UI_INTEGRATION.md. Change them only together with that file."""
 from django.conf import settings
 from django.contrib import messages
+from django.db import transaction
+from django.db.models import Count, Max, Q
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_GET, require_POST
+from django.utils import timezone
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
-from .forms import DeckUploadForm, FeedbackForm
-from .models import Deck, Reviewer, ReviewerFeedback
+from . import kb as kb_ops
+from .forms import (
+    ArchiveForm, CardFormSet, DeckUploadForm, KBEditMetaForm, PresentationRecordForm,
+    ReviewerForm, ReviewerItemFormSet, ToplineCSVForm,
+)
+from .models import Deck, KnowledgeBase, Reviewer, ReviewerFeedback
 from .runner import claim_for_retry, run_review
+
+DECK_TABS = ("questions", "records", "file")
 
 
 def workspace_key_for(request):
@@ -18,40 +26,48 @@ def workspace_key_for(request):
     return settings.DEMO_WORKSPACE_KEY
 
 
+def _deck_url(deck_id, tab="questions"):
+    return f"{reverse('reviews:deck_detail', args=[deck_id])}?tab={tab}"
+
+
 def _scoped_deck(request, deck_id):
     return get_object_or_404(
-        Deck.objects.select_related("reviewer"),
-        pk=deck_id,
+        Deck.objects.select_related("reviewer"), pk=deck_id,
         workspace_key=workspace_key_for(request),
     )
 
 
-def _history_url(deck_id=None):
-    url = reverse("reviews:history")
-    return f"{url}?open={deck_id}" if deck_id else url
+def _scoped_kb(request, kb_id):
+    return get_object_or_404(
+        KnowledgeBase.objects.select_related("current_version", "reviewer"), pk=kb_id,
+        workspace_key=workspace_key_for(request),
+    )
 
 
-def _drawer_context(deck, feedback_form=None):
-    return {
-        "deck": deck,
-        "feedback_list": deck.feedback.all(),
-        "feedback_form": feedback_form or FeedbackForm(),
-    }
+def _reviewers(workspace_key):
+    return Reviewer.objects.filter(workspace_key=workspace_key)
 
 
-def _upload_context(request, form):
+# --- Home / upload ------------------------------------------------------------
+
+def _home_context(request, form):
+    workspace_key = workspace_key_for(request)
+    recent = (Deck.objects.filter(workspace_key=workspace_key)
+              .annotate(record_count=Count("feedback"))[:3])
     return {
         "form": form,
-        "reviewers": Reviewer.objects.filter(workspace_key=workspace_key_for(request)),
+        "reviewers": _reviewers(workspace_key),
+        "recent_decks": recent,
+        "today": timezone.localdate(),
         "max_upload_mb": settings.DECK_MAX_UPLOAD_BYTES // (1024 * 1024),
-        "active_nav": "upload",
+        "active_nav": "home",
     }
 
 
 @require_GET
-def upload(request):
+def home(request):
     form = DeckUploadForm(workspace_key=workspace_key_for(request))
-    return render(request, "reviews/upload.html", _upload_context(request, form))
+    return render(request, "reviews/home.html", _home_context(request, form))
 
 
 @require_POST
@@ -59,56 +75,110 @@ def deck_create(request):
     workspace_key = workspace_key_for(request)
     form = DeckUploadForm(request.POST, request.FILES, workspace_key=workspace_key)
     if not form.is_valid():
-        return render(request, "reviews/upload.html", _upload_context(request, form), status=400)
+        return render(request, "reviews/home.html", _home_context(request, form), status=400)
 
-    upload_file = form.cleaned_data["deck_file"]
-    title = upload_file.name.rsplit(".", 1)[0][:255] or "Untitled deck"
+    upload = form.cleaned_data["deck_file"]
     deck = Deck.objects.create(
         workspace_key=workspace_key,
-        title=title,
-        private_file=upload_file,
+        title=form.deck_title(),
+        original_filename=upload.name[:255],
+        slide_count=form.slide_count,
+        category=form.cleaned_data.get("category", "").strip(),
+        private_file=upload,
         business_question=form.cleaned_data["business_question"],
         reviewer=form.resolve_reviewer(),
         status=Deck.Status.PROCESSING,
     )
     run_review(deck)
-    return redirect(_history_url(deck.pk))
+    return redirect(_deck_url(deck.pk, "questions"))
 
+
+# --- Deck files ---------------------------------------------------------------
 
 @require_GET
 def history(request):
     workspace_key = workspace_key_for(request)
-    decks = Deck.objects.filter(workspace_key=workspace_key).select_related("reviewer")
-    open_deck = None
-    open_id = request.GET.get("open", "")
-    if open_id.isdigit():
-        open_deck = decks.filter(pk=int(open_id)).first()
-    context = {"decks": decks, "open_deck": open_deck, "active_nav": "history"}
-    if open_deck:
-        context.update(_drawer_context(open_deck))
-    return render(request, "reviews/history.html", context)
+    decks = (Deck.objects.filter(workspace_key=workspace_key)
+             .select_related("reviewer").annotate(record_count=Count("feedback")))
+    q = request.GET.get("q", "").strip()
+    if q:
+        decks = decks.filter(Q(title__icontains=q) | Q(original_filename__icontains=q))
+    sort = request.GET.get("sort", "newest")
+    decks = decks.order_by({"oldest": "uploaded_at", "title": "title"}.get(sort, "-uploaded_at"), "-id")
+    return render(request, "reviews/history.html", {
+        "decks": decks,
+        "q": q,
+        "sort": sort,
+        "deck_count": Deck.objects.filter(workspace_key=workspace_key).count(),
+        "presentation_count": ReviewerFeedback.objects.filter(deck__workspace_key=workspace_key).count(),
+        "reviewer_count": _reviewers(workspace_key).count(),
+        "active_nav": "decks",
+    })
+
+
+def _deck_detail_context(request, deck, record_form=None, tab="questions"):
+    return {
+        "deck": deck,
+        "tab": tab,
+        "records": deck.feedback.select_related("reviewer"),
+        "record_form": record_form or PresentationRecordForm(workspace_key=deck.workspace_key),
+        "reviewers": _reviewers(deck.workspace_key),
+        "active_nav": "decks",
+    }
 
 
 @require_GET
 def deck_detail(request, deck_id):
-    """Drawer body as an HTML fragment (fetched by static/reviews/app.js)."""
     deck = _scoped_deck(request, deck_id)
-    return render(request, "reviews/partials/deck_drawer.html", _drawer_context(deck))
+    tab = request.GET.get("tab", "questions")
+    if tab not in DECK_TABS:
+        tab = "questions"
+    return render(request, "reviews/deck_detail.html", _deck_detail_context(request, deck, tab=tab))
 
 
 @require_POST
 def deck_feedback(request, deck_id):
     deck = _scoped_deck(request, deck_id)
-    form = FeedbackForm(request.POST)
+    form = PresentationRecordForm(request.POST, workspace_key=deck.workspace_key)
     if not form.is_valid():
-        decks = Deck.objects.filter(workspace_key=deck.workspace_key).select_related("reviewer")
-        context = {"decks": decks, "open_deck": deck, "active_nav": "history"}
-        context.update(_drawer_context(deck, feedback_form=form))
-        return render(request, "reviews/history.html", context, status=400)
+        context = _deck_detail_context(request, deck, record_form=form, tab="records")
+        return render(request, "reviews/deck_detail.html", context, status=400)
 
-    ReviewerFeedback.objects.create(deck=deck, note=form.cleaned_data["note"])
-    messages.success(request, "Feedback tersimpan.")
-    return redirect(_history_url(deck.pk))
+    with transaction.atomic():
+        record = ReviewerFeedback.objects.create(
+            deck=deck, reviewer=form.resolve_reviewer(),
+            presented_on=form.cleaned_data["presented_on"],
+            session_type=form.cleaned_data["session_type"],
+            note=form.cleaned_data["note"],
+        )
+        kb_ops.sync_feedback(record, created=True)
+    messages.success(request, "Presentation record tersimpan dan KB reviewer diperbarui.")
+    return redirect(_deck_url(deck.pk, "records"))
+
+
+@require_http_methods(["GET", "POST"])
+def feedback_edit(request, feedback_id):
+    record = get_object_or_404(
+        ReviewerFeedback.objects.select_related("deck", "reviewer"), pk=feedback_id,
+        deck__workspace_key=workspace_key_for(request),
+    )
+    form = PresentationRecordForm.for_record(record, request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        previous_reviewer_id = record.reviewer_id
+        with transaction.atomic():
+            record.reviewer = form.resolve_reviewer()
+            record.presented_on = form.cleaned_data["presented_on"]
+            record.session_type = form.cleaned_data["session_type"]
+            record.note = form.cleaned_data["note"]
+            record.save()
+            kb_ops.sync_feedback(record, created=False, previous_reviewer_id=previous_reviewer_id)
+        messages.success(request, "Record diperbarui. KB reviewer ikut diperbarui sebagai versi baru.")
+        return redirect(_deck_url(record.deck_id, "records"))
+    status = 400 if request.method == "POST" else 200
+    return render(request, "reviews/feedback_edit.html", {
+        "record": record, "form": form, "reviewers": _reviewers(record.deck.workspace_key),
+        "active_nav": "decks",
+    }, status=status)
 
 
 @require_POST
@@ -119,4 +189,206 @@ def deck_retry(request, deck_id):
         run_review(deck)
     else:
         messages.info(request, "Deck ini tidak sedang gagal, jadi tidak di-retry.")
-    return redirect(_history_url(deck.pk))
+    return redirect(_deck_url(deck.pk, "questions"))
+
+
+# --- Reviewers ----------------------------------------------------------------
+
+@require_GET
+def reviewers(request):
+    workspace_key = workspace_key_for(request)
+    rows = _reviewers(workspace_key).annotate(
+        record_count=Count("feedback", distinct=True),
+        decks_reviewed=Count("feedback__deck", distinct=True),
+        last_feedback_at=Max("feedback__presented_on"),
+    )
+    q = request.GET.get("q", "").strip()
+    if q:
+        rows = rows.filter(Q(name__icontains=q) | Q(role__icontains=q))
+    sort = request.GET.get("sort", "recent")
+    rows = rows.order_by("name") if sort == "name" else rows.order_by("-last_feedback_at", "name")
+    rows = list(rows)
+    latest = {}
+    for record in (ReviewerFeedback.objects.filter(reviewer__in=rows)
+                   .select_related("deck").order_by("reviewer_id", "-presented_on", "-created_at")):
+        latest.setdefault(record.reviewer_id, record)
+    for reviewer in rows:
+        reviewer.latest_feedback = latest.get(reviewer.pk)
+    return render(request, "reviews/reviewers.html", {
+        "reviewers": rows, "q": q, "sort": sort, "active_nav": "reviewers",
+    })
+
+
+@require_http_methods(["GET", "POST"])
+def reviewer_detail(request, reviewer_id):
+    reviewer = get_object_or_404(Reviewer, pk=reviewer_id, workspace_key=workspace_key_for(request))
+    form = ReviewerForm(request.POST or None, reviewer=reviewer)
+    if request.method == "POST" and form.is_valid():
+        reviewer.name = form.cleaned_data["name"]
+        reviewer.role = form.cleaned_data["role"].strip()
+        reviewer.save()
+        messages.success(request, "Reviewer diperbarui.")
+        return redirect("reviews:reviewer_detail", reviewer_id=reviewer.pk)
+    return render(request, "reviews/reviewer_detail.html", {
+        "reviewer": reviewer,
+        "form": form,
+        "records": reviewer.feedback.select_related("deck"),
+        "kb": kb_ops.reviewer_kb(reviewer),
+        "active_nav": "reviewers",
+    }, status=400 if request.method == "POST" else 200)
+
+
+# --- Knowledge bases ----------------------------------------------------------
+
+@require_GET
+def kb_list(request):
+    workspace_key = workspace_key_for(request)
+    kb_ops.ensure_default_kbs(workspace_key)
+    show_archived = request.GET.get("archived") == "1"
+    all_kbs = KnowledgeBase.objects.filter(workspace_key=workspace_key).select_related(
+        "current_version", "reviewer")
+    reviewer_kbs = all_kbs.filter(kind=KnowledgeBase.Kind.REVIEWER, is_archived=show_archived)
+    return render(request, "reviews/kb_list.html", {
+        "default_kbs": sorted(
+            all_kbs.filter(kind__in=KnowledgeBase.DEFAULT_KINDS),
+            key=lambda k: KnowledgeBase.DEFAULT_KINDS.index(k.kind)),
+        "reviewer_kbs": reviewer_kbs.order_by("name"),
+        "show_archived": show_archived,
+        "archived_count": all_kbs.filter(is_archived=True).count(),
+        "active_nav": "kb",
+    })
+
+
+@require_GET
+def kb_detail(request, kb_id):
+    kb = _scoped_kb(request, kb_id)
+    return render(request, "reviews/kb_detail.html", {
+        "kb": kb, "content": kb.content, "versions": kb.versions.all(), "active_nav": "kb",
+    })
+
+
+def _kb_edit_forms(kb, data=None):
+    content = kb.content
+    if kb.is_public:
+        initial = content.get("cards", [])
+        return CardFormSet(data, initial=initial, prefix="cards")
+    if kb.kind == KnowledgeBase.Kind.TOPLINE:
+        return ToplineCSVForm(data, initial={
+            "csv_text": kb_ops.topline_rows_to_csv_text(content.get("rows", []))})
+    return ReviewerItemFormSet(data, initial=content.get("items", []), prefix="items")
+
+
+def _content_from_forms(kb, forms_):
+    if kb.is_public:
+        cards = [f.cleaned_data for f in forms_.forms
+                 if f.cleaned_data and not f.cleaned_data.get("DELETE")]
+        for card in cards:
+            card.pop("DELETE", None)
+        return {"cards": cards}
+    if kb.kind == KnowledgeBase.Kind.TOPLINE:
+        return {"rows": kb_ops.parse_topline_csv_text(forms_.cleaned_data["csv_text"])}
+    return {"items": [f.item() for f in forms_.forms
+                      if f.cleaned_data and not f.cleaned_data.get("DELETE")]}
+
+
+@require_http_methods(["GET", "POST"])
+def kb_edit(request, kb_id):
+    kb = _scoped_kb(request, kb_id)
+    if kb.is_archived:
+        messages.error(request, "KB ini diarsipkan. Pulihkan dulu sebelum mengedit.")
+        return redirect("reviews:kb_detail", kb_id=kb.pk)
+    if request.method == "POST":
+        meta = KBEditMetaForm(request.POST)
+        body = _kb_edit_forms(kb, request.POST)
+        if meta.is_valid() and body.is_valid():
+            try:
+                kb_ops.create_version(
+                    kb, _content_from_forms(kb, body),
+                    source=kb_ops.Source.MANUAL_EDIT,
+                    change_note=meta.cleaned_data["change_note"] or "Update manual",
+                    expected_number=meta.cleaned_data["expected_version"],
+                )
+            except kb_ops.StaleVersionError as exc:
+                messages.error(request, str(exc))
+                return redirect("reviews:kb_detail", kb_id=kb.pk)
+            except kb_ops.KBError as exc:
+                meta.add_error(None, str(exc))
+            else:
+                messages.success(request, f"{kb.name} disimpan sebagai versi {kb.version_number}.")
+                return redirect("reviews:kb_detail", kb_id=kb.pk)
+        status = 400
+    else:
+        meta = KBEditMetaForm(initial={"expected_version": kb.version_number})
+        body = _kb_edit_forms(kb)
+        status = 200
+    return render(request, "reviews/kb_edit.html", {
+        "kb": kb, "meta_form": meta, "body_form": body, "active_nav": "kb",
+    }, status=status)
+
+
+@require_GET
+def kb_version(request, kb_id, number):
+    kb = _scoped_kb(request, kb_id)
+    version = kb.versions.filter(number=number).first()
+    if version is None:
+        raise Http404("Versi tidak ditemukan.")
+    return render(request, "reviews/kb_version.html", {
+        "kb": kb, "version": version, "content": version.content,
+        "is_current": version.number == kb.version_number, "active_nav": "kb",
+    })
+
+
+@require_POST
+def kb_restore(request, kb_id, number):
+    kb = _scoped_kb(request, kb_id)
+    if kb.is_archived:
+        messages.error(request, "KB ini diarsipkan. Pulihkan dulu sebelum restore versi.")
+        return redirect("reviews:kb_detail", kb_id=kb.pk)
+    try:
+        expected = int(request.POST.get("expected_version", ""))
+    except ValueError:
+        expected = None
+    try:
+        version = kb_ops.restore_version(kb, number, expected_number=expected)
+    except kb_ops.KBError as exc:
+        messages.error(request, str(exc))
+    else:
+        messages.success(request, f"v{number} dipulihkan sebagai versi baru v{version.number}.")
+    return redirect("reviews:kb_detail", kb_id=kb.pk)
+
+
+@require_http_methods(["GET", "POST"])
+def kb_archive(request, kb_id):
+    kb = _scoped_kb(request, kb_id)
+    if not kb.can_archive:
+        messages.error(request, "KB default tidak bisa diarsipkan." if kb.is_default
+                       else "KB ini sudah diarsipkan.")
+        return redirect("reviews:kb_detail", kb_id=kb.pk)
+    form = ArchiveForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        try:
+            kb_ops.archive(kb, typed_name=form.cleaned_data["typed_name"],
+                           reason=form.cleaned_data["reason"])
+        except kb_ops.KBError as exc:
+            form.add_error(None, str(exc))
+        else:
+            messages.success(request, f"{kb.name} diarsipkan. Semua versinya tetap tersimpan.")
+            return redirect("reviews:kb_list")
+    return render(request, "reviews/kb_archive.html", {
+        "kb": kb, "form": form, "active_nav": "kb",
+    }, status=400 if request.method == "POST" else 200)
+
+
+@require_POST
+def kb_unarchive(request, kb_id):
+    kb = _scoped_kb(request, kb_id)
+    kb_ops.unarchive(kb)
+    messages.success(request, f"{kb.name} aktif lagi.")
+    return redirect("reviews:kb_detail", kb_id=kb.pk)
+
+
+# --- Help ---------------------------------------------------------------------
+
+@require_GET
+def help_page(request):
+    return render(request, "reviews/help.html", {"active_nav": "help"})

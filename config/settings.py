@@ -143,7 +143,5 @@ DECK_MAX_SLIDES = 30
 #   service      -> reviews.services.review.review_deck (Faris's service)
 DECK_REVIEW_MODE = os.environ.get('DECK_REVIEW_MODE', 'demo_fixture')
 
-# Synthetic reference data for the top-line check.
+# Synthetic top line used once to seed the "Topline numbers" KB.
 TOPLINE_CSV = BASE_DIR / 'demo' / 'topline.csv'
-# Public source cards (macro.md, shopee_public.md, competitors.md).
-PUBLIC_KB_DIR = BASE_DIR / 'demo' / 'kb'

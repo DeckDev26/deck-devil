@@ -1,0 +1,52 @@
+{% extends "reviews/base.html" %}
+{% block title %}Home · Deck Devil{% endblock %}
+{% block content %}
+<p class="eyebrow">Your presentation workspace</p>
+<h1>Walk in with confidence.</h1>
+<p class="meta">{{ today|date:"l, j F Y" }}</p>
+
+<section class="card">
+  <h2>Start with your deck</h2>
+  <form method="post" action="{% url 'reviews:deck_create' %}" enctype="multipart/form-data"
+        data-prevent-double-submit novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+    <label for="id_title">Deck title</label>
+    <input type="text" name="title" id="id_title" maxlength="255" placeholder="Kosongkan untuk pakai nama file"
+           value="{{ form.title.value|default_if_none:'' }}">
+
+    <label for="id_category">Category (opsional)</label>
+    <input type="text" name="category" id="id_category" maxlength="80"
+           value="{{ form.category.value|default_if_none:'' }}">
+
+    <div class="dropzone" data-dropzone>
+      <label for="id_deck_file">Click to upload</label>
+      <input type="file" name="deck_file" id="id_deck_file"
+             accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" required>
+      <p class="hint">PowerPoint (.pptx), maks. {{ max_upload_mb }} MB</p>
+      <p class="file-name" data-file-name aria-live="polite"></p>
+    </div>
+    {% if form.deck_file.errors %}<div class="field-error" role="alert">{{ form.deck_file.errors }}</div>{% endif %}
+
+    <label for="id_business_question">Business question</label>
+    <textarea name="business_question" id="id_business_question" rows="3" required>{{ form.business_question.value|default_if_none:'' }}</textarea>
+    {% if form.business_question.errors %}<div class="field-error" role="alert">{{ form.business_question.errors }}</div>{% endif %}
+
+    {% include "reviews/_reviewer_picker.html" with picker_id="id_reviewer" %}
+
+    <button type="submit" class="btn-primary" data-loading-text="Processing…">Generate questions</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Pick up where you left off</h2>
+  {% for deck in recent_decks %}
+    <p><a href="{% url 'reviews:deck_detail' deck.id %}">{{ deck.title }}</a>
+      <span class="meta">{% if deck.category %}{{ deck.category }} · {% endif %}{{ deck.uploaded_at|date:"j M Y" }} · {{ deck.record_count }} presentation{{ deck.record_count|pluralize }}</span></p>
+  {% empty %}
+    <p class="meta">Belum ada deck.</p>
+  {% endfor %}
+  <a href="{% url 'reviews:history' %}">View all decks</a>
+</section>
+{% endblock %}

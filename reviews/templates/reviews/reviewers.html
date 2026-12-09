@@ -1,0 +1,34 @@
+{% extends "reviews/base.html" %}
+{% block title %}Reviewers · Deck Devil{% endblock %}
+{% block content %}
+<h1>Good feedback starts with people.</h1>
+<p class="meta">{{ reviewers|length }} reviewer{{ reviewers|length|pluralize }}</p>
+
+<form method="get" class="toolbar">
+  <label for="reviewer-q">Search by reviewer name</label>
+  <input type="search" name="q" id="reviewer-q" value="{{ q }}">
+  <label for="reviewer-sort">Sort by</label>
+  <select name="sort" id="reviewer-sort">
+    <option value="recent" {% if sort == 'recent' %}selected{% endif %}>Most recent feedback</option>
+    <option value="name" {% if sort == 'name' %}selected{% endif %}>Name A–Z</option>
+  </select>
+  <button type="submit">Apply</button>
+</form>
+
+<div class="grid">
+  {% for r in reviewers %}
+    <article class="card">
+      <h2><a href="{% url 'reviews:reviewer_detail' r.id %}">{{ r.name }}</a></h2>
+      <p class="meta">{{ r.role|default:"Role belum diisi" }}</p>
+      <p>{{ r.record_count }} presentation record{{ r.record_count|pluralize }} · {{ r.decks_reviewed }} deck{{ r.decks_reviewed|pluralize }} reviewed</p>
+      {% if r.latest_feedback %}
+        <blockquote>“{{ r.latest_feedback.note|truncatechars:140 }}”</blockquote>
+        <p class="meta">Latest feedback · {{ r.latest_feedback.deck.title }} · {{ r.latest_feedback.presented_on|date:"M j, Y" }}</p>
+      {% endif %}
+      <a href="{% url 'reviews:reviewer_detail' r.id %}">View feedback</a>
+    </article>
+  {% empty %}
+    <p>{% if q %}Tidak ada reviewer yang cocok.{% else %}Reviewer muncul di sini setelah dipilih saat upload atau ditambahkan di presentation record.{% endif %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "reviews/base.html" %}
+{% block title %}Help · Deck Devil{% endblock %}
+{% block content %}
+<h1>Help &amp; getting started</h1>
+<p>Deck Devil menguji logika dan bukti di deck sebelum dibawa ke rapat. Semua data di demo ini fiktif.</p>
+
+<h2>1. Upload deck</h2>
+<p>Di <a href="{% url 'reviews:home' %}">Home</a>, pilih file .pptx (maks. 15 MB, 30 slide), tulis business question, dan pilih reviewer yang akan menerima deck ini. Catatan lama reviewer itu ikut dibaca AI.</p>
+
+<h2>2. Baca hasil review</h2>
+<p>Halaman deck menampilkan <strong>Number check</strong> (angka di deck dicocokkan dengan Topline numbers) dan sampai 10 pertanyaan yang bisa mengubah keputusan. Label <em>Demo fixture</em> berarti hasilnya contoh tetap, bukan AI.</p>
+
+<h2>3. Simpan presentation record</h2>
+<p>Setelah presentasi, buka tab Presentation records dan simpan tanggal, reviewer, jenis sesi, dan feedback mereka. Record otomatis masuk ke KB reviewer itu sebagai versi baru.</p>
+
+<h2>4. Kelola KB</h2>
+<p>Menu <a href="{% url 'reviews:kb_list' %}">KB</a> berisi 4 KB default (Makro ekonomi, Shopee KB, Competitor KB, Topline numbers) dan KB per reviewer. Setiap update membuat versi baru, dan versi lama bisa dipulihkan. KB default tidak bisa dihapus; KB reviewer hanya bisa diarsipkan dengan konfirmasi.</p>
+
+<h2>Batasan demo</h2>
+<ul>
+  <li>Jangan upload deck asli, angka internal, atau catatan reviewer sungguhan.</li>
+  <li>Angka dalam gambar atau chart yang tidak didukung ditandai "belum bisa diverifikasi".</li>
+  <li>Kecocokan angka tidak membuktikan dampak bisnis.</li>
+</ul>
+{% endblock %}

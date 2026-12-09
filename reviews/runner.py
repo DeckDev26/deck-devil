@@ -13,37 +13,12 @@ from django.utils import timezone
 
 from . import errors
 from .demo_fixture import demo_result
-from .models import Deck, ReviewerFeedback
+from .kb import public_sources_for, reviewer_notes_for, topline_rows_for
+from .models import Deck
 
 logger = logging.getLogger(__name__)
 
 MAX_FINDINGS = 10
-
-
-def reviewer_notes_for(deck):
-    """Saved human notes for this deck's reviewer, same workspace only.
-
-    Other reviewers' notes are never returned (TESTS.md #5)."""
-    rows = ReviewerFeedback.objects.filter(
-        reviewer_id=deck.reviewer_id,
-        reviewer__workspace_key=deck.workspace_key,
-        deck__workspace_key=deck.workspace_key,
-    ).order_by("-created_at", "-id")
-    return [
-        {"id": f"note-{row.id}", "note": row.note, "created_at": row.created_at.isoformat()}
-        for row in rows
-    ]
-
-
-def load_public_sources():
-    """Raw Markdown of the public KB files; card parsing belongs to the service."""
-    kb_dir = settings.PUBLIC_KB_DIR
-    if not kb_dir.exists():
-        return []
-    return [
-        {"library": path.stem, "markdown": path.read_text(encoding="utf-8")}
-        for path in sorted(kb_dir.glob("*.md"))
-    ]
 
 
 def _looks_like_result(result):
@@ -78,12 +53,13 @@ def _run_service(deck):
         return None, errors.SERVICE_UNAVAILABLE
 
     try:
-        topline_rows = topline.load_topline_csv(settings.TOPLINE_CSV)
+        # Inputs come from the current versions of non-archived KBs (CONTRACTS.md v0.2).
+        topline_rows = topline.load_topline_rows(topline_rows_for(deck.workspace_key))
         result = review.review_deck(
             pptx_path=deck.private_file.path,
             business_question=deck.business_question,
             reviewer_notes=reviewer_notes_for(deck),
-            public_sources=load_public_sources(),
+            public_sources=public_sources_for(deck.workspace_key),
             topline_rows=topline_rows,
         )
     except Exception as exc:  # noqa: BLE001 - every failure becomes a safe state
