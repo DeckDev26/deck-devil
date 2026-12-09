@@ -38,7 +38,7 @@
       {% for deck in decks %}
       <tr id="deck-{{ deck.id }}">
         <td class="c-name"><div class="deck-id"><span class="file-tile file-letter" aria-hidden="true">P</span><div><p class="deck-title">{{ deck.title }}</p><p class="meta-xs">{{ deck.original_filename }} · {{ deck.slide_count }} slides · for {{ deck.reviewer.name }}</p></div></div></td>
-        <td class="muted small">{{ deck.uploaded_at|date:"j M Y" }}</td>
+        <td class="muted small"><time datetime="{{ deck.uploaded_at|date:'c' }}">{{ deck.uploaded_at|date:"j M Y" }}<br><span class="meta-xs">{{ deck.uploaded_at|date:"H:i" }} WIB</span></time></td>
         <td>
           {% if deck.status == 'ready' %}<span class="pill pill-ready">✓&nbsp; {{ deck.findings|length }} question{{ deck.findings|length|pluralize }}</span>
           {% elif deck.status == 'failed' %}<span class="pill pill-failed">! {{ deck.get_status_display }}</span>

@@ -58,7 +58,8 @@ def _reviewers(workspace_key):
 def _home_context(request, form):
     workspace_key = workspace_key_for(request)
     recent = (Deck.objects.filter(workspace_key=workspace_key)
-              .annotate(record_count=Count("feedback"))[:3])
+              .annotate(record_count=Count("feedback"))
+              .order_by("-uploaded_at", "-id")[:3])  # GROUP BY drops Meta.ordering
     return {
         "form": form,
         "reviewers": _reviewers(workspace_key),

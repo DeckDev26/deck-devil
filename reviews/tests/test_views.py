@@ -60,6 +60,15 @@ class UploadTests(TempUploadsMixin, TestCase):
         self.assertContains(res, 'name="deck_file"')
         self.assertContains(res, 'name="business_question"')
 
+    def test_home_recent_decks_newest_first_with_time(self):
+        self.post_deck(title="Older deck")
+        self.post_deck(title="Newer deck")
+        older = Deck.objects.get(title="Older deck")
+        ReviewerFeedback.objects.create(deck=older, reviewer=older.reviewer, presented_on="2026-12-01")
+        res = self.client.get(reverse("reviews:home"))
+        self.assertEqual([d.title for d in res.context["recent_decks"]], ["Newer deck", "Older deck"])
+        self.assertContains(res, " WIB</span>")
+
     def test_valid_upload_creates_ready_demo_deck(self):
         res = self.post_deck(title="Live subsidy Nov", category="Campaign", reviewer_role="Director")
         deck = Deck.objects.get()

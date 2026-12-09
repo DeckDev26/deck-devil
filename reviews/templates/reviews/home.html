@@ -84,7 +84,7 @@
       {% for deck in recent_decks %}
       <tr>
         <td class="c-name"><div class="deck-id"><span class="file-tile">{% include "reviews/_icon.html" with name="file" %}</span><div><p class="deck-title">{{ deck.title }}</p><p class="meta-xs">{{ deck.category|default:deck.original_filename }}</p></div></div></td>
-        <td class="muted small">{{ deck.uploaded_at|date:"j M Y" }}</td>
+        <td class="muted small"><time datetime="{{ deck.uploaded_at|date:'c' }}">{{ deck.uploaded_at|date:"j M Y" }}<br><span class="meta-xs">{{ deck.uploaded_at|date:"H:i" }} WIB</span></time></td>
         <td class="muted small">{{ deck.record_count }} presentation{{ deck.record_count|pluralize }}</td>
         <td><a class="link-strong small" href="{% url 'reviews:deck_detail' deck.id %}">Open ↗<span class="sr-only"> {{ deck.title }}</span></a></td>
       </tr>
