@@ -57,7 +57,9 @@ Restart `runserver` after adding a new template folder: Django only scans app te
 | Reviewer detail + edit name/role | `GET+POST /reviewers/<id>/` | `reviews/reviewer_detail.html` |
 | KB · Knowledge base list | `GET /kb/` (`?archived=1` for archived) | `reviews/kb_list.html` |
 | KB detail + version history | `GET /kb/<id>/` | `reviews/kb_detail.html` |
-| Update KB (new version) | `GET+POST /kb/<id>/edit/` | `reviews/kb_edit.html` |
+| Add / edit one document or note | `GET+POST /kb/<id>/entries/new/`, `/kb/<id>/entries/<entry_id>/edit/` | `reviews/kb_entry_edit.html` |
+| Remove one document or note | `POST /kb/<id>/entries/<entry_id>/remove/` | form inside `_kb_content.html` (with `data-confirm`) |
+| Edit the Topline table (CSV) | `GET+POST /kb/<id>/edit/` | `reviews/kb_edit.html` |
 | Old version + Restore | `GET /kb/<id>/versions/<n>/`, `POST …/restore/` | `reviews/kb_version.html` |
 | Archive reviewer KB (typed confirmation) | `GET+POST /kb/<id>/archive/`, `POST /kb/<id>/unarchive/` | `reviews/kb_archive.html` |
 | Help & getting started | `GET /help/` | `reviews/help.html` |
@@ -102,7 +104,9 @@ Detail: `reviewer`, `form` (`name`, `role`), `records`, `kb` (their KB or empty)
   - document KBs (`kb.is_public` is true for macro, shopee, content, competitor): `content.docs` → `doc_id`, `title`, `as_of`, `source`, `body` (Markdown; render as text, never `|safe`);
   - Topline: `content.rows` → `month`, `scope`, `metric`, `value`, `unit`;
   - reviewer: `content.items` → `origin` (`feedback`/`manual`), `text`, `presented_on`, `session_type`, `deck_title`.
-- `kb_detail.html`: `kb`, `content`, `versions` (each `number`, `get_source_display`, `change_note`, `created_at`).
+- `kb_detail.html`: `kb`, `content`, `versions` (each `number`, `get_source_display`, `change_note`, `created_at`, and `changes` = {added, edited, removed: [titles], text}).
+- `kb_entry_edit.html`: `kb`, `entry` (the doc/note or empty when adding), `form` (`expected_version` hidden; docs: `title`, `as_of`, `source`, `body`; notes: `text`).
+- Every page: `undo` = {kb_id, restore_to, expected, label} once after a KB change (render the Undo toast).
 - `kb_version.html`: `kb`, `version` (`restored_from_number` too), `content`, `is_current`. The Restore form must post `expected_version` = `kb.version_number`.
 - `kb_edit.html`: `meta_form` (hidden `expected_version`, `change_note`) and `body_form`: a CSV textarea `csv_text` for Topline, otherwise a Django formset (prefix `docs` or `items`). Keep `{{ body_form.management_form }}` and every field `name` the formset renders; each form has a `DELETE` checkbox.
 - `kb_archive.html`: `kb`, `form` (`typed_name`, `reason`). Default KBs have no archive page.
@@ -118,6 +122,15 @@ Detail: `reviewer`, `form` (`name`, `role`), `records`, `kb` (their KB or empty)
 | `data-prevent-double-submit` | Any `<form>` | Disables its submit button after the first click. |
 | `data-loading-text="…"` | The submit button | Button text while submitting. |
 | `data-filter-input="<list id>"`, `data-filter-row="…"`, `data-filter-count` | Search box, each row/card, counter | Instant client-side filter of rows the server already sent. Server search (`?q=`) still works without JS. |
+| `data-confirm="…"` (+ optional `data-confirm-ok="Remove"`) | A destructive `<form>` | Opens the styled confirm dialog before submitting. |
+| `data-unsaved-guard` | An editor `<form>` | Warns before leaving with unsaved typing. |
+| `data-char-count="<field id>"` + `data-char-max` | A label span | Live character counter, turns red near the limit. |
+| `data-toast` / `data-toast-close` / `data-toast-sticky` | Toasts in `base.html` | Auto-dismiss (5 s, sticky 20 s), paused on hover/focus. The KB "Undo" toast comes from the `undo` context variable. |
+| `data-readiness="<key>"` + `data-total`, `data-readiness-fill`, `data-readiness-label` | Readiness bar on the questions tab | Progress of questions ticked as ready (stored in the browser's localStorage). |
+| `data-ready-toggle="<n>"` | A checkbox in each question card | Marks the question as ready to answer. |
+| `data-celebrate` | The "You're ready to walk in" banner | Shown when every question is ticked (with light confetti; none when the user prefers reduced motion). |
+| `data-copy-questions` | A button | Copies all questions as a numbered list. |
+| `#processing` with `[data-step]` items | Overlay in `base.html` | Shown when the upload form (`data-upload-form`) submits; steps light up while the server works. |
 
 ## 7. Things not to do
 - Do not edit Python files, models or migrations. Ask Faris.

@@ -238,3 +238,30 @@ class ToplineCSVForm(forms.Form):
 class ArchiveForm(forms.Form):
     typed_name = forms.CharField(label="Ketik nama KB persis", max_length=160)
     reason = forms.CharField(label="Alasan", widget=forms.Textarea(attrs={"rows": 3}), max_length=2000)
+
+
+class EntryMetaForm(forms.Form):
+    expected_version = forms.IntegerField(widget=forms.HiddenInput, min_value=0)
+
+
+class DocEditForm(EntryMetaForm):
+    title = forms.CharField(max_length=200)
+    as_of = forms.CharField(label="As of", max_length=40, required=False)
+    source = forms.CharField(max_length=500, required=False)
+    body = forms.CharField(label="Content (Markdown)", max_length=60_000, widget=forms.Textarea)
+
+    def clean_body(self):
+        body = self.cleaned_data["body"].strip()
+        if not body:
+            raise forms.ValidationError("Isi dokumen tidak boleh kosong.")
+        return body
+
+
+class NoteEditForm(EntryMetaForm):
+    text = forms.CharField(label="Note", max_length=4000, widget=forms.Textarea)
+
+    def clean_text(self):
+        text = self.cleaned_data["text"].strip()
+        if not text:
+            raise forms.ValidationError("Catatan tidak boleh kosong.")
+        return text

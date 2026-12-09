@@ -116,6 +116,19 @@ class Deck(models.Model):
         return list((self.result or {}).get("topline_checks") or [])
 
     @property
+    def sorted_checks(self):
+        """Things to fix first, then unverified, then matches (stable inside each group)."""
+        order = {"mismatch": 0, "unverified": 1, "match": 2}
+        return sorted(self.topline_checks, key=lambda c: order.get(c.get("status"), 1))
+
+    @property
+    def check_counts(self):
+        counts = {"match": 0, "mismatch": 0, "unverified": 0}
+        for check in self.topline_checks:
+            counts[check.get("status", "unverified")] = counts.get(check.get("status", "unverified"), 0) + 1
+        return counts
+
+    @property
     def warnings(self):
         return list((self.result or {}).get("warnings") or [])
 

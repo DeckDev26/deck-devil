@@ -319,3 +319,52 @@ class ValidateTests(SimpleTestCase):
         with self.assertRaises(errors.InvalidProviderResponse):
             validate_findings({"findings": [finding(slide_no=True)]},
                               slides=[{"number": 1, "title": "", "text": ""}], allowed_source_ids=set())
+
+
+class AlignTests(DeckBuilder, SimpleTestCase):
+    """Top-line align for decks that use ADO/ADG, Mon-YY months and $M / K amounts."""
+
+    def rows(self):
+        return load_topline_rows([
+            {"month": m, "scope": s, "metric": met, "value": v, "unit": u}
+            for m, s, met, v, u in (
+                ("2025-06", "live", "avg_daily_gmv", "8085406", "USD/day"),
+                ("2026-06", "live", "avg_daily_gmv", "10806466", "USD/day"),
+                ("2025-06", "video", "avg_daily_gmv", "6771157", "USD/day"),
+                ("2026-06", "video", "avg_daily_gmv", "9943151", "USD/day"),
+                ("2025-06", "live", "avg_daily_orders", "643275", "orders/day"),
+                ("2026-06", "live", "avg_daily_orders", "840020", "orders/day"),
+            )])
+
+    def test_parsers(self):
+        from reviews.services.claims import parse_amount
+        self.assertEqual(parse_month("Jun-26"), "2026-06")
+        self.assertEqual(parse_month("Jun '25"), "2025-06")
+        value, scale, places, currency = parse_amount("$10.81M")
+        self.assertEqual((value, scale, places, currency), (Decimal("10810000"), Decimal(1_000_000), 2, "USD"))
+        self.assertEqual(parse_amount("643K")[0], Decimal("643000"))
+        self.assertIsNone(parse_amount("12.4% of creators"))
+
+    def test_context_slide_aligns_and_flags_wrong_yoy(self):
+        path = self.deck("mcn.pptx", lambda prs: self.table_slide(
+            prs, "Content top line | Live and Video outgrew the platform.",
+            [["Period", "Scope", "ADG"], ["Jun-25", "Live", "$8.09M"], ["Jun-26", "Live", "$10.81M"]],
+            "Live ADG grew +33.7% YoY and Video ADG grew +52% YoY in June 2026."))
+        checks = check_topline_claims(find_claims(extract_pptx(path)), self.rows())
+        by = {(c["scope"], c["declared_value"]): c for c in checks}
+        self.assertEqual(by[("live", "$10.81M")]["status"], "match")
+        self.assertEqual(by[("live", "+33.7%")]["status"], "match")
+        video = by[("video", "+52%")]
+        self.assertEqual((video["status"], video["computed_yoy_pct"]), ("mismatch", "46.8"))
+
+    def test_wrong_rounded_amount_is_mismatch(self):
+        path = self.deck("bad.pptx", lambda prs: self.table_slide(
+            prs, "Live", [["Period", "Scope", "ADG"], ["Jun-26", "Live", "$10.95M"]], "No YoY here."))
+        checks = check_topline_claims(find_claims(extract_pptx(path)), self.rows())
+        self.assertEqual(checks[0]["status"], "mismatch")
+
+    def test_subgroup_tables_with_months_as_columns_are_ignored(self):
+        path = self.deck("sub.pptx", lambda prs: self.table_slide(
+            prs, "MCN business", [["Live and Video", "Jan-26", "Feb-26"], ["MCN ADG", "$1.62M", "$1.98M"]],
+            "MCNs hold 12% of Creator ADG."))
+        self.assertEqual(find_claims(extract_pptx(path)), [])

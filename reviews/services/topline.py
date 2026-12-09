@@ -123,7 +123,8 @@ def check_topline_claims(claims, topline_rows):
             continue
 
         declared = claim["declared"]
-        places = _places(claim.get("declared_text", ""))
+        places = claim.get("places", _places(claim.get("declared_text", "")))
+        scale = claim.get("scale") or Decimal(1)
         if claim["kind"] == "yoy":
             if yoy is None:
                 reason = ("Tidak ada data tahun lalu." if prior is None
@@ -134,7 +135,8 @@ def check_topline_claims(claims, topline_rows):
             reason = (f"YoY dihitung {_round(yoy, 1)}% dari {fields['prior_value']} → "
                       f"{fields['reference_value']}.")
         else:
-            ok = _round(current["value"], places) == _round(declared, places)
+            # Compare at the precision shown on the slide, e.g. "$10.81M" -> 2 places of millions.
+            ok = _round(current["value"] / scale, places) == _round(declared / scale, places)
             reason = f"Data {month}: {fields['reference_value']} {unit}."
             if yoy is None:
                 reason += " YoY tidak dihitung (data tahun lalu tidak ada atau nol)."

@@ -10,7 +10,7 @@
 <div class="shell">
   <aside class="sidebar" aria-label="Workspace">
     <a class="brand" href="{% url 'reviews:home' %}">
-      <span class="brand-mark">{% include "reviews/_icon.html" with name="grid" %}</span>
+      <span class="brand-mark">{% include "reviews/_icon.html" with name="devil" %}</span>
       <span class="brand-name">Deck Devil</span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -36,11 +36,55 @@
       <p class="account"><span class="dot" aria-hidden="true"></span>Demo workspace</p>
     </header>
     <main class="page">
-      {% for message in messages %}<p class="flash flash-{{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
       {% block content %}{% endblock %}
     </main>
   </div>
 </div>
+<div class="toasts" aria-live="polite" aria-atomic="false">
+  {% for message in messages %}
+  <div class="toast toast-{{ message.tags }}" role="status" data-toast>
+    <span class="toast-icon" aria-hidden="true">{% if message.tags == 'error' %}!{% elif message.tags == 'info' %}i{% else %}✓{% endif %}</span>
+    <p class="grow">{{ message }}</p>
+    <button class="toast-close" type="button" aria-label="Dismiss" data-toast-close>×</button>
+  </div>
+  {% endfor %}
+  {% if undo %}
+  <div class="toast toast-success" role="status" data-toast data-toast-sticky>
+    <span class="toast-icon" aria-hidden="true">✓</span>
+    <p class="grow">{{ undo.label }}</p>
+    <form method="post" action="{% url 'reviews:kb_restore' undo.kb_id undo.restore_to %}">
+      {% csrf_token %}<input type="hidden" name="expected_version" value="{{ undo.expected }}">
+      <button class="toast-action" type="submit">Undo</button>
+    </form>
+    <button class="toast-close" type="button" aria-label="Dismiss" data-toast-close>×</button>
+  </div>
+  {% endif %}
+</div>
+
+<dialog class="confirm" id="confirm-dialog" aria-labelledby="confirm-text">
+  <p class="confirm-title">Are you sure?</p>
+  <p id="confirm-text" class="muted small"></p>
+  <div class="action-row">
+    <button class="btn btn-ghost btn-sm" type="button" value="cancel" data-confirm-cancel>Keep it</button>
+    <button class="btn btn-danger btn-sm" type="button" value="ok" data-confirm-ok-btn>Remove</button>
+  </div>
+</dialog>
+
+<div class="processing" id="processing" hidden aria-live="assertive" role="dialog" aria-modal="true" aria-labelledby="processing-title">
+  <div class="processing-card">
+    <span class="mascot" aria-hidden="true">{% include "reviews/_icon.html" with name="devil" cls="icon-xl" %}</span>
+    <p class="h2" id="processing-title">The devil is reading your deck…</p>
+    <ol class="steps-live">
+      <li data-step>Reading slides, tables and charts</li>
+      <li data-step>Checking numbers against the Topline KB</li>
+      <li data-step>Remembering what this reviewer asked before</li>
+      <li data-step>Looking up the knowledge bases</li>
+      <li data-step>Writing the questions that could change the decision</li>
+    </ol>
+    <p class="meta-xs" data-processing-hint>Usually under a minute. Please keep this tab open.</p>
+  </div>
+</div>
+
 <script src="{% static 'reviews/js/app.js' %}" defer></script>
 </body>
 </html>

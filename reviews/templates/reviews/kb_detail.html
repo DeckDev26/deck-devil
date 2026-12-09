@@ -8,12 +8,18 @@
     <div>
       <p class="eyebrow accent">{{ kb.get_kind_display }}{% if kb.is_default %} · default{% endif %}</p>
       <h1 class="h1-lg">{{ kb.name }}</h1>
-      <p class="meta">Active version v{{ kb.version_number }} · {{ kb.entry_count }} {% if kb.kind == 'topline' %}rows{% elif kb.is_public %}docs{% else %}items{% endif %}{% if kb.reviewer %} · <a class="link-strong" href="{% url 'reviews:reviewer_detail' kb.reviewer.id %}">{{ kb.reviewer.name }}</a>{% endif %}</p>
+      <p class="meta">v{{ kb.version_number }} · {{ kb.entry_count }} {% if kb.kind == 'topline' %}rows{% elif kb.is_public %}documents{% else %}notes{% endif %} · updated {{ kb.updated_at|date:"M j, H:i" }}{% if kb.reviewer %} · <a class="link-strong" href="{% url 'reviews:reviewer_detail' kb.reviewer.id %}">{{ kb.reviewer.name }}</a>{% endif %}</p>
     </div>
     {% if not kb.is_archived %}
     <div class="action-row">
       {% if kb.can_archive %}<a class="btn btn-ghost btn-sm" href="{% url 'reviews:kb_archive' kb.id %}">Archive…</a>{% endif %}
-      <a class="btn btn-primary btn-sm" href="{% url 'reviews:kb_edit' kb.id %}">Update KB</a>
+      {% if kb.kind == 'topline' %}
+        <a class="btn btn-primary btn-sm" href="{% url 'reviews:kb_edit' kb.id %}">Edit table</a>
+      {% elif kb.is_public %}
+        <a class="btn btn-primary btn-sm" href="{% url 'reviews:kb_entry_new' kb.id %}">+ Add document</a>
+      {% else %}
+        <a class="btn btn-primary btn-sm" href="{% url 'reviews:kb_entry_new' kb.id %}">+ Add note</a>
+      {% endif %}
     </div>
     {% endif %}
   </div>
@@ -31,19 +37,30 @@
 
 <div class="split split-records">
   <section class="records" aria-labelledby="content-h">
-    <div class="section-head"><h2 class="h3" id="content-h">Active content</h2><p class="meta-xs">What the AI reads now</p></div>
-    {% include "reviews/_kb_content.html" %}
+    <div class="section-head">
+      <h2 class="h3" id="content-h">What the AI reads now</h2>
+      <label class="search" for="entry-q">{% include "reviews/_icon.html" with name="search" %}
+        <input id="entry-q" type="search" placeholder="Filter this KB…" data-filter-input="entries" aria-label="Filter this KB"></label>
+    </div>
+    <div id="entries" class="entries">
+      {% include "reviews/_kb_content.html" with editable=True %}
+    </div>
   </section>
   <aside class="capture">
     <div class="card">
-      <h2 class="h2">Version history</h2>
+      <h2 class="h2">History</h2>
+      <p class="meta-xs">Every change is a new version. Restore any of them; nothing is ever lost.</p>
       <ol class="versions">
         {% for v in versions %}
         <li>
           <p class="record-top"><a class="link-strong" href="{% url 'reviews:kb_version' kb.id v.number %}">v{{ v.number }}</a>
             {% if v.number == kb.version_number %}<span class="pill pill-ready">Active</span>{% endif %}</p>
-          <p class="meta-xs">{{ v.get_source_display }} · {{ v.created_at|date:"M j, H:i" }}</p>
-          {% if v.change_note %}<p class="small">{{ v.change_note }}</p>{% endif %}
+          <p class="small">{{ v.change_note|default:v.get_source_display }}</p>
+          <p class="meta-xs">{{ v.created_at|date:"M j, H:i" }}
+            {% if v.changes.text %} · {{ v.changes.text }}{% endif %}
+            {% if v.changes.added %} · <span class="chg chg-add">+{{ v.changes.added|length }}</span>{% endif %}
+            {% if v.changes.edited %} · <span class="chg chg-edit">~{{ v.changes.edited|length }}</span>{% endif %}
+            {% if v.changes.removed %} · <span class="chg chg-del">−{{ v.changes.removed|length }}</span>{% endif %}</p>
         </li>
         {% endfor %}
       </ol>

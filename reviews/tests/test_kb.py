@@ -140,10 +140,79 @@ class KBViewTests(TempUploadsMixin, TestCase):
 
     def test_pages_render(self):
         for kb in KnowledgeBase.objects.filter(workspace_key="demo"):
-            for url in (reverse("reviews:kb_detail", args=[kb.pk]), reverse("reviews:kb_edit", args=[kb.pk]),
-                        reverse("reviews:kb_version", args=[kb.pk, 1])):
+            urls = [reverse("reviews:kb_detail", args=[kb.pk]), reverse("reviews:kb_version", args=[kb.pk, 1])]
+            if kb.kind == "topline":
+                urls.append(reverse("reviews:kb_edit", args=[kb.pk]))
+            else:
+                urls.append(reverse("reviews:kb_entry_new", args=[kb.pk]))
+            for url in urls:
                 with self.subTest(url=url):
                     self.assertEqual(self.client.get(url).status_code, 200)
+
+    def test_bulk_editor_only_for_topline(self):
+        res = self.client.get(reverse("reviews:kb_edit", args=[self.macro.pk]))
+        self.assertRedirects(res, reverse("reviews:kb_detail", args=[self.macro.pk]))
+
+    def test_edit_one_document_keeps_the_others(self):
+        doc = self.macro.content["docs"][1]
+        url = reverse("reviews:kb_entry_edit", args=[self.macro.pk, doc["doc_id"]])
+        self.assertContains(self.client.get(url), doc["title"])
+        res = self.client.post(url, {"expected_version": self.v, "title": "Growth (edited)", "as_of": "2026-12-10",
+                                     "source": doc["source"], "body": "## Growth\nEdited in the demo."})
+        self.assertEqual(res.status_code, 302)
+        self.macro.refresh_from_db()
+        docs = {d["doc_id"]: d for d in self.macro.content["docs"]}
+        self.assertEqual(docs[doc["doc_id"]]["title"], "Growth (edited)")
+        self.assertEqual(len(docs), len(self.macro.versions.get(number=self.v).content["docs"]))
+        self.assertIn("Edited", self.macro.current_version.change_note)
+
+    def test_add_and_remove_document_with_undo(self):
+        res = self.client.post(reverse("reviews:kb_entry_new", args=[self.macro.pk]),
+                               {"expected_version": self.v, "title": "Demo note", "body": "## Note\nHello."})
+        self.assertEqual(res.status_code, 302)
+        self.macro.refresh_from_db()
+        new_id = next(d["doc_id"] for d in self.macro.content["docs"] if d["title"] == "Demo note")
+        self.assertTrue(new_id.startswith("macro-kb/manual-demo-note-"))
+        self.assertContains(self.client.get(reverse("reviews:kb_detail", args=[self.macro.pk])), ">Undo<")
+        self.assertNotContains(self.client.get(reverse("reviews:kb_detail", args=[self.macro.pk])), ">Undo<")
+        res = self.client.post(reverse("reviews:kb_entry_remove", args=[self.macro.pk, new_id]),
+                               {"expected_version": self.v + 1})
+        self.assertEqual(res.status_code, 302)
+        self.macro.refresh_from_db()
+        self.assertNotIn(new_id, [d["doc_id"] for d in self.macro.content["docs"]])
+        self.client.post(reverse("reviews:kb_restore", args=[self.macro.pk, self.v + 1]),
+                         {"expected_version": self.v + 2})
+        self.macro.refresh_from_db()
+        self.assertIn(new_id, [d["doc_id"] for d in self.macro.content["docs"]])
+
+    def test_reviewer_note_add_edit_remove(self):
+        res = self.client.post(reverse("reviews:kb_entry_new", args=[self.rkb.pk]),
+                               {"expected_version": 1, "text": "Always asks about channel shift"})
+        self.assertEqual(res.status_code, 302)
+        self.rkb.refresh_from_db()
+        manual = next(i for i in self.rkb.content["items"] if i["origin"] == "manual")
+        self.client.post(reverse("reviews:kb_entry_edit", args=[self.rkb.pk, manual["key"]]),
+                         {"expected_version": 2, "text": "Asks about channel shift and cost"})
+        self.rkb.refresh_from_db()
+        self.assertIn("Asks about channel shift and cost", [i["text"] for i in self.rkb.content["items"]])
+        self.client.post(reverse("reviews:kb_entry_remove", args=[self.rkb.pk, manual["key"]]),
+                         {"expected_version": 3})
+        self.rkb.refresh_from_db()
+        self.assertEqual([i["origin"] for i in self.rkb.content["items"]], ["feedback"])
+
+    def test_unknown_entry_is_404_and_empty_body_rejected(self):
+        self.assertEqual(self.client.get(reverse("reviews:kb_entry_edit", args=[self.macro.pk, "nope/x"])).status_code, 404)
+        res = self.client.post(reverse("reviews:kb_entry_new", args=[self.macro.pk]),
+                               {"expected_version": self.v, "title": "Empty", "body": "  "})
+        self.assertEqual(res.status_code, 400)
+
+    def test_history_shows_what_changed(self):
+        self.doc_post(self.v, [DOC])
+        res = self.client.get(reverse("reviews:kb_detail", args=[self.macro.pk]))
+        latest = res.context["versions"][0]
+        self.assertEqual(latest.number, self.v + 1)
+        self.assertEqual(latest.changes["added"], ["Rates note"])
+        self.assertGreater(len(latest.changes["removed"]), 0)
 
     def test_list_shows_five_defaults(self):
         res = self.client.get(reverse("reviews:kb_list"))

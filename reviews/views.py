@@ -1,5 +1,8 @@
 """Views. Template names and context keys are the UI contract documented in
 handbook/UI_INTEGRATION.md. Change them only together with that file."""
+import re
+import uuid
+
 from django.conf import settings
 from django.contrib import messages
 from django.db import transaction
@@ -12,7 +15,8 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from . import kb as kb_ops
 from .forms import (
-    ArchiveForm, DeckUploadForm, DocFormSet, KBEditMetaForm, PresentationRecordForm,
+    ArchiveForm, DeckUploadForm, DocEditForm, DocFormSet, KBEditMetaForm, NoteEditForm,
+    PresentationRecordForm,
     ReviewerForm, ReviewerItemFormSet, ToplineCSVForm,
 )
 from .kb_loader import DEFAULT_SOURCES
@@ -152,8 +156,8 @@ def deck_feedback(request, deck_id):
             session_type=form.cleaned_data["session_type"],
             note=form.cleaned_data["note"],
         )
-        kb_ops.sync_feedback(record, created=True)
-    messages.success(request, "Presentation record tersimpan dan KB reviewer diperbarui.")
+        version = kb_ops.sync_feedback(record, created=True)
+    messages.success(request, f"Saved. {record.reviewer.name}’s KB learned it (now v{version.number}).")
     return redirect(_deck_url(deck.pk, "records"))
 
 
@@ -173,7 +177,7 @@ def feedback_edit(request, feedback_id):
             record.note = form.cleaned_data["note"]
             record.save()
             kb_ops.sync_feedback(record, created=False, previous_reviewer_id=previous_reviewer_id)
-        messages.success(request, "Record diperbarui. KB reviewer ikut diperbarui sebagai versi baru.")
+        messages.success(request, "Record updated. The reviewer’s KB saved it as a new version.")
         return redirect(_deck_url(record.deck_id, "records"))
     status = 400 if request.method == "POST" else 200
     return render(request, "reviews/feedback_edit.html", {
@@ -260,12 +264,99 @@ def kb_list(request):
     })
 
 
+def _versions_with_changes(kb):
+    versions = list(kb.versions.order_by("number"))
+    previous = {}
+    for v in versions:
+        v.changes = kb_ops.change_summary(previous, v.content)
+        previous = v.content
+    return list(reversed(versions))
+
+
+def _offer_undo(request, kb, version):
+    """One-shot toast: undo = restore the version before this change."""
+    if version.number > 1:
+        request.session["kb_undo"] = {
+            "kb_id": kb.pk, "restore_to": version.number - 1, "expected": version.number,
+            "label": f"{kb.name} saved as v{version.number}",
+        }
+
+
 @require_GET
 def kb_detail(request, kb_id):
     kb = _scoped_kb(request, kb_id)
     return render(request, "reviews/kb_detail.html", {
-        "kb": kb, "content": kb.content, "versions": kb.versions.all(), "active_nav": "kb",
+        "kb": kb, "content": kb.content, "versions": _versions_with_changes(kb), "active_nav": "kb",
     })
+
+
+@require_http_methods(["GET", "POST"])
+def kb_entry_edit(request, kb_id, entry_id=None):
+    """Edit (or, with entry_id None, add) one document or one reviewer note."""
+    kb = _scoped_kb(request, kb_id)
+    if kb.kind == KnowledgeBase.Kind.TOPLINE:
+        return redirect("reviews:kb_edit", kb_id=kb.pk)
+    if kb.is_archived:
+        messages.error(request, "KB ini diarsipkan. Pulihkan dulu sebelum mengedit.")
+        return redirect("reviews:kb_detail", kb_id=kb.pk)
+    entry = kb_ops.get_entry(kb, entry_id) if entry_id else None
+    if entry_id and entry is None:
+        raise Http404("Konten tidak ditemukan di versi aktif.")
+    form_class = DocEditForm if kb.is_public else NoteEditForm
+    initial = {"expected_version": kb.version_number, **(entry or {})}
+    form = form_class(request.POST or None, initial=initial)
+    if request.method == "POST" and form.is_valid():
+        data = {k: v for k, v in form.cleaned_data.items() if k != "expected_version"}
+        if kb.is_public:
+            prefix = DEFAULT_SOURCES.get(kb.kind, kb.kind).split("/")[0]
+            slug = re.sub(r"[^a-z0-9]+", "-", data["title"].lower()).strip("-")[:60] or "doc"
+            data["doc_id"] = entry["doc_id"] if entry else f"{prefix}/manual-{slug}-{uuid.uuid4().hex[:6]}"
+            label = data["title"]
+        else:
+            data.update(entry or {"key": f"manual-{uuid.uuid4().hex[:12]}", "origin": "manual",
+                                  "feedback_id": None, "presented_on": "", "session_type": "",
+                                  "deck_title": ""})
+            data["text"] = form.cleaned_data["text"]
+            label = data["text"][:40]
+        verb = "Edited" if entry else "Added"
+        try:
+            version = kb_ops.upsert_entry(kb, data, expected_number=form.cleaned_data["expected_version"],
+                                          note=f"{verb} “{label}”")
+        except kb_ops.StaleVersionError as exc:
+            messages.error(request, str(exc))
+            return redirect("reviews:kb_detail", kb_id=kb.pk)
+        except kb_ops.KBError as exc:
+            form.add_error(None, str(exc))
+        else:
+            _offer_undo(request, kb, version)
+            return redirect(f"{reverse('reviews:kb_detail', args=[kb.pk])}#entry-{data.get('doc_id') or data.get('key')}")
+    return render(request, "reviews/kb_entry_edit.html", {
+        "kb": kb, "entry": entry, "form": form, "active_nav": "kb",
+    }, status=400 if request.method == "POST" else 200)
+
+
+def kb_entry_new(request, kb_id):
+    return kb_entry_edit(request, kb_id, entry_id=None)
+
+
+@require_POST
+def kb_entry_remove(request, kb_id, entry_id):
+    kb = _scoped_kb(request, kb_id)
+    entry = kb_ops.get_entry(kb, entry_id)
+    if entry is None or kb.is_archived or kb.kind == KnowledgeBase.Kind.TOPLINE:
+        raise Http404("Konten tidak ditemukan.")
+    try:
+        expected = int(request.POST.get("expected_version", ""))
+    except ValueError:
+        expected = None
+    label = (entry.get("title") or entry.get("text") or "")[:40]
+    try:
+        version = kb_ops.remove_entry(kb, entry_id, expected_number=expected, note=f"Removed “{label}”")
+    except kb_ops.KBError as exc:
+        messages.error(request, str(exc))
+    else:
+        _offer_undo(request, kb, version)
+    return redirect("reviews:kb_detail", kb_id=kb.pk)
 
 
 def _kb_edit_forms(kb, data=None):
@@ -295,6 +386,9 @@ def kb_edit(request, kb_id):
     if kb.is_archived:
         messages.error(request, "KB ini diarsipkan. Pulihkan dulu sebelum mengedit.")
         return redirect("reviews:kb_detail", kb_id=kb.pk)
+    if kb.kind != KnowledgeBase.Kind.TOPLINE and request.method == "GET":
+        # Documents and notes are edited one at a time from the KB page.
+        return redirect("reviews:kb_detail", kb_id=kb.pk)
     if request.method == "POST":
         meta = KBEditMetaForm(request.POST)
         body = _kb_edit_forms(kb, request.POST)
@@ -312,7 +406,7 @@ def kb_edit(request, kb_id):
             except kb_ops.KBError as exc:
                 meta.add_error(None, str(exc))
             else:
-                messages.success(request, f"{kb.name} disimpan sebagai versi {kb.version_number}.")
+                _offer_undo(request, kb, kb.current_version)
                 return redirect("reviews:kb_detail", kb_id=kb.pk)
         status = 400
     else:
@@ -351,7 +445,7 @@ def kb_restore(request, kb_id, number):
     except kb_ops.KBError as exc:
         messages.error(request, str(exc))
     else:
-        messages.success(request, f"v{number} dipulihkan sebagai versi baru v{version.number}.")
+        messages.success(request, f"Back to v{number}'s content (saved as v{version.number}). Nothing was lost.")
     return redirect("reviews:kb_detail", kb_id=kb.pk)
 
 

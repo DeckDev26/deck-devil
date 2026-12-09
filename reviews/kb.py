@@ -175,7 +175,7 @@ def restore_version(kb, number, *, expected_number=None):
     if number == kb.version_number:
         raise KBError("Ini sudah versi yang aktif.")
     return create_version(
-        kb, old.content, source=Source.RESTORE, change_note=f"Restore dari v{number}",
+        kb, old.content, source=Source.RESTORE, change_note=f"Restored v{number}",
         expected_number=expected_number, restored_from_number=number,
     )
 
@@ -340,3 +340,59 @@ def reviewer_notes_for(deck):
          "deck_title": item["deck_title"]}
         for item in kb.content.get("items", [])
     ]
+
+
+# --- Per-content edits (one document or one reviewer note at a time) ----------
+
+def _entries(kb):
+    """(list key, id field) of the editable entries of this KB."""
+    return ("docs", "doc_id") if kb.is_public else ("items", "key")
+
+
+def get_entry(kb, entry_id):
+    list_key, id_key = _entries(kb)
+    return next((e for e in kb.content.get(list_key, []) if e[id_key] == entry_id), None)
+
+
+def upsert_entry(kb, entry, *, expected_number, note):
+    """Add or replace one document/note; everything else stays as it is."""
+    list_key, id_key = _entries(kb)
+    entries = list(kb.content.get(list_key, []))
+    for i, existing in enumerate(entries):
+        if existing[id_key] == entry[id_key]:
+            entries[i] = {**existing, **entry}
+            break
+    else:
+        entries.append(entry) if list_key == "docs" else entries.insert(0, entry)
+    return create_version(kb, {list_key: entries}, source=Source.MANUAL_EDIT,
+                          change_note=note, expected_number=expected_number)
+
+
+def remove_entry(kb, entry_id, *, expected_number, note):
+    list_key, id_key = _entries(kb)
+    entries = [e for e in kb.content.get(list_key, []) if e[id_key] != entry_id]
+    if len(entries) == len(kb.content.get(list_key, [])):
+        raise KBError("Konten ini sudah tidak ada di versi aktif.")
+    return create_version(kb, {list_key: entries}, source=Source.MANUAL_EDIT,
+                          change_note=note, expected_number=expected_number)
+
+
+def change_summary(before, after):
+    """Human summary of what changed between two content dicts."""
+    if "rows" in after or "rows" in before:
+        b = {(r["month"], r["scope"], r["metric"]): r["value"] for r in before.get("rows", [])}
+        a = {(r["month"], r["scope"], r["metric"]): r["value"] for r in after.get("rows", [])}
+        changed = sum(1 for k in a.keys() & b.keys() if a[k] != b[k])
+        parts = [f"{n} {label}" for n, label in ((len(a.keys() - b.keys()), "rows added"),
+                                                  (len(b.keys() - a.keys()), "rows removed"),
+                                                  (changed, "rows changed")) if n]
+        return {"added": [], "removed": [], "edited": [], "text": ", ".join(parts) or "No row changes"}
+    list_key, id_key, label = (("docs", "doc_id", "title") if "docs" in after or "docs" in before
+                               else ("items", "key", "text"))
+    b = {e[id_key]: e for e in before.get(list_key, [])}
+    a = {e[id_key]: e for e in after.get(list_key, [])}
+    name = lambda e: (e.get(label) or "")[:60]
+    added = [name(a[k]) for k in a.keys() - b.keys()]
+    removed = [name(b[k]) for k in b.keys() - a.keys()]
+    edited = [name(a[k]) for k in a.keys() & b.keys() if a[k] != b[k]]
+    return {"added": added, "removed": removed, "edited": edited, "text": ""}

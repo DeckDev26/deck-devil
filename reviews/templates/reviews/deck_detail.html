@@ -1,4 +1,5 @@
 {% extends "reviews/base.html" %}
+{% load deck_format %}
 {% block title %}{{ deck.title }}{% endblock %}
 {% block crumb %}{% if tab == 'records' %}Presentation records{% elif tab == 'file' %}File details{% else %}AI review{% endif %}{% endblock %}
 {% block content %}
@@ -55,35 +56,71 @@
 
   <section class="checks" aria-labelledby="checks-h">
     <div class="section-head">
-      <div><h2 class="h3" id="checks-h">Number check</h2><p class="meta-xs">Numbers on your slides, matched against Topline numbers. A match verifies the number, not the cause.</p></div>
+      <div><h2 class="h3" id="checks-h">Number check</h2><p class="meta-xs">Numbers on your slides, matched against the Topline KB. A match verifies the number, not the cause.</p></div>
+      {% with cc=deck.check_counts %}
+      <p class="check-summary">
+        {% if cc.mismatch %}<span class="pill pill-mismatch pill-lg pulse">{{ cc.mismatch }} to fix</span>{% endif %}
+        {% if cc.match %}<span class="pill pill-match pill-lg">{{ cc.match }} match</span>{% endif %}
+        {% if cc.unverified %}<span class="pill pill-unverified pill-lg">{{ cc.unverified }} unverified</span>{% endif %}
+      </p>
+      {% endwith %}
     </div>
-    {% for c in deck.topline_checks %}
+    {% for c in deck.sorted_checks %}{% if c.status != 'match' %}
       <div class="card check-card check-{{ c.status }}">
         <p class="q-head"><span class="pill pill-{{ c.status }}">{{ c.status|upper }}</span>
           <span class="eyebrow">{{ c.scope|default:"?" }} · {{ c.metric|default:"?" }} · {{ c.month|default:"?" }}{% if c.slide_no %} · Slide {{ c.slide_no }}{% endif %}</span></p>
         <p class="check-values">
           <span><span class="meta-xs">Deck</span><strong>{{ c.declared_value|default:"–" }}</strong></span>
-          <span><span class="meta-xs">Data</span><strong>{{ c.reference_value|default:"–" }}</strong></span>
-          <span><span class="meta-xs">Last year</span><strong>{{ c.prior_value|default:"–" }}</strong></span>
+          <span><span class="meta-xs">Topline KB</span><strong>{{ c.reference_value|readable|default:"–" }}</strong></span>
+          <span><span class="meta-xs">Last year</span><strong>{{ c.prior_value|readable|default:"–" }}</strong></span>
           <span><span class="meta-xs">YoY</span><strong>{% if c.computed_yoy_pct %}{{ c.computed_yoy_pct }}%{% else %}–{% endif %}</strong></span>
         </p>
         {% if c.reason %}<p class="meta-xs">{{ c.reason }}</p>{% endif %}
       </div>
-    {% empty %}
-      <p class="meta">Belum ada angka yang bisa dicek di deck ini.</p>
+    {% endif %}{% empty %}
+      <p class="meta">No top-line numbers found on the slides. That is fine: the questions below still apply.</p>
     {% endfor %}
+    {% if deck.check_counts.match %}
+    <details class="matches"{% if not deck.check_counts.mismatch and not deck.check_counts.unverified %} open{% endif %}>
+      <summary class="link-strong small">✓ {{ deck.check_counts.match }} number{{ deck.check_counts.match|pluralize }} match the Topline KB — show</summary>
+      <div class="checks">
+      {% for c in deck.sorted_checks %}{% if c.status == 'match' %}
+      <div class="card check-card check-{{ c.status }}">
+        <p class="q-head"><span class="pill pill-{{ c.status }}">{{ c.status|upper }}</span>
+          <span class="eyebrow">{{ c.scope|default:"?" }} · {{ c.metric|default:"?" }} · {{ c.month|default:"?" }}{% if c.slide_no %} · Slide {{ c.slide_no }}{% endif %}</span></p>
+        <p class="check-values">
+          <span><span class="meta-xs">Deck</span><strong>{{ c.declared_value|default:"–" }}</strong></span>
+          <span><span class="meta-xs">Topline KB</span><strong>{{ c.reference_value|readable|default:"–" }}</strong></span>
+          <span><span class="meta-xs">Last year</span><strong>{{ c.prior_value|readable|default:"–" }}</strong></span>
+          <span><span class="meta-xs">YoY</span><strong>{% if c.computed_yoy_pct %}{{ c.computed_yoy_pct }}%{% else %}–{% endif %}</strong></span>
+        </p>
+        {% if c.reason %}<p class="meta-xs">{{ c.reason }}</p>{% endif %}
+      </div>
+      {% endif %}{% endfor %}
+      </div>
+    </details>
+    {% endif %}
   </section>
 
   <div class="section-head">
     <div>
       <h2 class="h3">Your feedback questions</h2>
-      <p class="meta-xs">Use these as a rehearsal guide, not a scorecard.</p>
+      <p class="meta-xs">Rehearse them. Tick each one you can answer before the meeting.</p>
     </div>
-    <p class="eyebrow">AI-generated{% if deck.is_demo %} &nbsp;·&nbsp; demo fixture{% endif %}</p>
+    <div class="action-row">
+      <button class="btn btn-ghost btn-sm" type="button" data-copy-questions>Copy all questions</button>
+      <p class="eyebrow">AI-generated{% if deck.is_demo %} · demo fixture{% endif %}</p>
+    </div>
   </div>
-  <ol class="questions">
+  {% if deck.findings %}
+  <div class="readiness" data-readiness="deck-{{ deck.id }}-{{ deck.reviewed_at|date:'U' }}" data-total="{{ deck.findings|length }}">
+    <div class="readiness-bar"><span class="readiness-fill" data-readiness-fill></span></div>
+    <p class="small" data-readiness-label>0 of {{ deck.findings|length }} ready</p>
+  </div>
+  {% endif %}
+  <ol class="questions" id="question-list">
     {% for f in deck.findings %}
-    <li class="card q">
+    <li class="card q" data-question="{{ forloop.counter }}">
       <p class="q-head"><span class="q-n">{{ forloop.counter|stringformat:"02d" }}</span><span class="eyebrow">{{ f.category }}</span><span class="pill pill-{{ f.priority }}">{{ f.priority }}</span></p>
       <p class="q-text">{{ f.question }}</p>
       <p class="meta-xs">{% if f.anchor_kind == 'slide' and f.slide_no %}Slide {{ f.slide_no }}{% else %}Belum dibahas{% endif %}{% if f.source_ids %} · Sumber: {{ f.source_ids|join:", " }}{% endif %}</p>
@@ -93,11 +130,17 @@
         <p class="small"><strong>Bukti yang dibutuhkan:</strong> {{ f.evidence_needed }}</p>
         {% if f.claim_excerpt %}<p class="quote small">{{ f.claim_excerpt }}</p>{% endif %}
       </details>
+      <label class="ready-toggle"><input type="checkbox" data-ready-toggle="{{ forloop.counter }}"><span>I can answer this</span></label>
     </li>
     {% empty %}
     <li class="card"><p class="muted">Belum ada pertanyaan.</p></li>
     {% endfor %}
   </ol>
+
+  <div class="celebrate" data-celebrate hidden role="status">
+    <span class="mascot happy" aria-hidden="true">{% include "reviews/_icon.html" with name="devil" cls="icon-xl" %}</span>
+    <div><p class="banner-title">You’re ready to walk in.</p><p class="meta-xs">Every question has an answer. The devil approves (reluctantly).</p></div>
+  </div>
 
   <div class="banner">
     <div class="grow">

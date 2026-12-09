@@ -1,0 +1,50 @@
+{% extends "reviews/base.html" %}
+{% block title %}{% if entry %}Edit{% else %}Add{% endif %} · {{ kb.name }}{% endblock %}
+{% block crumb %}KB{% endblock %}
+{% block content %}
+<div class="page-head col">
+  <a class="back" href="{% url 'reviews:kb_detail' kb.id %}">←&nbsp; {{ kb.name }}</a>
+  <h1 class="h1-lg">{% if entry %}Edit {% if kb.is_public %}“{{ entry.title }}”{% else %}note{% endif %}{% else %}{% if kb.is_public %}New document{% else %}New note{% endif %}{% endif %}</h1>
+  <p class="meta">Only this {% if kb.is_public %}document{% else %}note{% endif %} changes. Saving creates v{{ kb.version_number|add:1 }} of {{ kb.name }}; you can undo right after.</p>
+</div>
+
+<form class="card editor" method="post" novalidate data-prevent-double-submit data-unsaved-guard>
+  {% csrf_token %}
+  {{ form.expected_version }}
+  {% include "reviews/_form_errors.html" %}
+  {% if kb.is_public %}
+    <div class="field">
+      <label for="id_title">Title</label>
+      <input class="input" type="text" name="title" id="id_title" maxlength="200" required value="{{ form.title.value|default_if_none:'' }}">
+      {% if form.title.errors %}<p class="field-error" role="alert">{{ form.title.errors|join:" " }}</p>{% endif %}
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="id_as_of">As of</label>
+        <input class="input" type="text" name="as_of" id="id_as_of" maxlength="40" placeholder="e.g. 2026-12-09" value="{{ form.as_of.value|default_if_none:'' }}">
+      </div>
+      <div class="field grow">
+        <label for="id_source">Source</label>
+        <input class="input" type="text" name="source" id="id_source" maxlength="500" placeholder="Public URL, or “synthetic”" value="{{ form.source.value|default_if_none:'' }}">
+      </div>
+    </div>
+    <div class="field">
+      <label for="id_body">Content (Markdown) <span class="meta-xs" data-char-count="id_body" data-char-max="60000"></span></label>
+      <textarea class="input textarea mono tall" name="body" id="id_body" required>{{ form.body.value|default_if_none:'' }}</textarea>
+      {% if form.body.errors %}<p class="field-error" role="alert">{{ form.body.errors|join:" " }}</p>{% endif %}
+      <p class="meta-xs">Tip: start sections with “## ” — the AI picks the most relevant sections, not the whole document.</p>
+    </div>
+  {% else %}
+    <div class="field">
+      <label for="id_text">Note</label>
+      <textarea class="input textarea" name="text" id="id_text" rows="6" required placeholder="What does this reviewer always ask about?">{{ form.text.value|default_if_none:'' }}</textarea>
+      {% if form.text.errors %}<p class="field-error" role="alert">{{ form.text.errors|join:" " }}</p>{% endif %}
+      {% if entry.origin == 'feedback' %}<p class="meta-xs">This note came from a presentation record. If that record is edited later, its latest text replaces this note.</p>{% endif %}
+    </div>
+  {% endif %}
+  <div class="action-row">
+    <button class="btn btn-primary" type="submit" data-loading-text="Saving…">{% if entry %}Save changes{% else %}Add to {{ kb.name }}{% endif %}</button>
+    <a class="btn btn-ghost" href="{% url 'reviews:kb_detail' kb.id %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

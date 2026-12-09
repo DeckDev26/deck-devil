@@ -19,6 +19,9 @@ private_uploads/
 # Use the generated kb-deck-devil-dummy/ (numbers shifted ±20%) instead.
 kb-deck-devil/
 
+# Local demo decks built from the team's sample decks (not committed).
+demo/local/
+
 # Editor / OS
 .vscode/
 .idea/
