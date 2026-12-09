@@ -6,6 +6,7 @@ __pycache__/
 # Secrets and local config
 .env
 .env.*
+!.env.example
 
 # Local database and uploads (never commit real decks)
 db.sqlite3

@@ -37,11 +37,12 @@ def _looks_like_result(result):
 
 def _error_code_for(exc):
     name = type(exc).__name__
-    if name == "InvalidDeckError":
-        return errors.INVALID_DECK
-    if name == "ToplineDataError":
-        return errors.TOPLINE_DATA
-    return errors.PROVIDER_FAILED
+    return {
+        "InvalidDeckError": errors.INVALID_DECK,
+        "ToplineDataError": errors.TOPLINE_DATA,
+        "ProviderUnavailable": errors.SERVICE_UNAVAILABLE,
+        "InvalidProviderResponse": errors.INVALID_RESULT,
+    }.get(name, errors.PROVIDER_FAILED)
 
 
 def _run_service(deck):

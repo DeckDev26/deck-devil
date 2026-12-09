@@ -17,6 +17,24 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+def _load_dotenv(path):
+    """Read KEY=VALUE lines from the git-ignored .env; real env vars win.
+    Values are never printed or logged."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding='utf-8-sig').splitlines():
+        line = line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        key, value = line.split('=', 1)
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+_load_dotenv(BASE_DIR / '.env')
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
@@ -140,7 +158,8 @@ DECK_MAX_SLIDES = 30
 
 # How a deck gets reviewed:
 #   demo_fixture -> labeled fixed result, tests transport/UI only (default)
-#   service      -> reviews.services.review.review_deck (Faris's service)
+#   service      -> reviews.services.review.review_deck (real extraction, number
+#                   checks and AI findings; needs OPENAI_API_KEY + OPENAI_MODEL)
 DECK_REVIEW_MODE = os.environ.get('DECK_REVIEW_MODE', 'demo_fixture')
 
 # Synthetic top line used once to seed the "Topline numbers" KB.
