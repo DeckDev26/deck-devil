@@ -339,3 +339,29 @@ class ServiceModeTests(TempUploadsMixin, TestCase):
         with mock.patch("reviews.runner.importlib.import_module", return_value=fake):
             self.upload()
         self.assertEqual(Deck.objects.get().error_code, errors.INVALID_DECK)
+
+
+class BreadcrumbTests(TempUploadsMixin, TestCase):
+    def crumbs(self, url):
+        html = self.client.get(url).content.decode()
+        start = html.index('aria-label="Breadcrumb"')
+        return html[start:html.index("</nav>", start)]
+
+    def test_deck_records_trail(self):
+        deck = make_deck(Reviewer.objects.create(workspace_key="demo", name="A"), title="MCN plan")
+        trail = self.crumbs(f"{reverse('reviews:deck_detail', args=[deck.pk])}?tab=records")
+        self.assertIn(f'href="{reverse("reviews:history")}"', trail)
+        self.assertIn(">Deck files</a>", trail)
+        self.assertIn(">MCN plan</a>", trail)
+        self.assertIn('<strong aria-current="page">Records</strong>', trail)
+        self.assertLess(trail.index("Deck files"), trail.index("MCN plan"))
+
+    def test_kb_version_trail(self):
+        kb = KnowledgeBase.objects.filter(kind="macro").first()
+        trail = self.crumbs(reverse("reviews:kb_version", args=[kb.pk, kb.version_number]))
+        self.assertIn(">KB</a>", trail)
+        self.assertIn(f">{kb.name}</a>", trail)
+        self.assertIn(f"v{kb.version_number}</strong>", trail)
+
+    def test_sidebar_note_removed(self):
+        self.assertNotContains(self.client.get(reverse("reviews:home")), "A little more prepared")

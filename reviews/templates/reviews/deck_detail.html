@@ -1,7 +1,8 @@
 {% extends "reviews/base.html" %}
 {% load static deck_format %}
 {% block title %}{{ deck.title }} · Deck Devil{% endblock %}
-{% block crumb %}{% if tab == 'questions' %}AI review{% else %}Presentation records{% endif %}{% endblock %}
+{% block crumb_trail %}{% url 'reviews:history' as u %}{% include "reviews/_crumb.html" with href=u label="Deck files" %}{% url 'reviews:deck_detail' deck.id as u %}{% include "reviews/_crumb.html" with href=u label=deck.title %}{% endblock %}
+{% block crumb %}{% if tab == 'questions' %}AI questions{% elif tab == 'records' %}Records{% else %}File details{% endif %}{% endblock %}
 {% block content %}
 <div class="page-head col">
   <a class="back" href="{% url 'reviews:history' %}">←&nbsp; All deck files</a>

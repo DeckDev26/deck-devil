@@ -1,6 +1,7 @@
 {% extends "reviews/base.html" %}
 {% block title %}Edit record · Deck Devil{% endblock %}
-{% block crumb %}Presentation records{% endblock %}
+{% block crumb_trail %}{% url 'reviews:history' as u %}{% include "reviews/_crumb.html" with href=u label="Deck files" %}{% url 'reviews:deck_detail' record.deck.id as u %}{% include "reviews/_crumb.html" with href=u label=record.deck.title %}{% url 'reviews:deck_detail' record.deck.id as d %}{% with d|add:"?tab=records" as u %}{% include "reviews/_crumb.html" with href=u label="Records" %}{% endwith %}{% endblock %}
+{% block crumb %}Edit record{% endblock %}
 {% block content %}
 <div class="page-head col">
   <a class="back" href="{% url 'reviews:deck_detail' record.deck.id %}?tab=records">←&nbsp; {{ record.deck.title }}</a>

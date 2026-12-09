@@ -1,6 +1,7 @@
 {% extends "reviews/base.html" %}
 {% block title %}{{ kb.name }} · Deck Devil{% endblock %}
-{% block crumb %}KB{% endblock %}
+{% block crumb_trail %}{% url 'reviews:kb_list' as u %}{% include "reviews/_crumb.html" with href=u label="KB" %}{% endblock %}
+{% block crumb %}{{ kb.name }}{% endblock %}
 {% block content %}
 <div class="page-head col">
   <a class="back" href="{% url 'reviews:kb_list' %}">←&nbsp; KB</a>

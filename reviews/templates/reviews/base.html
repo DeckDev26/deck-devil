@@ -25,10 +25,6 @@
       <a class="nav-item{% if active_nav == 'decks' %} is-active{% endif %}" href="{% url 'reviews:history' %}"{% if active_nav == 'decks' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="folder" %}<span>Deck files</span></a>
     </nav>
     <div class="sidebar-foot">
-      <div class="guidance">
-        <p class="guidance-title">A little more prepared.</p>
-        <p>Better questions.<br>Stronger presentations.</p>
-      </div>
       <a class="help{% if active_nav == 'help' %} is-active{% endif %}" href="{% url 'reviews:help' %}"{% if active_nav == 'help' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="help" %}<span>Help &amp; getting started</span></a>
       <p class="fineprint">Demo workspace · data sintetis</p>
     </div>
@@ -43,9 +39,9 @@
         <img class="brand-mascot" src="{% static 'reviews/img/deckdevil-mascot.svg' %}" alt="" width="147" height="97">
         <img class="brand-type" src="{% static 'reviews/img/deckdevil-typography.svg' %}" alt="Deck Devil" width="298" height="82">
       </a>
-      <div class="crumbs">
-        <span>Workspace</span>{% include "reviews/_icon.html" with name="chev" cls="icon-sm" %}<strong>{% block crumb %}Home{% endblock %}</strong>
-      </div>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="{% url 'reviews:home' %}">Workspace</a>{% block crumb_trail %}{% endblock %}{% include "reviews/_icon.html" with name="chev" cls="icon-sm" %}<strong aria-current="page">{% block crumb %}Home{% endblock %}</strong>
+      </nav>
       <div class="account"><span class="dot"></span><span>Demo workspace</span></div>
     </header>
 

@@ -1,6 +1,7 @@
 {% extends "reviews/base.html" %}
 {% block title %}{% if entry %}Edit{% else %}Tambah{% endif %} · {{ kb.name }} · Deck Devil{% endblock %}
-{% block crumb %}KB{% endblock %}
+{% block crumb_trail %}{% url 'reviews:kb_list' as u %}{% include "reviews/_crumb.html" with href=u label="KB" %}{% url 'reviews:kb_detail' kb.id as u %}{% include "reviews/_crumb.html" with href=u label=kb.name %}{% endblock %}
+{% block crumb %}{% if entry %}Edit{% else %}Tambah{% endif %}{% endblock %}
 {% block content %}
 <div class="page-head col">
   <a class="back" href="{% url 'reviews:kb_detail' kb.id %}">←&nbsp; {{ kb.name }}</a>
