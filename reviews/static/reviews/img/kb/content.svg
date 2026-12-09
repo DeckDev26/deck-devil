@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <circle cx="290" cy="120" r="110" fill="#f7e9e7"/>
+  <!-- ring light with creator -->
+  <circle cx="200" cy="90" r="44" stroke="#c2a063" stroke-width="10"/>
+  <path d="M200 134 v90" stroke="#b67c53" stroke-width="5" stroke-linecap="round"/>
+  <path d="M182 120 q18-18 36 0" stroke="#5a0f1d" stroke-width="3" fill="#f6ede5"/>
+  <circle cx="200" cy="86" r="16" fill="#f6ede5" stroke="#5a0f1d" stroke-width="3"/>
+  <!-- phone -->
+  <rect x="262" y="30" width="96" height="180" rx="16" fill="#5a0f1d"/>
+  <rect x="270" y="44" width="80" height="152" rx="8" fill="#8b1a2b"/>
+  <path d="M300 100 v40 l34-20z" fill="#fff"/>
+  <rect x="276" y="52" width="44" height="18" rx="5" fill="#a4161a"/>
+  <circle cx="284" cy="61" r="3" fill="#fff"/>
+  <text x="302" y="65" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="#fff">LIVE</text>
+  <g fill="#fff" opacity=".85"><rect x="278" y="172" width="44" height="6" rx="3"/><rect x="278" y="182" width="30" height="6" rx="3"/></g>
+  <!-- hearts -->
+  <g fill="#a4161a">
+    <path d="M372 150 c-8-10 -22-2 -14 10 l14 14 l14-14 c8-12 -6-20 -14-10z"/>
+    <path d="M378 112 c-5-6 -13-1 -8 6 l8 8 l8-8 c5-7 -3-12 -8-6z" opacity=".6"/>
+    <path d="M240 186 c-5-6 -13-1 -8 6 l8 8 l8-8 c5-7 -3-12 -8-6z" opacity=".5"/>
+  </g>
+</svg>

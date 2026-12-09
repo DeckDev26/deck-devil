@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <circle cx="300" cy="120" r="105" fill="#f7e9e7"/>
+  <!-- monthly bars -->
+  <g fill="#8b1a2b">
+    <rect x="200" y="140" width="30" height="80" rx="4" opacity=".55"/>
+    <rect x="242" y="110" width="30" height="110" rx="4" opacity=".7"/>
+    <rect x="284" y="86" width="30" height="134" rx="4" opacity=".85"/>
+    <rect x="326" y="80" width="30" height="140" rx="4"/>
+  </g>
+  <path d="M186 220 h184" stroke="#5a0f1d" stroke-width="4" stroke-linecap="round"/>
+  <!-- reference line the deck is matched against -->
+  <path d="M190 80 h180" stroke="#c2a063" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <!-- match badge -->
+  <circle cx="150" cy="80" r="30" fill="#fff" stroke="#c2a063" stroke-width="5"/>
+  <path d="M136 80 l10 10 l20-22" stroke="#8b1a2b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Inter,Arial,sans-serif" font-weight="800" font-size="14">
+    <rect x="210" y="24" width="62" height="28" rx="14" fill="#5a0f1d"/><text x="241" y="43" text-anchor="middle" fill="#fff">ADO</text>
+    <rect x="282" y="24" width="62" height="28" rx="14" fill="#c2a063"/><text x="313" y="43" text-anchor="middle" fill="#5a0f1d">ADG</text>
+  </g>
+</svg>

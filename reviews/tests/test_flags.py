@@ -156,3 +156,9 @@ class KBListDescriptionTests(TestCase):
         self.assertTrue(all(kb.description for kb in res.context["default_kbs"]))
         self.assertContains(res, "Angka acuan ADO dan ADG per bulan")
         self.assertContains(res, 'class="kb-desc"')
+
+    def test_each_default_kb_has_an_illustration(self):
+        res = self.client.get(reverse("reviews:kb_list"))
+        for kb in res.context["default_kbs"]:
+            self.assertTrue(kb.background.endswith(f"reviews/img/kb/{kb.kind}.svg"), kb.kind)
+        self.assertContains(res, "--kb-bg: url(")

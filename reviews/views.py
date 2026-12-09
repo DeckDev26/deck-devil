@@ -323,12 +323,15 @@ KB_DESCRIPTIONS = {
 
 
 def _kb_background(kind):
-    """Static URL of the card background if the image exists, else ''."""
+    """Static URL of the card illustration (a photo .jpg wins over the .svg), else ''."""
     from django.contrib.staticfiles import finders
     from django.templatetags.static import static
 
-    name = f"reviews/img/kb/{kind}.jpg"
-    return static(name) if finders.find(name) else ""
+    for ext in ("jpg", "svg"):
+        name = f"reviews/img/kb/{kind}.{ext}"
+        if finders.find(name):
+            return static(name)
+    return ""
 
 
 @require_GET

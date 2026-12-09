@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <circle cx="300" cy="110" r="105" fill="#f7e9e7"/>
+  <!-- shopping bag -->
+  <path d="M250 56 q0-40 34-40 q34 0 34 40" stroke="#5a0f1d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M222 56 h124 l12 140 h-148z" fill="#8b1a2b"/>
+  <path d="M222 56 h124 l3 34 h-130z" fill="#5a0f1d" opacity=".25"/>
+  <path d="M270 132 l10 10 l20-22" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- price tag: fees -->
+  <g transform="rotate(-18 160 110)">
+    <path d="M126 90 h54 l20 20 l-20 20 h-54z" fill="#c2a063"/>
+    <circle cx="182" cy="110" r="5" fill="#fff"/>
+    <text x="152" y="116" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#5a0f1d">fee</text>
+  </g>
+  <!-- parcel: logistics -->
+  <g transform="translate(330 168)">
+    <path d="M0 14 l28-14 l28 14 v34 l-28 14 l-28-14z" fill="#f6ede5" stroke="#b67c53" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M0 14 l28 14 l28-14 M28 28 v34" stroke="#b67c53" stroke-width="3"/>
+  </g>
+  <g stroke="#b67c53" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M290 212 h28"/><path d="M300 226 h22"/></g>
+</svg>

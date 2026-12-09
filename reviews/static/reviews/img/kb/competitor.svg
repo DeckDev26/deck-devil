@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <circle cx="290" cy="120" r="110" fill="#f7e9e7"/>
+  <!-- balance scale -->
+  <path d="M290 40 v160" stroke="#5a0f1d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M250 210 h80" stroke="#5a0f1d" stroke-width="8" stroke-linecap="round"/>
+  <path d="M200 70 l180 -14" stroke="#5a0f1d" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="290" cy="40" r="9" fill="#c2a063"/>
+  <path d="M200 70 l-24 60 M200 70 l24 60" stroke="#b67c53" stroke-width="2.5"/>
+  <path d="M168 130 h64 q-4 22 -32 22 q-28 0 -32 -22z" fill="#8b1a2b"/>
+  <path d="M380 56 l-24 60 M380 56 l24 60" stroke="#b67c53" stroke-width="2.5"/>
+  <path d="M348 116 h64 q-4 22 -32 22 q-28 0 -32 -22z" fill="#c2a063"/>
+  <text x="290" y="112" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#5a0f1d" stroke="#f7e9e7" stroke-width="6" paint-order="stroke">VS</text>
+  <!-- magnifier -->
+  <circle cx="140" cy="186" r="24" fill="#fff" stroke="#5a0f1d" stroke-width="6"/>
+  <path d="M158 204 l20 20" stroke="#5a0f1d" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#8b1a2b" stroke-width="4" stroke-linecap="round"><path d="M130 196 v-8"/><path d="M140 196 v-16"/><path d="M150 196 v-12"/></g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <circle cx="300" cy="130" r="105" fill="#f7e9e7"/>
+  <!-- reviewer -->
+  <path d="M258 236 q52-80 104 0" fill="#8b1a2b"/>
+  <circle cx="310" cy="128" r="30" fill="#f6ede5" stroke="#5a0f1d" stroke-width="4"/>
+  <g stroke="#5a0f1d" stroke-width="3"><circle cx="299" cy="126" r="8"/><circle cx="321" cy="126" r="8"/><path d="M307 126 h6"/></g>
+  <!-- question bubbles -->
+  <path d="M190 30 h90 a12 12 0 0 1 12 12 v38 a12 12 0 0 1 -12 12 h-54 l-18 16 v-16 h-18 a12 12 0 0 1 -12 -12 v-38 a12 12 0 0 1 12 -12z" fill="#8b1a2b"/>
+  <text x="235" y="76" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="38" font-weight="800" fill="#fff">?</text>
+  <path d="M330 20 h50 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-12 v12 l-14-12 h-24 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10z" fill="#c2a063"/>
+  <text x="355" y="54" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800" fill="#5a0f1d">?</text>
+  <!-- notepad -->
+  <g transform="translate(160 130) rotate(-8)">
+    <rect width="70" height="86" rx="8" fill="#fff" stroke="#b67c53" stroke-width="3"/>
+    <g stroke="#b67c53" stroke-width="3" stroke-linecap="round"><path d="M14 24 h42"/><path d="M14 40 h42"/><path d="M14 56 h28"/></g>
+    <path d="M44 66 l8 8 l14-16" stroke="#8b1a2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

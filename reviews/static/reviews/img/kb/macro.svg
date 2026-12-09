@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <circle cx="330" cy="70" r="90" fill="#f7e9e7"/>
+  <circle cx="250" cy="210" r="60" fill="#f6ede5"/>
+  <!-- rising economy line -->
+  <path d="M150 190 L200 160 L240 172 L290 120 L330 132 L380 70 L380 230 L150 230Z" fill="#8b1a2b" opacity=".12"/>
+  <path d="M150 190 L200 160 L240 172 L290 120 L330 132 L380 70" stroke="#8b1a2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M362 66 L382 68 L378 88" stroke="#8b1a2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff" stroke="#8b1a2b" stroke-width="3"><circle cx="200" cy="160" r="6"/><circle cx="290" cy="120" r="6"/><circle cx="330" cy="132" r="6"/></g>
+  <!-- coin stack -->
+  <g stroke="#b67c53" stroke-width="3" fill="#c2a063">
+    <ellipse cx="190" cy="214" rx="28" ry="9"/><ellipse cx="190" cy="202" rx="28" ry="9"/><ellipse cx="190" cy="190" rx="28" ry="9"/>
+  </g>
+  <text x="190" y="195" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#5a0f1d">Rp</text>
+  <!-- percent bubble: inflation and rates -->
+  <circle cx="250" cy="60" r="26" fill="#fff" stroke="#c2a063" stroke-width="4"/>
+  <text x="250" y="70" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800" fill="#8b1a2b">%</text>
+  <!-- calendar: shopping season -->
+  <g transform="translate(320 160)">
+    <rect width="60" height="54" rx="8" fill="#fff" stroke="#5a0f1d" stroke-width="3"/>
+    <rect width="60" height="16" rx="8" fill="#8b1a2b"/>
+    <text x="30" y="44" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" fill="#8b1a2b">12.12</text>
+  </g>
+</svg>
