@@ -12,6 +12,12 @@ that could change the decision.
 
 <br/>
 
+<a href="https://deck-devil-production.up.railway.app/"><img src="https://img.shields.io/badge/%F0%9F%98%88%20Try%20the%20live%20demo-deck--devil--production.up.railway.app-FF3B5C?style=for-the-badge" alt="Try the live demo"/></a>
+
+**🔗 Live demo: https://deck-devil-production.up.railway.app/**
+
+<br/>
+
 ![Python](https://img.shields.io/badge/Python-3.10%2B-8B1A2B?style=for-the-badge&logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-5.2-8B1A2B?style=for-the-badge&logo=django&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-local-8B1A2B?style=for-the-badge&logo=sqlite&logoColor=white)
