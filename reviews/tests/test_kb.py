@@ -164,7 +164,7 @@ class KBViewTests(TempUploadsMixin, TestCase):
         docs = {d["doc_id"]: d for d in self.macro.content["docs"]}
         self.assertEqual(docs[doc["doc_id"]]["title"], "Growth (edited)")
         self.assertEqual(len(docs), len(self.macro.versions.get(number=self.v).content["docs"]))
-        self.assertIn("Edited", self.macro.current_version.change_note)
+        self.assertIn("Mengubah", self.macro.current_version.change_note)
 
     def test_add_and_remove_document_with_undo(self):
         res = self.client.post(reverse("reviews:kb_entry_new", args=[self.macro.pk]),

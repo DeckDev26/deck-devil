@@ -112,8 +112,8 @@ class UploadTests(TempUploadsMixin, TestCase):
 
     def test_uses_charles_design_assets(self):
         res = self.client.get(reverse("reviews:home"))
-        self.assertContains(res, "reviews/css/app.css")
-        self.assertContains(res, "reviews/js/app.js")
+        self.assertContains(res, "reviews/app.css")
+        self.assertContains(res, "reviews/app.js")
         self.assertContains(res, 'list="id_reviewer-options"')
 
     def test_upload_error_keeps_typed_fields(self):
@@ -154,7 +154,7 @@ class DeckFilesTests(TempUploadsMixin, TestCase):
         deck = make_deck(self.a, result=demo_result())
         res = self.client.get(reverse("reviews:deck_detail", args=[deck.pk]))
         self.assertContains(res, "Number check")
-        self.assertContains(res, "MATCH")
+        self.assertContains(res, "angka cocok")
         self.assertContains(res, "Demo fixture")
         self.assertContains(res, "Belum dibahas")
 

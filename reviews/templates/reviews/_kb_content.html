@@ -1,42 +1,42 @@
-{# KB content. Needs: kb, content. Optional: editable (true on the active version page). #}
+{# KB content in Charles's style. Needs: kb, content. Optional: editable (true on the active version page). #}
 {% if kb.is_public %}
   {% for d in content.docs %}
-    <article class="card record entry" id="entry-{{ d.doc_id }}" data-filter-row="{{ d.title|lower }} {{ d.doc_id|lower }} {{ d.body|truncatechars:400|lower }}">
+    <article class="card kb-card entry" id="entry-{{ d.doc_id }}" data-filter-row="{{ d.title|lower }} {{ d.doc_id|lower }} {{ d.body|truncatechars:400|lower }}">
       <div class="entry-head">
         <div class="grow">
-          <p class="eyebrow accent">{{ d.doc_id }}</p>
-          <h3 class="h3">{{ d.title }}</h3>
-          <p class="meta-xs">{% if d.as_of %}As of {{ d.as_of }} · {% endif %}{{ d.body|wordcount }} words{% if d.source %} · Source: {{ d.source|truncatechars:80|urlize }}{% endif %}</p>
+          <p class="meta">{{ d.doc_id }}{% if d.as_of %} · per {{ d.as_of }}{% endif %} · {{ d.body|wordcount }} kata</p>
+          <h3>{{ d.title }}</h3>
+          {% if d.source %}<p class="meta-xs">Sumber: {{ d.source|truncatechars:80|urlize }}</p>{% endif %}
         </div>
         {% if editable %}
         <div class="entry-actions">
           <a class="btn btn-ghost btn-xs" href="{% url 'reviews:kb_entry_edit' kb.id d.doc_id %}">Edit</a>
           <form method="post" action="{% url 'reviews:kb_entry_remove' kb.id d.doc_id %}"
-                data-confirm="Remove “{{ d.title }}” from {{ kb.name }}? You can bring it back from the version history."
-                data-confirm-ok="Remove" data-prevent-double-submit>
+                data-confirm="Hapus “{{ d.title }}” dari {{ kb.name }}? Kamu bisa mengembalikannya dari riwayat versi."
+                data-confirm-ok="Hapus" data-prevent-double-submit>
             {% csrf_token %}<input type="hidden" name="expected_version" value="{{ kb.version_number }}">
-            <button class="btn btn-text-danger btn-xs" type="submit">Remove</button>
+            <button class="btn btn-text-danger btn-xs" type="submit">Hapus</button>
           </form>
         </div>
         {% endif %}
       </div>
       <details class="doc-body">
-        <summary class="link-strong xs">Preview</summary>
+        <summary class="link-strong xs">Lihat isi</summary>
         <pre class="doc-text">{{ d.body }}</pre>
       </details>
     </article>
   {% empty %}
-    <div class="card empty"><p class="empty-title">No documents yet.</p><p class="muted small">Add the first one: the AI reads it from the next review.</p></div>
+    <div class="card empty"><p class="empty-title">Belum ada dokumen.</p><p class="muted small">Tambahkan yang pertama; AI membacanya mulai review berikutnya.</p></div>
   {% endfor %}
 {% elif kb.kind == 'topline' %}
-  <div class="card">
-    <table class="table compact">
-      <thead><tr><th>MONTH</th><th>SCOPE</th><th>METRIC</th><th class="right">VALUE</th><th>UNIT</th></tr></thead>
+  <div class="card flush">
+    <table class="table">
+      <thead><tr><th>MONTH</th><th>SCOPE</th><th>METRIC</th><th>VALUE</th><th>UNIT</th></tr></thead>
       <tbody>
         {% for r in content.rows %}
-          <tr data-filter-row="{{ r.month }} {{ r.scope }} {{ r.metric }}"><td>{{ r.month }}</td><td>{{ r.scope }}</td><td>{{ r.metric }}</td><td class="right">{{ r.value }}</td><td class="muted">{{ r.unit }}</td></tr>
+          <tr data-filter-row="{{ r.month }} {{ r.scope }} {{ r.metric }}"><td>{{ r.month }}</td><td>{{ r.scope }}</td><td>{{ r.metric }}</td><td>{{ r.value }}</td><td>{{ r.unit }}</td></tr>
         {% empty %}
-          <tr><td colspan="5" class="muted">No rows.</td></tr>
+          <tr><td colspan="5" class="muted">Belum ada baris.</td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -45,23 +45,22 @@
   {% for item in content.items %}
     <article class="card record entry" id="entry-{{ item.key }}" data-filter-row="{{ item.text|lower }} {{ item.deck_title|lower }}">
       <div class="entry-head">
-        <p class="record-top grow"><span class="eyebrow accent">{% if item.origin == 'feedback' %}From presentation record{% else %}Added manually{% endif %}</span>
-          <span class="meta-xs">{% if item.deck_title %}{{ item.deck_title }}{% endif %}{% if item.presented_on %} · {{ item.presented_on }}{% endif %}</span></p>
+        <p class="meta grow">{% if item.origin == 'feedback' %}Dari presentation record{% if item.deck_title %} · {{ item.deck_title }}{% endif %}{% if item.presented_on %} · {{ item.presented_on }}{% endif %}{% else %}Ditambah manual{% endif %}</p>
         {% if editable %}
         <div class="entry-actions">
           <a class="btn btn-ghost btn-xs" href="{% url 'reviews:kb_entry_edit' kb.id item.key %}">Edit</a>
           <form method="post" action="{% url 'reviews:kb_entry_remove' kb.id item.key %}"
-                data-confirm="Remove this note from {{ kb.name }}? You can bring it back from the version history."
-                data-confirm-ok="Remove" data-prevent-double-submit>
+                data-confirm="Hapus catatan ini dari {{ kb.name }}? Kamu bisa mengembalikannya dari riwayat versi."
+                data-confirm-ok="Hapus" data-prevent-double-submit>
             {% csrf_token %}<input type="hidden" name="expected_version" value="{{ kb.version_number }}">
-            <button class="btn btn-text-danger btn-xs" type="submit">Remove</button>
+            <button class="btn btn-text-danger btn-xs" type="submit">Hapus</button>
           </form>
         </div>
         {% endif %}
       </div>
-      <div class="quote"><p>{{ item.text|linebreaksbr }}</p></div>
+      <div class="quote"><p class="human-label">HUMAN FEEDBACK</p><p>{{ item.text|linebreaksbr }}</p></div>
     </article>
   {% empty %}
-    <div class="card empty"><p class="empty-title">No notes yet.</p><p class="muted small">Notes appear here when you save a presentation record for this reviewer, or add one yourself.</p></div>
+    <div class="card empty"><p class="empty-title">Belum ada catatan.</p><p class="muted small">Catatan muncul di sini saat kamu menyimpan presentation record untuk reviewer ini, atau menambahkannya sendiri.</p></div>
   {% endfor %}
 {% endif %}

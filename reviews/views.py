@@ -157,7 +157,7 @@ def deck_feedback(request, deck_id):
             note=form.cleaned_data["note"],
         )
         version = kb_ops.sync_feedback(record, created=True)
-    messages.success(request, f"Saved. {record.reviewer.name}’s KB learned it (now v{version.number}).")
+    messages.success(request, f"Tersimpan. KB {record.reviewer.name} ikut belajar (sekarang v{version.number}).")
     return redirect(_deck_url(deck.pk, "records"))
 
 
@@ -177,7 +177,7 @@ def feedback_edit(request, feedback_id):
             record.note = form.cleaned_data["note"]
             record.save()
             kb_ops.sync_feedback(record, created=False, previous_reviewer_id=previous_reviewer_id)
-        messages.success(request, "Record updated. The reviewer’s KB saved it as a new version.")
+        messages.success(request, "Record diperbarui. KB reviewer menyimpannya sebagai versi baru.")
         return redirect(_deck_url(record.deck_id, "records"))
     status = 400 if request.method == "POST" else 200
     return render(request, "reviews/feedback_edit.html", {
@@ -278,7 +278,7 @@ def _offer_undo(request, kb, version):
     if version.number > 1:
         request.session["kb_undo"] = {
             "kb_id": kb.pk, "restore_to": version.number - 1, "expected": version.number,
-            "label": f"{kb.name} saved as v{version.number}",
+            "label": f"{kb.name} disimpan sebagai v{version.number}",
         }
 
 
@@ -318,7 +318,7 @@ def kb_entry_edit(request, kb_id, entry_id=None):
                                   "deck_title": ""})
             data["text"] = form.cleaned_data["text"]
             label = data["text"][:40]
-        verb = "Edited" if entry else "Added"
+        verb = "Mengubah" if entry else "Menambah"
         try:
             version = kb_ops.upsert_entry(kb, data, expected_number=form.cleaned_data["expected_version"],
                                           note=f"{verb} “{label}”")
@@ -351,7 +351,7 @@ def kb_entry_remove(request, kb_id, entry_id):
         expected = None
     label = (entry.get("title") or entry.get("text") or "")[:40]
     try:
-        version = kb_ops.remove_entry(kb, entry_id, expected_number=expected, note=f"Removed “{label}”")
+        version = kb_ops.remove_entry(kb, entry_id, expected_number=expected, note=f"Menghapus “{label}”")
     except kb_ops.KBError as exc:
         messages.error(request, str(exc))
     else:
@@ -445,7 +445,7 @@ def kb_restore(request, kb_id, number):
     except kb_ops.KBError as exc:
         messages.error(request, str(exc))
     else:
-        messages.success(request, f"Back to v{number}'s content (saved as v{version.number}). Nothing was lost.")
+        messages.success(request, f"Kembali ke isi v{number} (disimpan sebagai v{version.number}). Tidak ada yang hilang.")
     return redirect("reviews:kb_detail", kb_id=kb.pk)
 
 

@@ -1,26 +1,26 @@
-{# Presentation record fields (create + edit). Needs: form, reviewers, field_id. #}
-{% if form.errors %}
-<div class="form-error" role="alert"><ul>
-  {% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}
-  {% for field in form %}{% for e in field.errors %}<li>{{ field.label }}: {{ e }}</li>{% endfor %}{% endfor %}
-</ul></div>
-{% endif %}
+{# Presentation record fields (create + edit). Needs: form, reviewers, picker_id. Reviewer is a name field. #}
+{% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
 <div class="field">
-  <label for="{{ field_id }}-date">Presentation date</label>
-  <input class="input" type="date" name="presented_on" id="{{ field_id }}-date" required
-         value="{{ form.presented_on.value|date:'Y-m-d'|default:form.presented_on.value|default_if_none:'' }}">
+  <label for="{{ picker_id }}-date">Presentation date</label>
+  <input class="input" type="date" name="presented_on" id="{{ picker_id }}-date"
+         value="{{ form.presented_on.value|date:'Y-m-d'|default:form.presented_on.value|default_if_none:'' }}" required>
+  {% if form.presented_on.errors %}<div class="field-error" role="alert">{{ form.presented_on.errors }}</div>{% endif %}
 </div>
-{% include "reviews/_reviewer_field.html" with field_id=field_id|add:"-reviewer" %}
+
+{% include "reviews/_reviewer_field.html" with field_id=picker_id|add:"-reviewer" %}
+
 <div class="field">
-  <label for="{{ field_id }}-session">Session type</label>
-  <select class="input select" name="session_type" id="{{ field_id }}-session">
+  <label for="{{ picker_id }}-session">Session type</label>
+  <select class="input" name="session_type" id="{{ picker_id }}-session">
     {% for value, label in form.fields.session_type.choices %}
       <option value="{{ value }}" {% if form.session_type.value == value %}selected{% endif %}>{{ label }}</option>
     {% endfor %}
   </select>
 </div>
+
 <div class="field">
-  <label for="{{ field_id }}-note">Reviewer feedback</label>
-  <textarea class="input textarea" name="note" id="{{ field_id }}-note" rows="6" required
-            placeholder="What worked well? What could be clearer? Capture their feedback in their own words.">{{ form.note.value|default_if_none:'' }}</textarea>
+  <label for="{{ picker_id }}-note">Reviewer feedback</label>
+  <textarea class="input textarea" name="note" id="{{ picker_id }}-note" rows="5" required placeholder="What worked well? What could be clearer? Capture their feedback in their own words.">{{ form.note.value|default_if_none:'' }}</textarea>
+  {% if form.note.errors %}<div class="field-error" role="alert">{{ form.note.errors }}</div>{% endif %}
 </div>

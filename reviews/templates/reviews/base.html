@@ -3,39 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Deck Devil{% endblock %} · Deck Devil</title>
-  <link rel="stylesheet" href="{% static 'reviews/css/app.css' %}">
+  <title>{% block title %}Deck Devil{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'reviews/img/deckdevil-mascot.svg' %}">
+  <link rel="stylesheet" href="{% static 'reviews/app.css' %}">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<div class="nav-overlay" data-nav-overlay hidden></div>
 <div class="shell">
-  <aside class="sidebar" aria-label="Workspace">
-    <a class="brand" href="{% url 'reviews:home' %}">
-      <span class="brand-mark">{% include "reviews/_icon.html" with name="devil" %}</span>
-      <span class="brand-name">Deck Devil</span>
+  <aside class="sidebar" id="site-nav" aria-label="Sidebar">
+    <a class="brand" href="{% url 'reviews:home' %}" aria-label="Deck Devil, ke Home">
+      <img class="brand-mascot" src="{% static 'reviews/img/deckdevil-mascot.svg' %}" alt="" width="147" height="97">
+      <img class="brand-type" src="{% static 'reviews/img/deckdevil-typography.svg' %}" alt="Deck Devil" width="298" height="82">
     </a>
-    <nav class="nav" aria-label="Main">
-      <p class="eyebrow">Workspace</p>
-      <a class="nav-item{% if active_nav == 'home' %} is-active{% endif %}" href="{% url 'reviews:home' %}"{% if active_nav == 'home' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="home" %}Home</a>
-      <a class="nav-item{% if active_nav == 'kb' %} is-active{% endif %}" href="{% url 'reviews:kb_list' %}"{% if active_nav == 'kb' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="book" %}KB</a>
-      <a class="nav-item{% if active_nav == 'reviewers' %} is-active{% endif %}" href="{% url 'reviews:reviewers' %}"{% if active_nav == 'reviewers' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="users" %}Reviewers</a>
-      <a class="nav-item{% if active_nav == 'decks' %} is-active{% endif %}" href="{% url 'reviews:history' %}"{% if active_nav == 'decks' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="folder" %}Deck files</a>
+    <nav class="nav" aria-label="Workspace">
+      <p class="eyebrow">WORKSPACE</p>
+      <a class="nav-item{% if active_nav == 'home' %} is-active{% endif %}" href="{% url 'reviews:home' %}"{% if active_nav == 'home' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="home" %}<span>Home</span></a>
+      <a class="nav-item{% if active_nav == 'kb' %} is-active{% endif %}" href="{% url 'reviews:kb_list' %}"{% if active_nav == 'kb' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="book" %}<span>KB</span></a>
+      <a class="nav-item{% if active_nav == 'reviewers' %} is-active{% endif %}" href="{% url 'reviews:reviewers' %}"{% if active_nav == 'reviewers' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="users" %}<span>Reviewers</span></a>
+      <a class="nav-item{% if active_nav == 'decks' %} is-active{% endif %}" href="{% url 'reviews:history' %}"{% if active_nav == 'decks' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="folder" %}<span>Deck files</span></a>
     </nav>
     <div class="sidebar-foot">
       <div class="guidance">
         <p class="guidance-title">A little more prepared.</p>
         <p>Better questions.<br>Stronger presentations.</p>
       </div>
-      <a class="help{% if active_nav == 'help' %} is-active{% endif %}" href="{% url 'reviews:help' %}"{% if active_nav == 'help' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="help" %}Help &amp; getting started</a>
-      <p class="fineprint">DEMO WORKSPACE · DATA SINTETIS</p>
+      <a class="help{% if active_nav == 'help' %} is-active{% endif %}" href="{% url 'reviews:help' %}"{% if active_nav == 'help' %} aria-current="page"{% endif %}>{% include "reviews/_icon.html" with name="help" %}<span>Help &amp; getting started</span></a>
+      <p class="fineprint">Demo workspace · data sintetis</p>
     </div>
   </aside>
 
   <div class="main">
     <header class="topbar">
-      <p class="crumbs"><span>Workspace</span>{% include "reviews/_icon.html" with name="chev" cls="icon-sm" %}<strong>{% block crumb %}{% endblock %}</strong></p>
-      <p class="account"><span class="dot" aria-hidden="true"></span>Demo workspace</p>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Buka menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <a class="brand-bar" href="{% url 'reviews:home' %}" aria-label="Deck Devil, ke Home">
+        <img class="brand-mascot" src="{% static 'reviews/img/deckdevil-mascot.svg' %}" alt="" width="147" height="97">
+        <img class="brand-type" src="{% static 'reviews/img/deckdevil-typography.svg' %}" alt="Deck Devil" width="298" height="82">
+      </a>
+      <div class="crumbs">
+        <span>Workspace</span>{% include "reviews/_icon.html" with name="chev" cls="icon-sm" %}<strong>{% block crumb %}Home{% endblock %}</strong>
+      </div>
+      <div class="account"><span class="dot"></span><span>Demo workspace</span></div>
     </header>
-    <main class="page">
+
+    <main class="page" id="main">
       {% block content %}{% endblock %}
     </main>
   </div>
@@ -45,7 +58,7 @@
   <div class="toast toast-{{ message.tags }}" role="status" data-toast>
     <span class="toast-icon" aria-hidden="true">{% if message.tags == 'error' %}!{% elif message.tags == 'info' %}i{% else %}✓{% endif %}</span>
     <p class="grow">{{ message }}</p>
-    <button class="toast-close" type="button" aria-label="Dismiss" data-toast-close>×</button>
+    <button class="toast-close" type="button" aria-label="Tutup" data-toast-close>×</button>
   </div>
   {% endfor %}
   {% if undo %}
@@ -56,35 +69,35 @@
       {% csrf_token %}<input type="hidden" name="expected_version" value="{{ undo.expected }}">
       <button class="toast-action" type="submit">Undo</button>
     </form>
-    <button class="toast-close" type="button" aria-label="Dismiss" data-toast-close>×</button>
+    <button class="toast-close" type="button" aria-label="Tutup" data-toast-close>×</button>
   </div>
   {% endif %}
 </div>
 
 <dialog class="confirm" id="confirm-dialog" aria-labelledby="confirm-text">
-  <p class="confirm-title">Are you sure?</p>
+  <p class="confirm-title">Yakin?</p>
   <p id="confirm-text" class="muted small"></p>
   <div class="action-row">
-    <button class="btn btn-ghost btn-sm" type="button" value="cancel" data-confirm-cancel>Keep it</button>
-    <button class="btn btn-danger btn-sm" type="button" value="ok" data-confirm-ok-btn>Remove</button>
+    <button class="btn btn-ghost btn-sm" type="button" data-confirm-cancel>Batal</button>
+    <button class="btn btn-danger btn-sm" type="button" data-confirm-ok-btn>Lanjut</button>
   </div>
 </dialog>
 
 <div class="processing" id="processing" hidden aria-live="assertive" role="dialog" aria-modal="true" aria-labelledby="processing-title">
   <div class="processing-card">
-    <span class="mascot" aria-hidden="true">{% include "reviews/_icon.html" with name="devil" cls="icon-xl" %}</span>
+    <img class="mascot" src="{% static 'reviews/img/deckdevil-mascot.svg' %}" alt="" width="88" height="58">
     <p class="h2" id="processing-title">The devil is reading your deck…</p>
     <ol class="steps-live">
-      <li data-step>Reading slides, tables and charts</li>
-      <li data-step>Checking numbers against the Topline KB</li>
-      <li data-step>Remembering what this reviewer asked before</li>
-      <li data-step>Looking up the knowledge bases</li>
-      <li data-step>Writing the questions that could change the decision</li>
+      <li data-step>Membaca slide, tabel, dan chart</li>
+      <li data-step>Mencocokkan angka dengan Topline KB</li>
+      <li data-step>Mengingat pertanyaan reviewer ini sebelumnya</li>
+      <li data-step>Membuka knowledge base</li>
+      <li data-step>Menulis pertanyaan yang bisa mengubah keputusan</li>
     </ol>
-    <p class="meta-xs" data-processing-hint>Usually under a minute. Please keep this tab open.</p>
+    <p class="meta-xs" data-processing-hint>Biasanya kurang dari satu menit. Jangan tutup tab ini.</p>
   </div>
 </div>
 
-<script src="{% static 'reviews/js/app.js' %}" defer></script>
+<script src="{% static 'reviews/app.js' %}" defer></script>
 </body>
 </html>

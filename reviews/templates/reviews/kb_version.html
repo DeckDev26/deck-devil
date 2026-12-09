@@ -1,26 +1,27 @@
 {% extends "reviews/base.html" %}
-{% block title %}{{ kb.name }} v{{ version.number }}{% endblock %}
+{% block title %}{{ kb.name }} v{{ version.number }} · Deck Devil{% endblock %}
 {% block crumb %}KB{% endblock %}
 {% block content %}
 <div class="page-head col">
   <a class="back" href="{% url 'reviews:kb_detail' kb.id %}">←&nbsp; {{ kb.name }}</a>
-  <h1 class="h1-lg">{{ kb.name }} · v{{ version.number }}</h1>
-  <p class="meta">{{ version.get_source_display }} · {{ version.created_at|date:"M j, Y H:i" }}{% if version.change_note %} · {{ version.change_note }}{% endif %}{% if version.restored_from_number %} · copied from v{{ version.restored_from_number }}{% endif %}</p>
+  <div>
+    <h1 class="h1-lg">{{ kb.name }} · v{{ version.number }}</h1>
+    <p class="meta">{{ version.get_source_display }} · {{ version.created_at|date:"j M Y H:i" }}{% if version.change_note %} · {{ version.change_note }}{% endif %}{% if version.restored_from_number %} · dari v{{ version.restored_from_number }}{% endif %}</p>
+  </div>
 </div>
 
 {% if is_current %}
-  <p class="banner"><strong>This is the active version.</strong></p>
+  <p class="status status--ready">Ini versi aktif</p>
 {% elif not kb.is_archived %}
-  <form class="banner" method="post" action="{% url 'reviews:kb_restore' kb.id version.number %}" data-prevent-double-submit>
+  <form method="post" class="card" action="{% url 'reviews:kb_restore' kb.id version.number %}" data-prevent-double-submit>
     {% csrf_token %}
     <input type="hidden" name="expected_version" value="{{ kb.version_number }}">
-    <div class="grow">
-      <p class="banner-title">Restore this version?</p>
-      <p class="meta-xs">Copies v{{ version.number }} into a new version v{{ kb.version_number|add:1 }}. No version is deleted.</p>
-    </div>
-    <button class="btn btn-primary btn-sm" type="submit" data-loading-text="Restoring…">Restore v{{ version.number }}</button>
+    <p class="meta">Restore menyalin isi v{{ version.number }} menjadi versi baru v{{ kb.version_number|add:1 }}. Versi lain tidak dihapus.</p>
+    <div class="action-row"><button type="submit" class="btn btn-primary btn-sm" data-loading-text="Memulihkan…">Restore versi ini</button></div>
   </form>
 {% endif %}
 
-<section class="records">{% include "reviews/_kb_content.html" %}</section>
+<div class="stack">
+  {% include "reviews/_kb_content.html" %}
+</div>
 {% endblock %}

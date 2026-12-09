@@ -1,43 +1,42 @@
 {% extends "reviews/base.html" %}
-{% block title %}Help{% endblock %}
-{% block crumb %}Help &amp; getting started{% endblock %}
+{% block title %}Help · Deck Devil{% endblock %}
+{% block crumb %}Help{% endblock %}
 {% block content %}
 <section class="welcome">
-  <p class="eyebrow accent">Help &amp; getting started</p>
-  <h1 class="h1-lg">Be harder on your deck than your manager will be.</h1>
-  <p class="muted">Deck Devil checks the logic and evidence in your deck before the meeting. All data in this demo is fictional.</p>
+  <p class="eyebrow accent">HELP &amp; GETTING STARTED</p>
+  <h1 class="h1-lg">Help &amp; getting started</h1>
+  <p class="muted">Deck Devil menguji logika dan bukti di deck sebelum dibawa ke rapat. Semua data di demo ini fiktif.</p>
 </section>
 
 <div class="guides">
   <article class="card guide">
-    <p class="guide-top"><span class="eyebrow accent">Step 01</span></p>
-    <h2 class="h3">Upload your deck</h2>
-    <p class="muted small">On <a class="link-strong" href="{% url 'reviews:home' %}">Home</a>, choose a .pptx (max. 15 MB, 30 slides), write the business question, and pick the reviewer the deck is for. That reviewer’s past notes are read by the AI.</p>
+    <p class="guide-top"><span class="eyebrow accent">Step 1</span></p>
+    <h2 class="h3">Upload deck</h2>
+    <p class="muted small">Di <a class="link" href="{% url 'reviews:home' %}">Home</a>, pilih file .pptx (maks. 15 MB, 30 slide), tulis business question, dan pilih reviewer yang akan menerima deck ini. Catatan lama reviewer itu ikut dibaca AI.</p>
   </article>
   <article class="card guide">
-    <p class="guide-top"><span class="eyebrow accent">Step 02</span></p>
-    <h2 class="h3">Read the review</h2>
-    <p class="muted small">The deck page shows the <strong>Number check</strong> (slide numbers vs Topline numbers) and up to 10 questions that could change the decision. “Demo fixture” means a fixed example, not AI.</p>
+    <p class="guide-top"><span class="eyebrow accent">Step 2</span></p>
+    <h2 class="h3">Baca hasil review</h2>
+    <p class="muted small">Halaman deck menampilkan <strong>Number check</strong> (angka di deck dicocokkan dengan Topline KB; yang perlu diperbaiki muncul paling atas) dan sampai 10 pertanyaan yang bisa mengubah keputusan. Centang pertanyaan yang sudah bisa kamu jawab untuk melihat kesiapanmu. Label <em>Demo fixture</em> berarti hasilnya contoh tetap, bukan AI.</p>
   </article>
   <article class="card guide">
-    <p class="guide-top"><span class="eyebrow accent">Step 03</span></p>
-    <h2 class="h3">Capture the conversation</h2>
-    <p class="muted small">After presenting, save the date, reviewer, session and their feedback under Presentation records. It updates that reviewer’s KB as a new version.</p>
+    <p class="guide-top"><span class="eyebrow accent">Step 3</span></p>
+    <h2 class="h3">Simpan presentation record</h2>
+    <p class="muted small">Setelah presentasi, buka tab Presentation records dan simpan tanggal, reviewer, jenis sesi, dan feedback mereka. Record otomatis masuk ke KB reviewer itu sebagai versi baru.</p>
+  </article>
+  <article class="card guide">
+    <p class="guide-top"><span class="eyebrow accent">Step 4</span></p>
+    <h2 class="h3">Kelola KB</h2>
+    <p class="muted small">Menu <a class="link" href="{% url 'reviews:kb_list' %}">KB</a> berisi 5 KB default (Makro ekonomi, Shopee KB, Content &amp; Creator KB, Competitor KB, Topline numbers) dan KB per reviewer. Setiap dokumen atau catatan punya tombol Edit dan Remove sendiri; setelah menyimpan ada tombol <strong>Undo</strong>, dan setiap versi lama bisa dipulihkan. KB default tidak bisa dihapus; KB reviewer hanya bisa diarsipkan dengan konfirmasi.</p>
   </article>
 </div>
 
-<div class="split">
-  <article class="card">
-    <h2 class="h3">Knowledge bases</h2>
-    <p class="small"><a class="link-strong" href="{% url 'reviews:kb_list' %}">KB</a> holds 4 default KBs (Makro ekonomi, Shopee KB, Competitor KB, Topline numbers) and one KB per reviewer. Each update is a new version; old versions can be restored. Default KBs cannot be removed; reviewer KBs can only be archived with a typed confirmation.</p>
-  </article>
-  <article class="card tint">
-    <h2 class="h3">Demo limits</h2>
-    <ul class="bullets small">
-      <li>Do not upload real decks, internal numbers or real reviewer notes.</li>
-      <li>Numbers inside images or unsupported charts are marked “unverified”.</li>
-      <li>A matching number does not prove business impact.</li>
-    </ul>
-  </article>
-</div>
+<section class="card tint">
+  <h2 class="h2">Batasan demo</h2>
+  <ul class="plain-list">
+    <li>Jangan upload deck asli, angka internal, atau catatan reviewer sungguhan.</li>
+    <li>Angka dalam gambar atau chart yang tidak didukung ditandai "belum bisa diverifikasi".</li>
+    <li>Kecocokan angka tidak membuktikan dampak bisnis.</li>
+  </ul>
+</section>
 {% endblock %}

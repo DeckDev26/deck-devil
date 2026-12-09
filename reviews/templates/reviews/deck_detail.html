@@ -1,14 +1,14 @@
 {% extends "reviews/base.html" %}
-{% load deck_format %}
-{% block title %}{{ deck.title }}{% endblock %}
-{% block crumb %}{% if tab == 'records' %}Presentation records{% elif tab == 'file' %}File details{% else %}AI review{% endif %}{% endblock %}
+{% load static deck_format %}
+{% block title %}{{ deck.title }} · Deck Devil{% endblock %}
+{% block crumb %}{% if tab == 'questions' %}AI review{% else %}Presentation records{% endif %}{% endblock %}
 {% block content %}
 <div class="page-head col">
   <a class="back" href="{% url 'reviews:history' %}">←&nbsp; All deck files</a>
   <div class="page-head">
     <div>
-      <h1 class="h1-lg">{% if tab == 'questions' %}A fresh perspective on your deck{% else %}{{ deck.title }}{% endif %}</h1>
-      <p class="meta">{% if tab == 'questions' %}Questions that could change the decision, before you present.{% else %}{{ deck.original_filename|default:"–" }} &nbsp;·&nbsp; {{ deck.slide_count }} slides &nbsp;·&nbsp; Uploaded {{ deck.uploaded_at|date:"M j, Y" }}{% endif %}</p>
+      <h1 class="h1-lg">{{ deck.title }}</h1>
+      <p class="meta">{{ deck.original_filename }} &nbsp;·&nbsp; {{ deck.slide_count }} slides &nbsp;·&nbsp; Uploaded {{ deck.uploaded_at|date:"j M Y H:i" }}{% if deck.category %} &nbsp;·&nbsp; {{ deck.category }}{% endif %}</p>
     </div>
     {% if tab == 'questions' %}
       <a class="btn btn-ghost btn-sm" href="?tab=records">View deck records ↗</a>
@@ -18,7 +18,7 @@
   </div>
 </div>
 
-<nav class="tabs" aria-label="Deck sections">
+<nav class="tabs" aria-label="Deck">
   <a href="?tab=questions"{% if tab == 'questions' %} class="is-active" aria-current="page"{% endif %}>AI questions &nbsp;({{ deck.findings|length }})</a>
   <a href="?tab=records"{% if tab == 'records' %} class="is-active" aria-current="page"{% endif %}>Presentation records &nbsp;({{ records|length }})</a>
   <a href="?tab=file"{% if tab == 'file' %} class="is-active" aria-current="page"{% endif %}>File details</a>
@@ -29,71 +29,55 @@
     <span class="file-tile file-label">PPT</span>
     <div class="grow">
       <p class="deck-title lg">{{ deck.title }}</p>
-      <p class="meta-xs">{{ deck.original_filename|default:"–" }} &nbsp;·&nbsp; {{ deck.slide_count }} slides &nbsp;·&nbsp; Uploaded {{ deck.uploaded_at|date:"M j, Y" }} &nbsp;·&nbsp; for {{ deck.reviewer.name }}</p>
-      <p class="meta-xs">Business question: {{ deck.business_question }}</p>
+      <p class="meta-xs">{{ deck.original_filename }} &nbsp;·&nbsp; {{ deck.slide_count }} slides{% if deck.business_question %} &nbsp;·&nbsp; {{ deck.business_question }}{% endif %}</p>
     </div>
-    {% if deck.status == 'ready' %}<span class="pill pill-ready pill-lg">✓&nbsp; Review complete</span>
-    {% elif deck.status == 'failed' %}<span class="pill pill-failed pill-lg">Review failed</span>
-    {% else %}<span class="pill pill-lg">Processing…</span>{% endif %}
+    <span class="status status--{{ deck.status }}">{% if deck.status == 'ready' %}✓&nbsp; {% endif %}{{ deck.get_status_display }}{% if deck.reviewed_at %} · {{ deck.reviewed_at|date:"j M Y H:i" }}{% endif %}</span>
   </div>
 
   {% if deck.is_demo %}
-    <p class="banner demo" role="note"><strong>Demo fixture</strong>&nbsp; Hasil tetap untuk uji tampilan, bukan review AI dari file ini.</p>
+    <p class="demo-label" role="note">Demo fixture — hasil tetap untuk uji tampilan, bukan review AI dari file ini.</p>
   {% endif %}
-
   {% if deck.status == 'failed' %}
-    <div class="form-error" role="alert">
-      <p>{{ deck.error_message }}</p>
-      {% if deck.can_retry %}
+    <div class="form-error" role="alert">{{ deck.error_message }}</div>
+    {% if deck.can_retry %}
       <form method="post" action="{% url 'reviews:deck_retry' deck.id %}" data-prevent-double-submit>
-        {% csrf_token %}<button class="btn btn-primary btn-sm" type="submit" data-loading-text="Processing…">Retry</button>
+        {% csrf_token %}<button type="submit" class="btn btn-primary btn-sm" data-loading-text="Processing…">Retry</button>
       </form>
-      {% endif %}
-    </div>
+    {% endif %}
   {% endif %}
+  {% for w in deck.warnings %}<p class="warning">{{ w }}</p>{% endfor %}
 
-  {% for w in deck.warnings %}<p class="banner warn">{{ w }}</p>{% endfor %}
-
-  <section class="checks" aria-labelledby="checks-h">
+  <section aria-labelledby="topline-h" class="stack">
     <div class="section-head">
-      <div><h2 class="h3" id="checks-h">Number check</h2><p class="meta-xs">Numbers on your slides, matched against the Topline KB. A match verifies the number, not the cause.</p></div>
+      <div>
+        <h2 class="h3" id="topline-h">Number check</h2>
+        <p class="meta-xs">Angka di deck dicocokkan dengan Topline KB. Cocok berarti angkanya benar, bukan berarti dampaknya terbukti.</p>
+      </div>
       {% with cc=deck.check_counts %}
       <p class="check-summary">
-        {% if cc.mismatch %}<span class="pill pill-mismatch pill-lg pulse">{{ cc.mismatch }} to fix</span>{% endif %}
-        {% if cc.match %}<span class="pill pill-match pill-lg">{{ cc.match }} match</span>{% endif %}
-        {% if cc.unverified %}<span class="pill pill-unverified pill-lg">{{ cc.unverified }} unverified</span>{% endif %}
+        {% if cc.mismatch %}<span class="pill pill-mismatch pill-lg pulse">{{ cc.mismatch }} perlu diperbaiki</span>{% endif %}
+        {% if cc.match %}<span class="pill pill-match pill-lg">{{ cc.match }} cocok</span>{% endif %}
+        {% if cc.unverified %}<span class="pill pill-unverified pill-lg">{{ cc.unverified }} belum bisa dicek</span>{% endif %}
       </p>
       {% endwith %}
     </div>
     {% for c in deck.sorted_checks %}{% if c.status != 'match' %}
-      <div class="card check-card check-{{ c.status }}">
-        <p class="q-head"><span class="pill pill-{{ c.status }}">{{ c.status|upper }}</span>
-          <span class="eyebrow">{{ c.scope|default:"?" }} · {{ c.metric|default:"?" }} · {{ c.month|default:"?" }}{% if c.slide_no %} · Slide {{ c.slide_no }}{% endif %}</span></p>
-        <p class="check-values">
-          <span><span class="meta-xs">Deck</span><strong>{{ c.declared_value|default:"–" }}</strong></span>
-          <span><span class="meta-xs">Topline KB</span><strong>{{ c.reference_value|readable|default:"–" }}</strong></span>
-          <span><span class="meta-xs">Last year</span><strong>{{ c.prior_value|readable|default:"–" }}</strong></span>
-          <span><span class="meta-xs">YoY</span><strong>{% if c.computed_yoy_pct %}{{ c.computed_yoy_pct }}%{% else %}–{% endif %}</strong></span>
-        </p>
+      <div class="card nc nc--{{ c.status }}">
+        <p><span class="nc-status">{{ c.status }}</span> &nbsp;·&nbsp; {{ c.scope|default:"?" }} · {{ c.metric|default:"?" }} · {{ c.month|default:"?" }}{% if c.slide_no %} · Slide {{ c.slide_no }}{% endif %}</p>
+        <p>Deck: <strong>{{ c.declared_value|default:"–" }}</strong> · Topline KB: <strong>{{ c.reference_value|readable|default:"–" }}</strong> · Tahun lalu: {{ c.prior_value|readable|default:"–" }} · YoY: <strong>{% if c.computed_yoy_pct %}{{ c.computed_yoy_pct }}%{% else %}–{% endif %}</strong></p>
         {% if c.reason %}<p class="meta-xs">{{ c.reason }}</p>{% endif %}
       </div>
     {% endif %}{% empty %}
-      <p class="meta">No top-line numbers found on the slides. That is fine: the questions below still apply.</p>
+      <p class="muted">Tidak ada angka topline di slide. Tidak apa-apa: pertanyaan di bawah tetap berlaku.</p>
     {% endfor %}
     {% if deck.check_counts.match %}
     <details class="matches"{% if not deck.check_counts.mismatch and not deck.check_counts.unverified %} open{% endif %}>
-      <summary class="link-strong small">✓ {{ deck.check_counts.match }} number{{ deck.check_counts.match|pluralize }} match the Topline KB — show</summary>
-      <div class="checks">
+      <summary class="link-strong small">✓ {{ deck.check_counts.match }} angka cocok dengan Topline KB — lihat</summary>
+      <div class="stack">
       {% for c in deck.sorted_checks %}{% if c.status == 'match' %}
-      <div class="card check-card check-{{ c.status }}">
-        <p class="q-head"><span class="pill pill-{{ c.status }}">{{ c.status|upper }}</span>
-          <span class="eyebrow">{{ c.scope|default:"?" }} · {{ c.metric|default:"?" }} · {{ c.month|default:"?" }}{% if c.slide_no %} · Slide {{ c.slide_no }}{% endif %}</span></p>
-        <p class="check-values">
-          <span><span class="meta-xs">Deck</span><strong>{{ c.declared_value|default:"–" }}</strong></span>
-          <span><span class="meta-xs">Topline KB</span><strong>{{ c.reference_value|readable|default:"–" }}</strong></span>
-          <span><span class="meta-xs">Last year</span><strong>{{ c.prior_value|readable|default:"–" }}</strong></span>
-          <span><span class="meta-xs">YoY</span><strong>{% if c.computed_yoy_pct %}{{ c.computed_yoy_pct }}%{% else %}–{% endif %}</strong></span>
-        </p>
+      <div class="card nc nc--{{ c.status }}">
+        <p><span class="nc-status">{{ c.status }}</span> &nbsp;·&nbsp; {{ c.scope|default:"?" }} · {{ c.metric|default:"?" }} · {{ c.month|default:"?" }}{% if c.slide_no %} · Slide {{ c.slide_no }}{% endif %}</p>
+        <p>Deck: <strong>{{ c.declared_value|default:"–" }}</strong> · Topline KB: <strong>{{ c.reference_value|readable|default:"–" }}</strong> · Tahun lalu: {{ c.prior_value|readable|default:"–" }} · YoY: <strong>{% if c.computed_yoy_pct %}{{ c.computed_yoy_pct }}%{% else %}–{% endif %}</strong></p>
         {% if c.reason %}<p class="meta-xs">{{ c.reason }}</p>{% endif %}
       </div>
       {% endif %}{% endfor %}
@@ -102,44 +86,44 @@
     {% endif %}
   </section>
 
-  <div class="section-head">
-    <div>
-      <h2 class="h3">Your feedback questions</h2>
-      <p class="meta-xs">Rehearse them. Tick each one you can answer before the meeting.</p>
+  <section aria-labelledby="findings-h" class="stack">
+    <div class="section-head">
+      <div>
+        <h2 class="h3" id="findings-h">Your feedback questions</h2>
+        <p class="meta-xs">Latih jawabannya. Centang setiap pertanyaan yang sudah bisa kamu jawab.</p>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-ghost btn-sm" type="button" data-copy-questions>Copy all questions</button>
+        <p class="eyebrow">AI-GENERATED{% if deck.is_demo %} &nbsp;·&nbsp; DEMO FIXTURE{% endif %}</p>
+      </div>
     </div>
-    <div class="action-row">
-      <button class="btn btn-ghost btn-sm" type="button" data-copy-questions>Copy all questions</button>
-      <p class="eyebrow">AI-generated{% if deck.is_demo %} · demo fixture{% endif %}</p>
+    {% if deck.findings %}
+    <div class="readiness" data-readiness="deck-{{ deck.id }}-{{ deck.reviewed_at|date:'U' }}" data-total="{{ deck.findings|length }}">
+      <div class="readiness-bar"><span class="readiness-fill" data-readiness-fill></span></div>
+      <p class="small" data-readiness-label>0 dari {{ deck.findings|length }} siap</p>
     </div>
-  </div>
-  {% if deck.findings %}
-  <div class="readiness" data-readiness="deck-{{ deck.id }}-{{ deck.reviewed_at|date:'U' }}" data-total="{{ deck.findings|length }}">
-    <div class="readiness-bar"><span class="readiness-fill" data-readiness-fill></span></div>
-    <p class="small" data-readiness-label>0 of {{ deck.findings|length }} ready</p>
-  </div>
-  {% endif %}
-  <ol class="questions" id="question-list">
-    {% for f in deck.findings %}
-    <li class="card q" data-question="{{ forloop.counter }}">
-      <p class="q-head"><span class="q-n">{{ forloop.counter|stringformat:"02d" }}</span><span class="eyebrow">{{ f.category }}</span><span class="pill pill-{{ f.priority }}">{{ f.priority }}</span></p>
-      <p class="q-text">{{ f.question }}</p>
-      <p class="meta-xs">{% if f.anchor_kind == 'slide' and f.slide_no %}Slide {{ f.slide_no }}{% else %}Belum dibahas{% endif %}{% if f.source_ids %} · Sumber: {{ f.source_ids|join:", " }}{% endif %}</p>
-      <details class="q-more">
-        <summary class="link-strong xs">Why it matters</summary>
-        <p class="small"><strong>Dampak:</strong> {{ f.decision_impact }}</p>
-        <p class="small"><strong>Bukti yang dibutuhkan:</strong> {{ f.evidence_needed }}</p>
-        {% if f.claim_excerpt %}<p class="quote small">{{ f.claim_excerpt }}</p>{% endif %}
-      </details>
-      <label class="ready-toggle"><input type="checkbox" data-ready-toggle="{{ forloop.counter }}"><span>I can answer this</span></label>
-    </li>
-    {% empty %}
-    <li class="card"><p class="muted">Belum ada pertanyaan.</p></li>
-    {% endfor %}
-  </ol>
+    {% endif %}
+    <ol class="questions" id="question-list">
+      {% for f in deck.findings %}
+      <li class="card q">
+        <p class="q-head"><span class="q-n">{{ forloop.counter|stringformat:"02d" }}</span><span class="priority priority--{{ f.priority }}">{{ f.priority }}</span><span class="eyebrow">{{ f.category }}</span></p>
+        <p class="q-text">{{ f.question }}</p>
+        <p class="meta-xs">{% if f.anchor_kind == 'slide' and f.slide_no %}Slide {{ f.slide_no }}{% else %}Belum dibahas{% endif %}</p>
+        <p class="q-detail"><strong>Dampak:</strong> {{ f.decision_impact }}</p>
+        <p class="q-detail"><strong>Bukti yang dibutuhkan:</strong> {{ f.evidence_needed }}</p>
+        {% if f.claim_excerpt %}<blockquote class="claim">{{ f.claim_excerpt }}</blockquote>{% endif %}
+        {% if f.source_ids %}<p class="meta-xs">Sumber: {{ f.source_ids|join:", " }}</p>{% endif %}
+        <label class="ready-toggle"><input type="checkbox" data-ready-toggle="{{ forloop.counter }}"><span>Aku bisa menjawab ini</span></label>
+      </li>
+      {% empty %}
+      <li class="muted">Belum ada pertanyaan.</li>
+      {% endfor %}
+    </ol>
+  </section>
 
   <div class="celebrate" data-celebrate hidden role="status">
-    <span class="mascot happy" aria-hidden="true">{% include "reviews/_icon.html" with name="devil" cls="icon-xl" %}</span>
-    <div><p class="banner-title">You’re ready to walk in.</p><p class="meta-xs">Every question has an answer. The devil approves (reluctantly).</p></div>
+    <img class="mascot happy" src="{% static 'reviews/img/deckdevil-mascot.svg' %}" alt="" width="72" height="48">
+    <div><p class="banner-title">You’re ready to walk in.</p><p class="meta-xs">Semua pertanyaan sudah punya jawaban. The devil approves (reluctantly).</p></div>
   </div>
 
   <div class="banner">
@@ -147,66 +131,62 @@
       <p class="banner-title">The conversation doesn’t end here.</p>
       <p class="meta-xs">After you present, save the date, reviewer, and feedback in your deck records.</p>
     </div>
-    <a class="btn btn-primary btn-sm" href="?tab=records#feedback-form">Add presentation feedback&nbsp; +</a>
+    <a class="btn btn-primary btn-sm" href="?tab=records">Add presentation feedback&nbsp; +</a>
   </div>
 
-{% else %}
-<div class="split split-records">
-  <section class="records" aria-label="Tab content">
-    {% if tab == 'records' %}
+{% elif tab == 'records' %}
+  <div class="split split-records">
+    <section class="records" aria-labelledby="records-h">
       <div class="section-head">
-        <h2 class="h3">Every presentation is a step forward.</h2>
+        <h2 class="h3" id="records-h">Every presentation is a step forward.</h2>
         <p class="meta-xs">Newest first</p>
       </div>
       {% for r in records %}
-      <article class="card record">
-        <p class="record-top"><span class="eyebrow accent">{{ r.presented_on|date:"M d, Y" }}</span><span class="meta">{{ r.get_session_type_display }}</span></p>
-        <p class="record-who"><a href="{% url 'reviews:reviewer_detail' r.reviewer.id %}"><strong>{{ r.reviewer.name }}</strong></a>{% if r.reviewer.role %}<span class="meta-xs">&nbsp;·&nbsp; {{ r.reviewer.role }}</span>{% endif %}</p>
-        <div class="quote"><p class="human-label">HUMAN FEEDBACK</p><p>{{ r.note|linebreaksbr }}</p></div>
-        <p class="record-foot"><span class="meta-xs">Saved {{ r.created_at|date:"M j, H:i" }}{% if r.was_edited %} · edited {{ r.updated_at|date:"M j, H:i" }}{% endif %}</span>
-          <a class="link-strong xs" href="{% url 'reviews:feedback_edit' r.id %}">Edit record</a></p>
-      </article>
+        <article class="card record">
+          <p class="record-top"><span class="eyebrow accent">{{ r.presented_on|date:"M d, Y" }}</span><span class="meta">{{ r.get_session_type_display }}</span></p>
+          <p class="record-who"><a href="{% url 'reviews:reviewer_detail' r.reviewer.id %}"><strong>{{ r.reviewer.name }}</strong></a>{% if r.reviewer.role %}<span class="meta-xs">&nbsp;·&nbsp; {{ r.reviewer.role }}</span>{% endif %}</p>
+          <div class="quote"><p class="human-label">HUMAN FEEDBACK</p><p>{{ r.note|linebreaksbr }}</p></div>
+          <p class="record-foot"><span class="meta-xs">Disimpan {{ r.created_at|date:"j M Y H:i" }}{% if r.was_edited %} · diedit {{ r.updated_at|date:"j M Y H:i" }}{% endif %}</span><a class="link-strong xs" href="{% url 'reviews:feedback_edit' r.id %}">Edit record</a></p>
+        </article>
       {% empty %}
-      <div class="card"><p class="muted">No presentation records yet. Save the first one using the form.</p></div>
+        <div class="card"><p class="muted">Belum ada presentation record. Simpan yang pertama lewat form di samping.</p></div>
       {% endfor %}
-    {% else %}
-      <div class="card">
-        <h2 class="h3">File details</h2>
-        <dl class="dl">
-          <dt>File name</dt><dd>{{ deck.original_filename|default:"–" }}</dd>
-          <dt>Slides</dt><dd>{{ deck.slide_count }}</dd>
-          <dt>Uploaded</dt><dd>{{ deck.uploaded_at|date:"M j, Y H:i" }}</dd>
-          <dt>Reviewed</dt><dd>{{ deck.reviewed_at|date:"M j, Y H:i"|default:"–" }}</dd>
-          <dt>Category</dt><dd>{{ deck.category|default:"–" }}</dd>
-          <dt>Business question</dt><dd>{{ deck.business_question }}</dd>
-          <dt>Prepared for</dt><dd><a class="link-strong" href="{% url 'reviews:reviewer_detail' deck.reviewer.id %}">{{ deck.reviewer.name }}</a></dd>
-          <dt>Status</dt><dd>{{ deck.get_status_display }}{% if deck.is_demo %} · Demo fixture{% endif %}</dd>
-        </dl>
-      </div>
-    {% endif %}
-  </section>
+    </section>
 
-  <aside class="capture">
-    <form class="card" id="feedback-form" method="post" action="{% url 'reviews:deck_feedback' deck.id %}" data-prevent-double-submit novalidate>
-      {% csrf_token %}
-      <div>
-        <h2 class="h2">Capture the conversation</h2>
-        <p class="meta">Add feedback after you present. Keep it connected to this deck.</p>
+    <aside class="capture" aria-labelledby="capture-h">
+      <form class="card" id="feedback-form" method="post" action="{% url 'reviews:deck_feedback' deck.id %}" data-prevent-double-submit novalidate>
+        {% csrf_token %}
+        <div>
+          <h2 class="h2" id="capture-h">Capture the conversation</h2>
+          <p class="meta">Add feedback after you present. Keep it connected to this deck.</p>
+        </div>
+        {% include "reviews/_record_fields.html" with form=record_form picker_id="record-reviewer" %}
+        <div class="action-row">
+          <button type="submit" class="btn btn-primary btn-sm grow" data-loading-text="Menyimpan…">Save presentation record</button>
+        </div>
+        <p class="meta-xs">Saved records appear in this deck’s presentation history and update the reviewer’s KB.</p>
+      </form>
+      <div class="banner tip">
+        <div>
+          <p class="banner-title">Make feedback useful.</p>
+          <p class="small">Ask for specifics: which slide, what felt unclear, and what would make the story stronger?</p>
+        </div>
       </div>
-      {% include "reviews/_record_fields.html" with form=record_form field_id="record" %}
-      <div class="action-row">
-        <button class="btn btn-primary btn-sm grow" type="submit" data-loading-text="Saving…">Save presentation record</button>
-        <a class="btn btn-ghost btn-sm" href="?tab={{ tab }}">Cancel</a>
-      </div>
-      <p class="meta-xs">Saved records appear in this deck’s history and update the reviewer’s KB.</p>
-    </form>
-    <div class="banner tip">
-      <div>
-        <p class="banner-title">Make feedback useful.</p>
-        <p class="small">Ask for specifics: which slide, what felt unclear, and what would make the story stronger?</p>
-      </div>
-    </div>
-  </aside>
-</div>
+    </aside>
+  </div>
+
+{% else %}
+  <div class="card">
+    <h2 class="h3">File details</h2>
+    <dl class="dl">
+      <dt>File</dt><dd>{{ deck.original_filename }}</dd>
+      <dt>Slides</dt><dd>{{ deck.slide_count }}</dd>
+      <dt>Business question</dt><dd>{{ deck.business_question }}</dd>
+      <dt>Prepared for</dt><dd><a class="link" href="{% url 'reviews:reviewer_detail' deck.reviewer.id %}">{{ deck.reviewer.name }}</a></dd>
+      <dt>Status</dt><dd>{{ deck.get_status_display }}</dd>
+      <dt>Uploaded</dt><dd>{{ deck.uploaded_at|date:"j M Y H:i" }}</dd>
+      <dt>Reviewed</dt><dd>{{ deck.reviewed_at|date:"j M Y H:i"|default:"–" }}</dd>
+    </dl>
+  </div>
 {% endif %}
 {% endblock %}

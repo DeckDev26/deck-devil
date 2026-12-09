@@ -175,7 +175,7 @@ def restore_version(kb, number, *, expected_number=None):
     if number == kb.version_number:
         raise KBError("Ini sudah versi yang aktif.")
     return create_version(
-        kb, old.content, source=Source.RESTORE, change_note=f"Restored v{number}",
+        kb, old.content, source=Source.RESTORE, change_note=f"Memulihkan v{number}",
         expected_number=expected_number, restored_from_number=number,
     )
 

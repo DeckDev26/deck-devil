@@ -1,28 +1,35 @@
 {% extends "reviews/base.html" %}
-{% block title %}Edit {{ kb.name }}{% endblock %}
+{% block title %}Edit {{ kb.name }} · Deck Devil{% endblock %}
 {% block crumb %}KB{% endblock %}
 {% block content %}
 <div class="page-head col">
   <a class="back" href="{% url 'reviews:kb_detail' kb.id %}">←&nbsp; {{ kb.name }}</a>
-  <h1 class="h1-lg">Edit {{ kb.name }}</h1>
-  <p class="meta">Paste or edit the table as CSV. Saving creates v{{ kb.version_number|add:1 }}; you can undo right after.</p>
+  <div>
+    <h1 class="h1-lg">Edit {{ kb.name }}</h1>
+    <p class="meta">Mulai dari v{{ kb.version_number }}. Menyimpan membuat v{{ kb.version_number|add:1 }}; setelahnya ada tombol Undo.</p>
+  </div>
 </div>
-<form class="card editor" method="post" novalidate data-prevent-double-submit data-unsaved-guard>
+
+<form method="post" class="stack" novalidate data-prevent-double-submit data-unsaved-guard>
   {% csrf_token %}
   {{ meta_form.expected_version }}
-  {% if meta_form.non_field_errors %}<div class="form-error" role="alert"><ul>{% for e in meta_form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
-  <div class="field">
-    <label for="id_csv_text">CSV: month,scope,metric,value,unit</label>
-    <textarea class="input textarea mono tall" name="csv_text" id="id_csv_text" spellcheck="false">{{ body_form.csv_text.value|default_if_none:'' }}</textarea>
-    {% if body_form.csv_text.errors %}<p class="field-error" role="alert">{{ body_form.csv_text.errors|join:" " }}</p>{% endif %}
+  {% if meta_form.non_field_errors %}<div class="form-error" role="alert">{{ meta_form.non_field_errors }}</div>{% endif %}
+  <div class="card">
+    <div class="field">
+      <label for="id_csv_text">Topline CSV (month,scope,metric,value,unit)</label>
+      <textarea class="input textarea mono tall" name="csv_text" id="id_csv_text" rows="20" spellcheck="false">{{ body_form.csv_text.value|default_if_none:'' }}</textarea>
+      {% if body_form.csv_text.errors %}<div class="field-error" role="alert">{{ body_form.csv_text.errors }}</div>{% endif %}
+    </div>
   </div>
-  <div class="field">
-    <label for="id_change_note">What changed? <span class="meta-xs">(optional)</span></label>
-    <input class="input" type="text" name="change_note" id="id_change_note" maxlength="255" value="{{ meta_form.change_note.value|default_if_none:'' }}">
-  </div>
-  <div class="action-row">
-    <button class="btn btn-primary" type="submit" data-loading-text="Saving…">Save table</button>
-    <a class="btn btn-ghost" href="{% url 'reviews:kb_detail' kb.id %}">Cancel</a>
+  <div class="card">
+    <div class="field">
+      <label for="id_change_note">Catatan perubahan <span class="meta-xs">(opsional)</span></label>
+      <input class="input" type="text" name="change_note" id="id_change_note" maxlength="255" value="{{ meta_form.change_note.value|default_if_none:'' }}">
+    </div>
+    <div class="action-row">
+      <button type="submit" class="btn btn-primary btn-sm" data-loading-text="Menyimpan…">Simpan tabel</button>
+      <a class="btn btn-ghost btn-sm" href="{% url 'reviews:kb_detail' kb.id %}">Batal</a>
+    </div>
   </div>
 </form>
 {% endblock %}

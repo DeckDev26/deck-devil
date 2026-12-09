@@ -31,7 +31,7 @@ Restart `runserver` after adding a new template folder: Django only scans app te
 2. **Map each frame to its template** (section 4). Keep template names and locations.
 3. **Replace placeholder data with the template variables** in section 5. Never hard-code sample names, numbers or questions from the Figma mock (Maya Chen, "Q1 product strategy", "10 questions", …).
 4. **Keep every form field `name`, the `{% csrf_token %}`, form `action` URLs and the `data-*` hooks** (section 6). Class names, HTML structure and CSS are yours.
-5. **Styles** go in `reviews/static/reviews/css/app.css` (theme tokens at the top). Icons as SVG in `reviews/static/reviews/icons/`, rendered with `_icon.html`. Follow `handbook/DESIGN.md` for accessibility.
+5. **Styles** go in `reviews/static/reviews/app.css` (theme tokens at the top). Icons as SVG in `reviews/static/reviews/icons/`, rendered with `_icon.html`. Follow `handbook/DESIGN.md` for accessibility.
 6. **Check** (section 8), then commit on `feat/upload-history`.
 
 ### Things the design must still show (backend already provides them)
@@ -64,7 +64,7 @@ Restart `runserver` after adding a new template folder: Django only scans app te
 | Archive reviewer KB (typed confirmation) | `GET+POST /kb/<id>/archive/`, `POST /kb/<id>/unarchive/` | `reviews/kb_archive.html` |
 | Help & getting started | `GET /help/` | `reviews/help.html` |
 
-Shared partials: `_reviewer_field.html` (name input + datalist), `_record_fields.html`, `_kb_content.html`, `_form_errors.html`, `_icon.html` (`{% include "reviews/_icon.html" with name="home" %}`, SVGs in `static/reviews/icons/`). Styles: `static/reviews/css/app.css` (Charles's Deck Devil theme); script: `static/reviews/js/app.js`. Every page sets `{% block title %}` and `{% block crumb %}` (topbar breadcrumb). Use `{% url %}` names, never hard-coded paths: `reviews:home`, `deck_create`, `history`, `deck_detail`, `deck_feedback`, `deck_retry`, `feedback_edit`, `reviewers`, `reviewer_detail`, `kb_list`, `kb_detail`, `kb_edit`, `kb_version`, `kb_restore`, `kb_archive`, `kb_unarchive`, `help`.
+Shared partials: `_reviewer_field.html` (name input + datalist), `_record_fields.html`, `_kb_content.html`, `_form_errors.html`, `_icon.html` (`{% include "reviews/_icon.html" with name="home" %}`, SVGs in `static/reviews/icons/`). Styles: `static/reviews/app.css` (Charles's Deck Devil theme); script: `static/reviews/app.js`. Every page sets `{% block title %}` and `{% block crumb %}` (topbar breadcrumb). Use `{% url %}` names, never hard-coded paths: `reviews:home`, `deck_create`, `history`, `deck_detail`, `deck_feedback`, `deck_retry`, `feedback_edit`, `reviewers`, `reviewer_detail`, `kb_list`, `kb_detail`, `kb_edit`, `kb_version`, `kb_restore`, `kb_archive`, `kb_unarchive`, `help`.
 
 The Figma mock has no drawer any more: the old History drawer was replaced by the deck page.
 
