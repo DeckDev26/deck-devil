@@ -1,34 +1,54 @@
 {% extends "reviews/base.html" %}
 {% block title %}{{ reviewer.name }} · Deck Devil{% endblock %}
+{% block crumb %}Reviewers{% endblock %}
 {% block content %}
-<a href="{% url 'reviews:reviewers' %}">← Reviewers</a>
-<h1>{{ reviewer.name }}</h1>
-<p class="meta">{{ reviewer.role|default:"Role belum diisi" }}</p>
+<div class="page-head col">
+  <a class="back" href="{% url 'reviews:reviewers' %}">←&nbsp; Reviewers</a>
+  <div>
+    <h1 class="h1-lg">{{ reviewer.name }}</h1>
+    <p class="meta">{{ reviewer.role|default:"Role belum diisi" }}</p>
+  </div>
+</div>
 
 {% if kb %}
-  <p><a href="{% url 'reviews:kb_detail' kb.id %}">{{ kb.name }}</a> · v{{ kb.version_number }} · {{ kb.entry_count }} item{% if kb.is_archived %} · diarsipkan{% endif %}</p>
+  <div class="banner">
+    <div class="grow">
+      <p class="banner-title"><a href="{% url 'reviews:kb_detail' kb.id %}">{{ kb.name }}</a></p>
+      <p class="meta-xs">v{{ kb.version_number }} · {{ kb.entry_count }} item{% if kb.is_archived %} · diarsipkan{% endif %}</p>
+    </div>
+    <a class="link-strong small" href="{% url 'reviews:kb_detail' kb.id %}">Open KB &nbsp;→</a>
+  </div>
 {% else %}
-  <p class="meta">KB reviewer dibuat otomatis dari presentation record pertama.</p>
+  <p class="muted">KB reviewer dibuat otomatis dari presentation record pertama.</p>
 {% endif %}
 
-<form method="post" class="card" novalidate>
-  {% csrf_token %}
-  <h2>Edit reviewer</h2>
-  <label for="id_name">Name</label>
-  <input type="text" name="name" id="id_name" maxlength="120" value="{{ form.name.value|default_if_none:'' }}" required>
-  {% if form.name.errors %}<div class="field-error" role="alert">{{ form.name.errors }}</div>{% endif %}
-  <label for="id_role">Role</label>
-  <input type="text" name="role" id="id_role" maxlength="120" value="{{ form.role.value|default_if_none:'' }}">
-  <button type="submit">Save</button>
-</form>
+<div class="split">
+  <section class="grow-1 stack" aria-labelledby="rec-h">
+    <h2 class="h3" id="rec-h">Presentation records</h2>
+    {% for r in records %}
+      <article class="card record">
+        <p class="record-top"><span class="eyebrow accent">{{ r.presented_on|date:"M d, Y" }}</span><span class="meta">{{ r.get_session_type_display }}</span></p>
+        <p class="meta"><a class="link" href="{% url 'reviews:deck_detail' r.deck.id %}?tab=records">{{ r.deck.title }}</a></p>
+        <div class="quote"><p class="human-label">HUMAN FEEDBACK</p><p>{{ r.note|linebreaksbr }}</p></div>
+      </article>
+    {% empty %}
+      <p class="muted">Belum ada record.</p>
+    {% endfor %}
+  </section>
 
-<h2>Presentation records</h2>
-{% for r in records %}
-  <article class="record">
-    <p class="meta">{{ r.presented_on|date:"M d, Y" }} · {{ r.get_session_type_display }} · <a href="{% url 'reviews:deck_detail' r.deck.id %}?tab=records">{{ r.deck.title }}</a></p>
-    <p>{{ r.note|linebreaksbr }}</p>
-  </article>
-{% empty %}
-  <p class="meta">Belum ada record.</p>
-{% endfor %}
+  <form method="post" class="card" style="max-width: 420px; flex: 1 1 0;" novalidate>
+    {% csrf_token %}
+    <h2 class="h2">Edit reviewer</h2>
+    <div class="field">
+      <label for="id_name">Name</label>
+      <input class="input" type="text" name="name" id="id_name" maxlength="120" value="{{ form.name.value|default_if_none:'' }}" required>
+      {% if form.name.errors %}<div class="field-error" role="alert">{{ form.name.errors }}</div>{% endif %}
+    </div>
+    <div class="field">
+      <label for="id_role">Role</label>
+      <input class="input" type="text" name="role" id="id_role" maxlength="120" value="{{ form.role.value|default_if_none:'' }}">
+    </div>
+    <div class="action-row"><button type="submit" class="btn btn-primary btn-sm">Save</button></div>
+  </form>
+</div>
 {% endblock %}

@@ -1,20 +1,27 @@
 {% extends "reviews/base.html" %}
 {% block title %}{{ kb.name }} v{{ version.number }} · Deck Devil{% endblock %}
+{% block crumb %}KB{% endblock %}
 {% block content %}
-<a href="{% url 'reviews:kb_detail' kb.id %}">← {{ kb.name }}</a>
-<h1>{{ kb.name }} · v{{ version.number }}</h1>
-<p class="meta">{{ version.get_source_display }} · {{ version.created_at|date:"j M Y H:i" }}{% if version.change_note %} · {{ version.change_note }}{% endif %}{% if version.restored_from_number %} · dari v{{ version.restored_from_number }}{% endif %}</p>
+<div class="page-head col">
+  <a class="back" href="{% url 'reviews:kb_detail' kb.id %}">←&nbsp; {{ kb.name }}</a>
+  <div>
+    <h1 class="h1-lg">{{ kb.name }} · v{{ version.number }}</h1>
+    <p class="meta">{{ version.get_source_display }} · {{ version.created_at|date:"j M Y H:i" }}{% if version.change_note %} · {{ version.change_note }}{% endif %}{% if version.restored_from_number %} · dari v{{ version.restored_from_number }}{% endif %}</p>
+  </div>
+</div>
 
 {% if is_current %}
-  <p><strong>Ini versi aktif.</strong></p>
+  <p class="status status--ready">Ini versi aktif</p>
 {% elif not kb.is_archived %}
-  <form method="post" action="{% url 'reviews:kb_restore' kb.id version.number %}" data-prevent-double-submit>
+  <form method="post" class="card" action="{% url 'reviews:kb_restore' kb.id version.number %}" data-prevent-double-submit>
     {% csrf_token %}
     <input type="hidden" name="expected_version" value="{{ kb.version_number }}">
     <p class="meta">Restore menyalin isi v{{ version.number }} menjadi versi baru v{{ kb.version_number|add:1 }}. Versi lain tidak dihapus.</p>
-    <button type="submit" data-loading-text="Memulihkan…">Restore versi ini</button>
+    <div class="action-row"><button type="submit" class="btn btn-primary btn-sm" data-loading-text="Memulihkan…">Restore versi ini</button></div>
   </form>
 {% endif %}
 
-{% include "reviews/_kb_content.html" %}
+<div class="stack">
+  {% include "reviews/_kb_content.html" %}
+</div>
 {% endblock %}

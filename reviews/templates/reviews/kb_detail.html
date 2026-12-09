@@ -1,40 +1,48 @@
 {% extends "reviews/base.html" %}
 {% block title %}{{ kb.name }} · Deck Devil{% endblock %}
+{% block crumb %}KB{% endblock %}
 {% block content %}
-<a href="{% url 'reviews:kb_list' %}">← KB</a>
-<h1>{{ kb.name }}</h1>
-<p class="meta">{{ kb.get_kind_display }} · versi aktif v{{ kb.version_number }}{% if kb.reviewer %} · <a href="{% url 'reviews:reviewer_detail' kb.reviewer.id %}">{{ kb.reviewer.name }}</a>{% endif %}</p>
+<div class="page-head col">
+  <a class="back" href="{% url 'reviews:kb_list' %}">←&nbsp; KB</a>
+  <div class="page-head">
+    <div>
+      <h1 class="h1-lg">{{ kb.name }}</h1>
+      <p class="meta">{{ kb.get_kind_display }} · versi aktif v{{ kb.version_number }}{% if kb.reviewer %} · <a class="link" href="{% url 'reviews:reviewer_detail' kb.reviewer.id %}">{{ kb.reviewer.name }}</a>{% endif %}</p>
+    </div>
+    {% if not kb.is_archived %}
+    <div class="action-row">
+      <a class="btn btn-primary btn-sm" href="{% url 'reviews:kb_edit' kb.id %}">Update KB</a>
+      {% if kb.can_archive %}<a class="btn btn-ghost btn-sm" href="{% url 'reviews:kb_archive' kb.id %}">Arsipkan…</a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
 
 {% if kb.is_archived %}
-  <div class="warning" role="note">
+  <div class="warning stack" role="note">
     <p>Diarsipkan {{ kb.archived_at|date:"j M Y H:i" }}. Alasan: {{ kb.archive_reason }}</p>
     <p>KB ini tidak dikirim ke AI. Semua versinya tetap tersimpan.</p>
-    <form method="post" action="{% url 'reviews:kb_unarchive' kb.id %}">{% csrf_token %}<button type="submit">Pulihkan KB</button></form>
+    <form method="post" action="{% url 'reviews:kb_unarchive' kb.id %}">{% csrf_token %}<button type="submit" class="btn btn-ghost btn-sm">Pulihkan KB</button></form>
   </div>
-{% else %}
-  <p>
-    <a class="btn-primary" href="{% url 'reviews:kb_edit' kb.id %}">Update KB</a>
-    {% if kb.can_archive %}<a href="{% url 'reviews:kb_archive' kb.id %}">Arsipkan…</a>{% endif %}
-  </p>
 {% endif %}
 
-<div class="two-col">
-  <section aria-labelledby="content-h">
-    <h2 id="content-h">Isi versi aktif</h2>
+<div class="split">
+  <section class="grow-1 stack" aria-labelledby="content-h">
+    <h2 class="h3" id="content-h">Isi versi aktif</h2>
     {% include "reviews/_kb_content.html" %}
   </section>
-  <section aria-labelledby="versions-h">
-    <h2 id="versions-h">Riwayat versi</h2>
+  <aside class="card grow-1 versions-card" aria-labelledby="versions-h" style="max-width: 420px;">
+    <h2 class="h3" id="versions-h">Riwayat versi</h2>
     <ol class="versions" reversed>
       {% for v in versions %}
         <li>
-          <a href="{% url 'reviews:kb_version' kb.id v.number %}">v{{ v.number }}</a>
+          <a class="link" href="{% url 'reviews:kb_version' kb.id v.number %}">v{{ v.number }}</a>
           {% if v.number == kb.version_number %}<strong>(aktif)</strong>{% endif %}
           · {{ v.get_source_display }} · {{ v.created_at|date:"j M Y H:i" }}
           {% if v.change_note %}<br><span class="meta">{{ v.change_note }}</span>{% endif %}
         </li>
       {% endfor %}
     </ol>
-  </section>
+  </aside>
 </div>
 {% endblock %}

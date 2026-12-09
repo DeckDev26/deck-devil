@@ -6,27 +6,29 @@
       <h3>{{ c.title }}</h3>
       <p>{{ c.summary }}</p>
       {% if c.implication %}<p><em>Implikasi (inferensi):</em> {{ c.implication }}</p>{% endif %}
-      <p class="meta"><a href="{{ c.source_url }}" rel="noopener noreferrer" target="_blank">Sumber</a></p>
+      <p class="meta"><a class="link" href="{{ c.source_url }}" rel="noopener noreferrer" target="_blank">Sumber ↗</a></p>
     </article>
   {% empty %}
     <p class="meta">Belum ada kartu. Tambahkan lewat Update KB.</p>
   {% endfor %}
 {% elif kb.kind == 'topline' %}
-  <table class="table">
-    <thead><tr><th>Month</th><th>Scope</th><th>Metric</th><th>Value</th><th>Unit</th></tr></thead>
-    <tbody>
-      {% for r in content.rows %}
-        <tr><td>{{ r.month }}</td><td>{{ r.scope }}</td><td>{{ r.metric }}</td><td>{{ r.value }}</td><td>{{ r.unit }}</td></tr>
-      {% empty %}
-        <tr><td colspan="5">Belum ada baris.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <div class="card flush">
+    <table class="table">
+      <thead><tr><th>MONTH</th><th>SCOPE</th><th>METRIC</th><th>VALUE</th><th>UNIT</th></tr></thead>
+      <tbody>
+        {% for r in content.rows %}
+          <tr><td>{{ r.month }}</td><td>{{ r.scope }}</td><td>{{ r.metric }}</td><td>{{ r.value }}</td><td>{{ r.unit }}</td></tr>
+        {% empty %}
+          <tr><td colspan="5" class="muted">Belum ada baris.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 {% else %}
   {% for item in content.items %}
-    <article class="record">
+    <article class="card record">
       <p class="meta">{% if item.origin == 'feedback' %}Dari presentation record{% if item.deck_title %} · {{ item.deck_title }}{% endif %}{% if item.presented_on %} · {{ item.presented_on }}{% endif %}{% else %}Ditambah manual{% endif %}</p>
-      <p>{{ item.text|linebreaksbr }}</p>
+      <div class="quote"><p class="human-label">HUMAN FEEDBACK</p><p>{{ item.text|linebreaksbr }}</p></div>
     </article>
   {% empty %}
     <p class="meta">Belum ada item.</p>
