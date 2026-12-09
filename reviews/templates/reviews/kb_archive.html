@@ -1,20 +1,31 @@
 {% extends "reviews/base.html" %}
-{% block title %}Arsipkan {{ kb.name }} · Deck Devil{% endblock %}
+{% block title %}Archive {{ kb.name }}{% endblock %}
+{% block crumb %}KB{% endblock %}
 {% block content %}
-<a href="{% url 'reviews:kb_detail' kb.id %}">← {{ kb.name }}</a>
-<h1>Arsipkan {{ kb.name }}?</h1>
-<div class="warning" role="note">
-  <p>KB yang diarsipkan tidak lagi dikirim ke AI untuk review reviewer ini.</p>
-  <p>Tidak ada yang dihapus: {{ kb.versions.count }} versi tetap tersimpan dan KB bisa dipulihkan kapan saja.</p>
+<div class="page-head col">
+  <a class="back" href="{% url 'reviews:kb_detail' kb.id %}">←&nbsp; {{ kb.name }}</a>
+  <h1 class="h1-lg">Archive {{ kb.name }}?</h1>
 </div>
-<form method="post" novalidate class="card">
+<div class="banner warn">
+  <div>
+    <p class="banner-title">Archived KBs are no longer sent to the AI for this reviewer.</p>
+    <p class="meta-xs">Nothing is deleted: all {{ kb.versions.count }} version{{ kb.versions.count|pluralize }} stay, and you can restore the KB at any time.</p>
+  </div>
+</div>
+<form class="card narrow" method="post" novalidate data-prevent-double-submit>
   {% csrf_token %}
-  {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
-  <label for="id_typed_name">Ketik <strong>{{ kb.name }}</strong> untuk konfirmasi</label>
-  <input type="text" name="typed_name" id="id_typed_name" autocomplete="off" value="{{ form.typed_name.value|default_if_none:'' }}" required>
-  <label for="id_reason">Alasan (min. 10 karakter)</label>
-  <textarea name="reason" id="id_reason" rows="3" required>{{ form.reason.value|default_if_none:'' }}</textarea>
-  <button type="submit" class="btn-danger">Arsipkan KB</button>
-  <a href="{% url 'reviews:kb_detail' kb.id %}">Cancel</a>
+  {% include "reviews/_form_errors.html" %}
+  <div class="field">
+    <label for="id_typed_name">Type <strong>{{ kb.name }}</strong> to confirm</label>
+    <input class="input" type="text" name="typed_name" id="id_typed_name" autocomplete="off" value="{{ form.typed_name.value|default_if_none:'' }}" required>
+  </div>
+  <div class="field">
+    <label for="id_reason">Reason (at least 10 characters)</label>
+    <textarea class="input textarea" name="reason" id="id_reason" rows="3" required>{{ form.reason.value|default_if_none:'' }}</textarea>
+  </div>
+  <div class="action-row">
+    <button class="btn btn-danger btn-sm" type="submit" data-loading-text="Archiving…">Archive KB</button>
+    <a class="btn btn-ghost btn-sm" href="{% url 'reviews:kb_detail' kb.id %}">Cancel</a>
+  </div>
 </form>
 {% endblock %}

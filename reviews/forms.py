@@ -53,32 +53,30 @@ def validate_pptx_upload(upload):
 
 
 class ReviewerChoiceMixin:
-    """Pick an existing reviewer (scoped by workspace) or type a new name."""
-
-    reviewer_required_message = "Pilih reviewer atau tambah reviewer baru."
+    """One text field: type an existing reviewer's name (matched by normalized
+    name inside this workspace) or a new name to add one (CONTRACTS.md v0.2)."""
 
     def _scope_reviewers(self, workspace_key):
         self.workspace_key = workspace_key
-        self.fields["reviewer"].queryset = Reviewer.objects.filter(workspace_key=workspace_key)
 
-    def _clean_reviewer_choice(self, cleaned):
-        reviewer = cleaned.get("reviewer")
-        new_name = (cleaned.get("new_reviewer_name") or "").strip()
-        if reviewer and new_name:
-            raise forms.ValidationError("Pilih reviewer yang ada atau tambah baru, bukan keduanya.")
-        if not reviewer and not new_name and "reviewer" not in self.errors:
-            raise forms.ValidationError(self.reviewer_required_message)
-        cleaned["new_reviewer_name"] = new_name
-        return cleaned
+    def clean_reviewer(self):
+        name = re.sub(r"\s+", " ", self.cleaned_data.get("reviewer") or "").strip()
+        if not name:
+            raise forms.ValidationError("Pilih reviewer atau ketik nama reviewer baru.")
+        return name
+
+    def existing_reviewer(self):
+        return Reviewer.objects.filter(
+            workspace_key=self.workspace_key,
+            normalized_name=normalize_reviewer_name(self.cleaned_data["reviewer"]),
+        ).first()
 
     def resolve_reviewer(self):
-        """Existing reviewer, or the one matching the new name (reused if duplicate)."""
-        if self.cleaned_data.get("reviewer"):
-            return self.cleaned_data["reviewer"]
+        """The workspace reviewer with this name, created if new."""
         return Reviewer.get_or_create_by_name(
             self.workspace_key,
-            self.cleaned_data["new_reviewer_name"],
-            role=(self.cleaned_data.get("new_reviewer_role") or "").strip(),
+            self.cleaned_data["reviewer"],
+            role=(self.cleaned_data.get("reviewer_role") or "").strip(),
         )
 
 
@@ -90,11 +88,8 @@ class DeckUploadForm(ReviewerChoiceMixin, forms.Form):
         label="Business question", max_length=1000, widget=forms.Textarea(attrs={"rows": 3})
     )
     # The reviewer this review is prepared for. Their KB feeds the AI.
-    reviewer = forms.ModelChoiceField(
-        label="Reviewer", queryset=Reviewer.objects.none(), required=False
-    )
-    new_reviewer_name = forms.CharField(label="Tambah reviewer", max_length=120, required=False)
-    new_reviewer_role = forms.CharField(label="Role", max_length=120, required=False)
+    reviewer = forms.CharField(label="Reviewer", max_length=120, required=False)
+    reviewer_role = forms.CharField(label="Role", max_length=120, required=False)
 
     def __init__(self, *args, workspace_key, **kwargs):
         super().__init__(*args, **kwargs)
@@ -112,9 +107,6 @@ class DeckUploadForm(ReviewerChoiceMixin, forms.Form):
             raise forms.ValidationError("Business question wajib diisi.")
         return question
 
-    def clean(self):
-        return self._clean_reviewer_choice(super().clean())
-
     def deck_title(self):
         typed = (self.cleaned_data.get("title") or "").strip()
         if typed:
@@ -127,11 +119,8 @@ class PresentationRecordForm(ReviewerChoiceMixin, forms.Form):
     """Create or edit a presentation record (ReviewerFeedback)."""
 
     presented_on = forms.DateField(label="Presentation date", widget=forms.DateInput(attrs={"type": "date"}))
-    reviewer = forms.ModelChoiceField(
-        label="Reviewer name", queryset=Reviewer.objects.none(), required=False
-    )
-    new_reviewer_name = forms.CharField(label="Tambah reviewer", max_length=120, required=False)
-    new_reviewer_role = forms.CharField(label="Role", max_length=120, required=False)
+    reviewer = forms.CharField(label="Reviewer name", max_length=120, required=False)
+    reviewer_role = forms.CharField(label="Role", max_length=120, required=False)
     session_type = forms.ChoiceField(
         label="Session type", choices=ReviewerFeedback.SessionType.choices,
         initial=ReviewerFeedback.SessionType.OTHER,
@@ -149,7 +138,7 @@ class PresentationRecordForm(ReviewerChoiceMixin, forms.Form):
     @classmethod
     def for_record(cls, record, data=None):
         initial = {
-            "presented_on": record.presented_on, "reviewer": record.reviewer_id,
+            "presented_on": record.presented_on, "reviewer": record.reviewer.name,
             "session_type": record.session_type, "note": record.note,
         }
         return cls(data, initial=initial, workspace_key=record.deck.workspace_key)
@@ -165,9 +154,6 @@ class PresentationRecordForm(ReviewerChoiceMixin, forms.Form):
         if value > timezone.localdate():
             raise forms.ValidationError("Tanggal presentasi tidak boleh di masa depan.")
         return value
-
-    def clean(self):
-        return self._clean_reviewer_choice(super().clean())
 
 
 class ReviewerForm(forms.Form):

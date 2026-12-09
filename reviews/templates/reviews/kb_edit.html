@@ -1,46 +1,58 @@
 {% extends "reviews/base.html" %}
-{% block title %}Update {{ kb.name }} · Deck Devil{% endblock %}
+{% block title %}Update {{ kb.name }}{% endblock %}
+{% block crumb %}KB{% endblock %}
 {% block content %}
-<a href="{% url 'reviews:kb_detail' kb.id %}">← {{ kb.name }}</a>
-<h1>Update {{ kb.name }}</h1>
-<p class="meta">Mulai dari v{{ kb.version_number }}. Menyimpan membuat versi baru; versi lama tetap bisa dipulihkan.</p>
+<div class="page-head col">
+  <a class="back" href="{% url 'reviews:kb_detail' kb.id %}">←&nbsp; {{ kb.name }}</a>
+  <h1 class="h1-lg">Update {{ kb.name }}</h1>
+  <p class="meta">Starting from v{{ kb.version_number }}. Saving creates a new version; older versions can still be restored.</p>
+</div>
 
-<form method="post" novalidate data-prevent-double-submit>
+<form class="kb-form" method="post" novalidate data-prevent-double-submit>
   {% csrf_token %}
   {{ meta_form.expected_version }}
-  {% if meta_form.non_field_errors %}<div class="form-error" role="alert">{{ meta_form.non_field_errors }}</div>{% endif %}
+  {% if meta_form.non_field_errors %}<div class="form-error" role="alert"><ul>{% for e in meta_form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
 
   {% if kb.kind == 'topline' %}
-    <label for="id_csv_text">Topline CSV (month,scope,metric,value,unit)</label>
-    <textarea name="csv_text" id="id_csv_text" rows="20" spellcheck="false">{{ body_form.csv_text.value|default_if_none:'' }}</textarea>
-    {% if body_form.csv_text.errors %}<div class="field-error" role="alert">{{ body_form.csv_text.errors }}</div>{% endif %}
+    <div class="card field">
+      <label for="id_csv_text">Topline CSV (month,scope,metric,value,unit)</label>
+      <textarea class="input textarea mono" name="csv_text" id="id_csv_text" rows="20" spellcheck="false">{{ body_form.csv_text.value|default_if_none:'' }}</textarea>
+      {% if body_form.csv_text.errors %}<p class="field-error" role="alert">{{ body_form.csv_text.errors|join:" " }}</p>{% endif %}
+    </div>
   {% else %}
     {{ body_form.management_form }}
     {% if body_form.non_form_errors %}<div class="form-error" role="alert">{{ body_form.non_form_errors }}</div>{% endif %}
     {% for f in body_form %}
       <fieldset class="card">
-        <legend>{% if kb.is_public %}Kartu {{ forloop.counter }}{% else %}Item {{ forloop.counter }}{% endif %}{% if forloop.last %} (baru){% endif %}</legend>
+        <legend class="eyebrow accent">{% if kb.is_public %}Card{% else %}Item{% endif %} {{ forloop.counter }}{% if forloop.last %} · new{% endif %}</legend>
         {% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
         {% for field in f.visible_fields %}
           {% if field.name == 'DELETE' %}
-            <label>{{ field }} Hapus dari versi baru</label>
+            <label class="meta">{{ field }} Remove from the new version</label>
           {% else %}
-            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-            {{ field }}
-            {% if field.errors %}<div class="field-error" role="alert">{{ field.errors }}</div>{% endif %}
+            <div class="field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<p class="field-error" role="alert">{{ field.errors|join:" " }}</p>{% endif %}
+            </div>
           {% endif %}
         {% endfor %}
         {% if not kb.is_public and f.origin.value == 'feedback' %}
-          <p class="meta">Dari presentation record. Kalau record itu diedit lagi, item ini ditimpa versi record terbaru.</p>
+          <p class="meta-xs">From a presentation record. If that record is edited again, this item is replaced by the record’s latest text.</p>
         {% endif %}
       </fieldset>
     {% endfor %}
   {% endif %}
 
-  <label for="id_change_note">Catatan perubahan</label>
-  <input type="text" name="change_note" id="id_change_note" maxlength="255" value="{{ meta_form.change_note.value|default_if_none:'' }}">
-
-  <button type="submit" class="btn-primary" data-loading-text="Menyimpan…">Simpan sebagai versi baru</button>
-  <a href="{% url 'reviews:kb_detail' kb.id %}">Cancel</a>
+  <div class="card">
+    <div class="field">
+      <label for="id_change_note">Change note</label>
+      <input class="input" type="text" name="change_note" id="id_change_note" maxlength="255" value="{{ meta_form.change_note.value|default_if_none:'' }}">
+    </div>
+    <div class="action-row">
+      <button class="btn btn-primary" type="submit" data-loading-text="Saving…">Save as new version</button>
+      <a class="btn btn-ghost" href="{% url 'reviews:kb_detail' kb.id %}">Cancel</a>
+    </div>
+  </div>
 </form>
 {% endblock %}

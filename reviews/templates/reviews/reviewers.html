@@ -1,34 +1,56 @@
 {% extends "reviews/base.html" %}
-{% block title %}Reviewers · Deck Devil{% endblock %}
+{% block title %}Reviewers{% endblock %}
+{% block crumb %}Reviewers{% endblock %}
 {% block content %}
-<h1>Good feedback starts with people.</h1>
-<p class="meta">{{ reviewers|length }} reviewer{{ reviewers|length|pluralize }}</p>
+<div class="page-head">
+  <div class="welcome">
+    <h1 class="h1-lg">Good feedback starts with people.</h1>
+    <p class="muted">The people helping you see your presentations from a different perspective.</p>
+  </div>
+  <p class="eyebrow accent">{{ reviewers|length|stringformat:"02d" }} reviewer{{ reviewers|length|pluralize }}</p>
+</div>
 
-<form method="get" class="toolbar">
-  <label for="reviewer-q">Search by reviewer name</label>
-  <input type="search" name="q" id="reviewer-q" value="{{ q }}">
-  <label for="reviewer-sort">Sort by</label>
-  <select name="sort" id="reviewer-sort">
+<form class="toolbar" method="get">
+  <label class="search search-lg" for="reviewer-q">{% include "reviews/_icon.html" with name="search" %}
+    <input id="reviewer-q" type="search" name="q" value="{{ q }}" placeholder="Search by reviewer name..." aria-label="Search reviewers"
+           data-filter-input="reviewer-cards"></label>
+  <span class="grow"></span>
+  <label class="meta" for="reviewer-sort">Sort by:</label>
+  <select class="input select" id="reviewer-sort" name="sort" onchange="this.form.submit()">
     <option value="recent" {% if sort == 'recent' %}selected{% endif %}>Most recent feedback</option>
     <option value="name" {% if sort == 'name' %}selected{% endif %}>Name A–Z</option>
   </select>
-  <button type="submit">Apply</button>
+  <noscript><button class="btn btn-ghost btn-sm" type="submit">Apply</button></noscript>
 </form>
 
-<div class="grid">
+<div class="reviewer-grid" id="reviewer-cards">
   {% for r in reviewers %}
-    <article class="card">
-      <h2><a href="{% url 'reviews:reviewer_detail' r.id %}">{{ r.name }}</a></h2>
-      <p class="meta">{{ r.role|default:"Role belum diisi" }}</p>
-      <p>{{ r.record_count }} presentation record{{ r.record_count|pluralize }} · {{ r.decks_reviewed }} deck{{ r.decks_reviewed|pluralize }} reviewed</p>
-      {% if r.latest_feedback %}
-        <blockquote>“{{ r.latest_feedback.note|truncatechars:140 }}”</blockquote>
-        <p class="meta">Latest feedback · {{ r.latest_feedback.deck.title }} · {{ r.latest_feedback.presented_on|date:"M j, Y" }}</p>
-      {% endif %}
-      <a href="{% url 'reviews:reviewer_detail' r.id %}">View feedback</a>
-    </article>
+  <article class="card reviewer" data-filter-row="{{ r.name|lower }} {{ r.role|lower }}">
+    <div class="reviewer-id">
+      <div>
+        <h2 class="h2"><a href="{% url 'reviews:reviewer_detail' r.id %}">{{ r.name }}</a></h2>
+        <p class="meta">{{ r.role|default:"Role not set" }}</p>
+      </div>
+      <a class="arrow" href="{% url 'reviews:reviewer_detail' r.id %}" aria-label="Open {{ r.name }}">↗</a>
+    </div>
+    <p class="activity"><strong>{{ r.record_count }} presentation record{{ r.record_count|pluralize }}</strong><span>{{ r.decks_reviewed }} deck{{ r.decks_reviewed|pluralize }} reviewed</span></p>
+    {% if r.latest_feedback %}
+      <div class="quote"><p>“{{ r.latest_feedback.note|truncatechars:160 }}”</p><p class="meta-xs">{{ r.latest_feedback.deck.title }} · {{ r.latest_feedback.presented_on|date:"M j, Y" }}</p></div>
+    {% else %}
+      <div class="quote"><p class="meta-xs">No feedback yet.</p></div>
+    {% endif %}
+    <p class="record-foot"><span class="eyebrow">Latest feedback</span><a class="link-strong xs" href="{% url 'reviews:reviewer_detail' r.id %}">View feedback &nbsp;→</a></p>
+  </article>
   {% empty %}
-    <p>{% if q %}Tidak ada reviewer yang cocok.{% else %}Reviewer muncul di sini setelah dipilih saat upload atau ditambahkan di presentation record.{% endif %}</p>
+  <div class="card"><p class="muted">{% if q %}Tidak ada reviewer yang cocok.{% else %}Reviewers appear here when you pick them on upload or add their feedback to a presentation record.{% endif %}</p></div>
   {% endfor %}
+</div>
+
+<div class="banner">
+  <div class="grow">
+    <p class="banner-title">Every perspective, in one place.</p>
+    <p class="meta-xs">Reviewers appear here when you add their feedback to a presentation record.</p>
+  </div>
+  <a class="link-strong small" href="{% url 'reviews:history' %}">Add feedback from a deck &nbsp;→</a>
 </div>
 {% endblock %}

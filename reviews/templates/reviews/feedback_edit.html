@@ -1,13 +1,18 @@
 {% extends "reviews/base.html" %}
-{% block title %}Edit record · Deck Devil{% endblock %}
+{% block title %}Edit record{% endblock %}
+{% block crumb %}Edit record{% endblock %}
 {% block content %}
-<a href="{% url 'reviews:deck_detail' record.deck.id %}?tab=records">← {{ record.deck.title }}</a>
-<h1>Edit presentation record</h1>
-<p class="meta">Menyimpan perubahan membuat versi baru di KB reviewer. Hasil AI deck tidak berubah.</p>
-<form method="post" data-prevent-double-submit novalidate class="card">
+<div class="page-head col">
+  <a class="back" href="{% url 'reviews:deck_detail' record.deck.id %}?tab=records">←&nbsp; {{ record.deck.title }}</a>
+  <h1 class="h1-lg">Edit presentation record</h1>
+  <p class="meta">Saving creates a new version of the reviewer’s KB. The deck’s AI result does not change.</p>
+</div>
+<form class="card narrow" method="post" data-prevent-double-submit novalidate>
   {% csrf_token %}
-  {% include "reviews/_record_fields.html" with picker_id="edit-reviewer" %}
-  <button type="submit" class="btn-primary" data-loading-text="Menyimpan…">Save changes</button>
-  <a href="{% url 'reviews:deck_detail' record.deck.id %}?tab=records">Cancel</a>
+  {% include "reviews/_record_fields.html" with field_id="edit" %}
+  <div class="action-row">
+    <button class="btn btn-primary btn-sm" type="submit" data-loading-text="Saving…">Save changes</button>
+    <a class="btn btn-ghost btn-sm" href="{% url 'reviews:deck_detail' record.deck.id %}?tab=records">Cancel</a>
+  </div>
 </form>
 {% endblock %}

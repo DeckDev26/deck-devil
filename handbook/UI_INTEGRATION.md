@@ -31,7 +31,7 @@ Restart `runserver` after adding a new template folder: Django only scans app te
 2. **Map each frame to its template** (section 4). Keep template names and locations.
 3. **Replace placeholder data with the template variables** in section 5. Never hard-code sample names, numbers or questions from the Figma mock (Maya Chen, "Q1 product strategy", "10 questions", …).
 4. **Keep every form field `name`, the `{% csrf_token %}`, form `action` URLs and the `data-*` hooks** (section 6). Class names, HTML structure and CSS are yours.
-5. **Styles** go in `reviews/static/reviews/app.css` (or more files linked in `base.html`). Icons as SVG in `reviews/static/reviews/icons/` if the office network blocks CDNs. Follow `handbook/DESIGN.md` for accessibility.
+5. **Styles** go in `reviews/static/reviews/css/app.css` (theme tokens at the top). Icons as SVG in `reviews/static/reviews/icons/`, rendered with `_icon.html`. Follow `handbook/DESIGN.md` for accessibility.
 6. **Check** (section 8), then commit on `feat/upload-history`.
 
 ### Things the design must still show (backend already provides them)
@@ -62,7 +62,7 @@ Restart `runserver` after adding a new template folder: Django only scans app te
 | Archive reviewer KB (typed confirmation) | `GET+POST /kb/<id>/archive/`, `POST /kb/<id>/unarchive/` | `reviews/kb_archive.html` |
 | Help & getting started | `GET /help/` | `reviews/help.html` |
 
-Shared partials: `_reviewer_picker.html`, `_record_fields.html`, `_kb_content.html`. Use `{% url %}` names, never hard-coded paths: `reviews:home`, `deck_create`, `history`, `deck_detail`, `deck_feedback`, `deck_retry`, `feedback_edit`, `reviewers`, `reviewer_detail`, `kb_list`, `kb_detail`, `kb_edit`, `kb_version`, `kb_restore`, `kb_archive`, `kb_unarchive`, `help`.
+Shared partials: `_reviewer_field.html` (name input + datalist), `_record_fields.html`, `_kb_content.html`, `_form_errors.html`, `_icon.html` (`{% include "reviews/_icon.html" with name="home" %}`, SVGs in `static/reviews/icons/`). Styles: `static/reviews/css/app.css` (Charles's Deck Devil theme); script: `static/reviews/js/app.js`. Every page sets `{% block title %}` and `{% block crumb %}` (topbar breadcrumb). Use `{% url %}` names, never hard-coded paths: `reviews:home`, `deck_create`, `history`, `deck_detail`, `deck_feedback`, `deck_retry`, `feedback_edit`, `reviewers`, `reviewer_detail`, `kb_list`, `kb_detail`, `kb_edit`, `kb_version`, `kb_restore`, `kb_archive`, `kb_unarchive`, `help`.
 
 The Figma mock has no drawer any more: the old History drawer was replaced by the deck page.
 
@@ -72,7 +72,7 @@ The Figma mock has no drawer any more: the old History drawer was replaced by th
 - `messages`: success/info/error messages after an action (`message.tags`).
 
 ### `home.html`
-- `form` fields (exact `name`s): `deck_file`, `title` (optional, defaults to the file name), `category` (optional), `business_question` (required), `reviewer` (ID) **or** `new_reviewer_name` + optional `new_reviewer_role`. Errors: `form.non_field_errors`, `form.<field>.errors`; previous values `form.<field>.value`.
+- `form` fields (exact `name`s): `deck_file`, `title` (optional, defaults to the file name), `category` (optional), `business_question` (required), `reviewer` (a name: existing one is reused, new one is created) + optional `reviewer_role`. Errors: `form.non_field_errors`, `form.<field>.errors`; previous values `form.<field>.value`.
 - `reviewers`: each `id`, `name`, `role`.
 - `recent_decks`: up to 3 decks with `record_count`. `today`: date. `max_upload_mb`: `15`.
 
@@ -86,7 +86,7 @@ The Figma mock has no drawer any more: the old History drawer was replaced by th
 
 ### `deck_detail.html`
 `deck`, `tab` (`questions`, `records`, `file`), `records` (each `r`: `presented_on`, `get_session_type_display`, `reviewer.name`, `reviewer.role`, `note`, `created_at`, `updated_at`, `was_edited`, `id` for the edit link), `record_form`, `reviewers`.
-Record form fields: `presented_on` (date, not in the future), `reviewer` **or** `new_reviewer_name` + `new_reviewer_role`, `session_type` (`leadership_review`, `team_rehearsal`, `peer_review`, `other`), `note`. Saving a record updates that reviewer's KB as a new version; it never changes the AI result.
+Record form fields: `presented_on` (date, not in the future), `reviewer` (name) + optional `reviewer_role`, `session_type` (`leadership_review`, `team_rehearsal`, `peer_review`, `other`), `note`. Saving a record updates that reviewer's KB as a new version; it never changes the AI result.
 
 ### `feedback_edit.html`
 `record`, `form` (same fields as above), `reviewers`.
@@ -110,11 +110,14 @@ Detail: `reviewer`, `form` (`name`, `role`), `records`, `kb` (their KB or empty)
 ## 6. Hooks that `app.js` needs (keep them)
 | Attribute | Put it on | Behaviour |
 | --- | --- | --- |
-| `data-dropzone` | The upload box that wraps the file input | Drag-and-drop fills the file input. The button must still work alone. |
-| `data-file-name` | An element inside `data-dropzone` | Shows the chosen file name. |
-| `data-reviewer-search="<select id>"` | A search input | Filters that reviewer `<select>`. |
-| `data-prevent-double-submit` | A `<form>` | Disables the submit button after the first click. |
+| `data-dropzone` | The upload box | Drag-and-drop selects the file (review starts only on submit). |
+| `data-file-input` | The file `<input>` inside the dropzone | Source of the chosen file. |
+| `data-choose` | The "Click to upload" label | Enter/Space opens the file picker. |
+| `data-file-hint` / `data-file-chosen` / `data-file-name` / `data-file-replace` | Hint text / chosen-file row / name span / Replace button | Show the chosen file and let the user replace it. |
+| `data-upload-form` | The upload `<form>` | Status text changes while the deck is processed. |
+| `data-prevent-double-submit` | Any `<form>` | Disables its submit button after the first click. |
 | `data-loading-text="…"` | The submit button | Button text while submitting. |
+| `data-filter-input="<list id>"`, `data-filter-row="…"`, `data-filter-count` | Search box, each row/card, counter | Instant client-side filter of rows the server already sent. Server search (`?q=`) still works without JS. |
 
 ## 7. Things not to do
 - Do not edit Python files, models or migrations. Ask Faris.

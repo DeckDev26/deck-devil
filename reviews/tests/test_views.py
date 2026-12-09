@@ -50,7 +50,7 @@ class UploadTests(TempUploadsMixin, TestCase):
         data = {
             "deck_file": pptx_upload(slides=3),
             "business_question": "Should we scale the Live campaign?",
-            "new_reviewer_name": "Reviewer A",
+            "reviewer": "Reviewer A",
         }
         data.update(overrides)
         return self.client.post(reverse("reviews:deck_create"), data)
@@ -61,7 +61,7 @@ class UploadTests(TempUploadsMixin, TestCase):
         self.assertContains(res, 'name="business_question"')
 
     def test_valid_upload_creates_ready_demo_deck(self):
-        res = self.post_deck(title="Live subsidy Nov", category="Campaign", new_reviewer_role="Director")
+        res = self.post_deck(title="Live subsidy Nov", category="Campaign", reviewer_role="Director")
         deck = Deck.objects.get()
         self.assertRedirects(res, f"{reverse('reviews:deck_detail', args=[deck.pk])}?tab=questions")
         self.assertEqual(deck.status, Deck.Status.READY)
@@ -77,7 +77,7 @@ class UploadTests(TempUploadsMixin, TestCase):
 
     def test_new_reviewer_name_reuses_existing(self):
         existing = Reviewer.objects.create(workspace_key="demo", name="Reviewer A")
-        self.post_deck(new_reviewer_name="reviewer a")
+        self.post_deck(reviewer="  reviewer   a ")
         self.assertEqual(Reviewer.objects.count(), 1)
         self.assertEqual(Deck.objects.get().reviewer, existing)
 
@@ -99,14 +99,30 @@ class UploadTests(TempUploadsMixin, TestCase):
         self.assertEqual(self.post_deck(deck_file=pptx_upload(slides=3)).status_code, 400)
 
     def test_requires_reviewer_and_question(self):
-        self.assertEqual(self.post_deck(new_reviewer_name="").status_code, 400)
+        self.assertEqual(self.post_deck(reviewer="").status_code, 400)
         self.assertEqual(self.post_deck(business_question="  ").status_code, 400)
 
-    def test_reviewer_from_other_workspace_is_rejected(self):
-        other = Reviewer.objects.create(workspace_key="other", name="Outsider")
-        res = self.post_deck(new_reviewer_name="", reviewer=str(other.pk))
+    def test_reviewer_name_never_resolves_to_another_workspace(self):
+        outsider = Reviewer.objects.create(workspace_key="other", name="Outsider")
+        res = self.post_deck(reviewer="Outsider")
+        self.assertEqual(res.status_code, 302)
+        deck = Deck.objects.get()
+        self.assertNotEqual(deck.reviewer, outsider)
+        self.assertEqual(deck.reviewer.workspace_key, "demo")
+
+    def test_uses_charles_design_assets(self):
+        res = self.client.get(reverse("reviews:home"))
+        self.assertContains(res, "reviews/css/app.css")
+        self.assertContains(res, "reviews/js/app.js")
+        self.assertContains(res, 'list="id_reviewer-options"')
+
+    def test_upload_error_keeps_typed_fields(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        res = self.post_deck(deck_file=SimpleUploadedFile("deck.ppt", b"x"), title="Keep me")
         self.assertEqual(res.status_code, 400)
-        self.assertFalse(Deck.objects.exists())
+        self.assertContains(res, 'value="Keep me"', status_code=400)
+        self.assertContains(res, 'value="Reviewer A"', status_code=400)
 
 
 class DeckFilesTests(TempUploadsMixin, TestCase):
@@ -128,6 +144,19 @@ class DeckFilesTests(TempUploadsMixin, TestCase):
 
     def test_empty_state(self):
         self.assertContains(self.client.get(reverse("reviews:history")), "Belum ada deck")
+
+    def test_unknown_deck_is_404(self):
+        self.assertEqual(self.client.get(reverse("reviews:deck_detail", args=[999])).status_code, 404)
+
+    def test_number_check_and_demo_label_on_deck_page(self):
+        from reviews.demo_fixture import demo_result
+
+        deck = make_deck(self.a, result=demo_result())
+        res = self.client.get(reverse("reviews:deck_detail", args=[deck.pk]))
+        self.assertContains(res, "Number check")
+        self.assertContains(res, "MATCH")
+        self.assertContains(res, "Demo fixture")
+        self.assertContains(res, "Belum dibahas")
 
 
 class ScopeTests(TempUploadsMixin, TestCase):
@@ -155,7 +184,7 @@ class PresentationRecordTests(TempUploadsMixin, TestCase):
                                 record_data(**overrides))
 
     def test_record_can_use_another_reviewer_and_creates_their_kb(self):
-        res = self.post_record(reviewer=str(self.b.pk))
+        res = self.post_record(reviewer="Reviewer B")
         self.assertRedirects(res, f"{reverse('reviews:deck_detail', args=[self.deck.pk])}?tab=records")
         record = ReviewerFeedback.objects.get()
         self.assertEqual((record.reviewer, record.session_type), (self.b, "leadership_review"))
@@ -166,22 +195,28 @@ class PresentationRecordTests(TempUploadsMixin, TestCase):
         self.assertEqual(self.deck.result, {"findings": [{"question": "q"}]})  # AI result untouched
 
     def test_new_reviewer_from_record(self):
-        self.post_record(new_reviewer_name="Maya Chen", new_reviewer_role="Head of Product")
+        self.post_record(reviewer="Maya Chen", reviewer_role="Head of Product")
         maya = Reviewer.objects.get(name="Maya Chen")
         self.assertEqual(maya.role, "Head of Product")
         self.assertTrue(KnowledgeBase.objects.filter(reviewer=maya).exists())
 
+    def test_record_output_is_escaped(self):
+        res = self.post_record(reviewer="<script>x</script>", note=" ")
+        self.assertEqual(res.status_code, 400)
+        self.assertNotContains(res, "<script>x</script>", status_code=400)
+        self.assertContains(res, "&lt;script&gt;x&lt;/script&gt;", status_code=400)
+
     def test_invalid_record_is_rejected(self):
-        self.assertEqual(self.post_record(note=" ", reviewer=str(self.a.pk)).status_code, 400)
-        self.assertEqual(self.post_record(presented_on="2999-01-01", reviewer=str(self.a.pk)).status_code, 400)
+        self.assertEqual(self.post_record(note=" ", reviewer="Reviewer A").status_code, 400)
+        self.assertEqual(self.post_record(presented_on="2999-01-01", reviewer="Reviewer A").status_code, 400)
         self.assertEqual(self.post_record().status_code, 400)  # no reviewer
         self.assertFalse(ReviewerFeedback.objects.exists())
 
     def test_edit_record_updates_kb_as_new_version(self):
-        self.post_record(reviewer=str(self.a.pk))
+        self.post_record(reviewer="Reviewer A")
         record = ReviewerFeedback.objects.get()
         res = self.client.post(reverse("reviews:feedback_edit", args=[record.pk]),
-                               record_data(reviewer=str(self.a.pk), note="Edited note"))
+                               record_data(reviewer="Reviewer A", note="Edited note"))
         self.assertEqual(res.status_code, 302)
         kb = KnowledgeBase.objects.get(reviewer=self.a)
         self.assertEqual(kb.version_number, 2)
@@ -189,15 +224,15 @@ class PresentationRecordTests(TempUploadsMixin, TestCase):
         self.assertEqual(kb.versions.get(number=1).content["items"][0]["text"], record_data()["note"])
 
     def test_moving_record_to_another_reviewer_moves_kb_item(self):
-        self.post_record(reviewer=str(self.a.pk))
+        self.post_record(reviewer="Reviewer A")
         record = ReviewerFeedback.objects.get()
         self.client.post(reverse("reviews:feedback_edit", args=[record.pk]),
-                         record_data(reviewer=str(self.b.pk)))
+                         record_data(reviewer="Reviewer B"))
         self.assertEqual(KnowledgeBase.objects.get(reviewer=self.a).content["items"], [])
         self.assertEqual(len(KnowledgeBase.objects.get(reviewer=self.b).content["items"]), 1)
 
     def test_notes_reach_same_reviewer_only(self):
-        self.post_record(reviewer=str(self.a.pk))
+        self.post_record(reviewer="Reviewer A")
         new_a, new_b = make_deck(self.a), make_deck(self.b)
         self.assertEqual([n["text"] for n in reviewer_notes_for(new_a)], [record_data()["note"]])
         self.assertEqual(reviewer_notes_for(new_b), [])
@@ -248,7 +283,7 @@ class RetryTests(TempUploadsMixin, TestCase):
 class ServiceModeTests(TempUploadsMixin, TestCase):
     def upload(self):
         return self.client.post(reverse("reviews:deck_create"), {
-            "deck_file": pptx_upload(), "business_question": "q", "new_reviewer_name": "A",
+            "deck_file": pptx_upload(), "business_question": "q", "reviewer": "A",
         })
 
     def test_missing_service_fails_cleanly_without_fixture(self):

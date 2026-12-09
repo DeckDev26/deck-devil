@@ -1,52 +1,109 @@
 {% extends "reviews/base.html" %}
-{% block title %}Home · Deck Devil{% endblock %}
+{% block title %}Home{% endblock %}
+{% block crumb %}Home{% endblock %}
 {% block content %}
-<p class="eyebrow">Your presentation workspace</p>
-<h1>Walk in with confidence.</h1>
-<p class="meta">{{ today|date:"l, j F Y" }}</p>
-
-<section class="card">
-  <h2>Start with your deck</h2>
-  <form method="post" action="{% url 'reviews:deck_create' %}" enctype="multipart/form-data"
-        data-prevent-double-submit novalidate>
-    {% csrf_token %}
-    {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
-
-    <label for="id_title">Deck title</label>
-    <input type="text" name="title" id="id_title" maxlength="255" placeholder="Kosongkan untuk pakai nama file"
-           value="{{ form.title.value|default_if_none:'' }}">
-
-    <label for="id_category">Category (opsional)</label>
-    <input type="text" name="category" id="id_category" maxlength="80"
-           value="{{ form.category.value|default_if_none:'' }}">
-
-    <div class="dropzone" data-dropzone>
-      <label for="id_deck_file">Click to upload</label>
-      <input type="file" name="deck_file" id="id_deck_file"
-             accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" required>
-      <p class="hint">PowerPoint (.pptx), maks. {{ max_upload_mb }} MB</p>
-      <p class="file-name" data-file-name aria-live="polite"></p>
-    </div>
-    {% if form.deck_file.errors %}<div class="field-error" role="alert">{{ form.deck_file.errors }}</div>{% endif %}
-
-    <label for="id_business_question">Business question</label>
-    <textarea name="business_question" id="id_business_question" rows="3" required>{{ form.business_question.value|default_if_none:'' }}</textarea>
-    {% if form.business_question.errors %}<div class="field-error" role="alert">{{ form.business_question.errors }}</div>{% endif %}
-
-    {% include "reviews/_reviewer_picker.html" with picker_id="id_reviewer" %}
-
-    <button type="submit" class="btn-primary" data-loading-text="Processing…">Generate questions</button>
-  </form>
+<section class="welcome">
+  <p class="eyebrow accent">Your presentation workspace</p>
+  <div class="welcome-row">
+    <h1 class="h1-xl">Walk in with confidence.</h1>
+    <p class="meta">{{ today|date:"l, F j" }}</p>
+  </div>
+  <p class="muted">Pressure-test your deck with AI. Bring every round of feedback together.</p>
 </section>
 
-<section class="card">
-  <h2>Pick up where you left off</h2>
-  {% for deck in recent_decks %}
-    <p><a href="{% url 'reviews:deck_detail' deck.id %}">{{ deck.title }}</a>
-      <span class="meta">{% if deck.category %}{{ deck.category }} · {% endif %}{{ deck.uploaded_at|date:"j M Y" }} · {{ deck.record_count }} presentation{{ deck.record_count|pluralize }}</span></p>
-  {% empty %}
-    <p class="meta">Belum ada deck.</p>
-  {% endfor %}
-  <a href="{% url 'reviews:history' %}">View all decks</a>
+<div class="split">
+  <form class="card upload-card" method="post" action="{% url 'reviews:deck_create' %}" enctype="multipart/form-data"
+        data-upload-form data-prevent-double-submit novalidate>
+    {% csrf_token %}
+    <div class="card-head">
+      <div>
+        <h2 class="h2">Start with your deck</h2>
+        <p class="meta">A fresh perspective, before your next presentation.</p>
+      </div>
+      <span class="tag">01 / UPLOAD</span>
+    </div>
+
+    {% if form.errors %}
+    <div class="form-error" role="alert">
+      <strong>Please fix the following:</strong>
+      <ul>
+        {% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}
+        {% for field in form %}{% for e in field.errors %}<li>{{ field.label }}: {{ e }}</li>{% endfor %}{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="field">
+      <label for="id_title">Deck title <span class="meta-xs">(optional, defaults to the file name)</span></label>
+      <input class="input" type="text" name="title" id="id_title" maxlength="255" placeholder="e.g. Live subsidy November review"
+             value="{{ form.title.value|default_if_none:'' }}">
+    </div>
+
+    <div class="dropzone" data-dropzone>
+      <input class="sr-only" type="file" name="deck_file" id="deck_file" required data-file-input
+             accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+      {% include "reviews/_icon.html" with name="upload" cls="icon-lg" %}
+      <p class="drop-line"><label class="link-strong" for="deck_file" tabindex="0" data-choose>Click to upload</label> or drag and drop your deck</p>
+      <p class="meta" data-file-hint>PowerPoint (.pptx), max. {{ max_upload_mb }} MB</p>
+      <p class="file-chosen" data-file-chosen hidden>
+        <span data-file-name></span>
+        <button class="btn-text" type="button" data-file-replace>Replace</button>
+      </p>
+    </div>
+
+    <div class="field">
+      <label for="id_business_question">Business question</label>
+      <input class="input" type="text" name="business_question" id="id_business_question" maxlength="1000"
+             placeholder="e.g. Should we scale the Live campaign?" value="{{ form.business_question.value|default_if_none:'' }}" required>
+    </div>
+
+    {% include "reviews/_reviewer_field.html" with field_id="id_reviewer" %}
+
+    <div class="field">
+      <label for="id_category">Category <span class="meta-xs">(optional)</span></label>
+      <input class="input" type="text" name="category" id="id_category" maxlength="80" placeholder="e.g. Campaign"
+             value="{{ form.category.value|default_if_none:'' }}">
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-primary" type="submit" data-submit data-loading-text="Processing…">
+        <span>Generate questions</span>{% include "reviews/_icon.html" with name="arrow-right" cls="icon-sm" %}
+      </button>
+      <p class="meta" id="submit-status" role="status" aria-live="polite">AI reviews your deck’s story and substance.</p>
+    </div>
+  </form>
+
+  <aside class="card card-dark how">
+    <p class="how-title">A better deck.<br>A more prepared you.</p>
+    <ol class="steps">
+      <li><span class="step-n">01</span><div><strong>Upload &amp; get perspective</strong><p>AI checks your numbers and asks up to 10 questions that could change the decision.</p></div></li>
+      <li><span class="step-n">02</span><div><strong>Present with confidence</strong><p>Take those questions into your rehearsal and your next presentation.</p></div></li>
+      <li><span class="step-n">03</span><div><strong>Keep the learning</strong><p>Capture reviewer feedback; it shapes that reviewer’s next review.</p></div></li>
+    </ol>
+  </aside>
+</div>
+
+<section class="card recent">
+  <div class="card-head">
+    <h2 class="h3">Pick up where you left off</h2>
+    <a class="link-strong small" href="{% url 'reviews:history' %}">View all decks &nbsp;→</a>
+  </div>
+  {% if recent_decks %}
+  <table class="table">
+    <thead><tr><th class="c-name">DECK NAME</th><th>UPLOADED</th><th>PRESENTATIONS</th><th><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>
+      {% for d in recent_decks %}
+      <tr>
+        <td class="c-name"><div class="deck-id"><span class="file-tile">{% include "reviews/_icon.html" with name="file" %}</span><div><p class="deck-title">{{ d.title }}</p><p class="meta-xs">{{ d.category|default:d.original_filename }}</p></div></div></td>
+        <td class="muted small">{{ d.uploaded_at|date:"M j, Y" }}</td>
+        <td class="muted small">{{ d.record_count }} presentation{{ d.record_count|pluralize }}</td>
+        <td><a class="link-strong small" href="{% url 'reviews:deck_detail' d.id %}">Open ↗<span class="sr-only"> {{ d.title }}</span></a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">Belum ada deck. Upload deck pertamamu di atas.</p>
+  {% endif %}
 </section>
 {% endblock %}

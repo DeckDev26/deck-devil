@@ -1,0 +1,16 @@
+{# One reviewer name field with suggestions (Charles's design). Needs: form, reviewers, field_id. #}
+<div class="field">
+  <label for="{{ field_id }}">{{ form.reviewer.label }}</label>
+  <input class="input" type="text" name="reviewer" id="{{ field_id }}" maxlength="120" list="{{ field_id }}-options"
+         placeholder="Search or add a reviewer" autocomplete="off" value="{{ form.reviewer.value|default_if_none:'' }}" required>
+  <datalist id="{{ field_id }}-options">
+    {% for r in reviewers %}<option value="{{ r.name }}">{{ r.role }}</option>{% endfor %}
+  </datalist>
+  <p class="meta-xs">Pick an existing reviewer or type a new name to add one.</p>
+  {% if form.reviewer.errors %}<p class="field-error" role="alert">{{ form.reviewer.errors|join:" " }}</p>{% endif %}
+</div>
+<div class="field">
+  <label for="{{ field_id }}-role">Role <span class="meta-xs">(optional, for new reviewers)</span></label>
+  <input class="input" type="text" name="reviewer_role" id="{{ field_id }}-role" maxlength="120"
+         placeholder="e.g. Head of Product" value="{{ form.reviewer_role.value|default_if_none:'' }}">
+</div>

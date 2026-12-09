@@ -1,46 +1,62 @@
 {% extends "reviews/base.html" %}
-{% block title %}Deck files · Deck Devil{% endblock %}
+{% block title %}Deck files{% endblock %}
+{% block crumb %}Deck files{% endblock %}
 {% block content %}
-<h1>Deck files</h1>
-<a class="btn-primary" href="{% url 'reviews:home' %}">Upload a deck</a>
-
-<div class="stats">
-  <p><strong>{{ deck_count }}</strong> decks</p>
-  <p><strong>{{ presentation_count }}</strong> presentations</p>
-  <p><strong>{{ reviewer_count }}</strong> reviewers</p>
+<div class="page-head">
+  <div class="welcome">
+    <h1 class="h1-lg">Deck files</h1>
+    <p class="muted">Every deck, every presentation, every round of feedback.</p>
+  </div>
+  <a class="btn btn-primary btn-sm" href="{% url 'reviews:home' %}">+ &nbsp;Upload a deck</a>
 </div>
 
-<form method="get" class="toolbar">
-  <label for="deck-q">Search your decks</label>
-  <input type="search" name="q" id="deck-q" value="{{ q }}">
-  <label for="deck-sort">Sort</label>
-  <select name="sort" id="deck-sort">
-    <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest first</option>
-    <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>Oldest first</option>
-    <option value="title" {% if sort == 'title' %}selected{% endif %}>Title A–Z</option>
-  </select>
-  <button type="submit">Apply</button>
-</form>
+<div class="stats">
+  <div class="card stat"><span class="stat-n">{{ deck_count|stringformat:"02d" }}</span><div><p class="stat-t">Your decks</p><p class="meta-xs">All uploads in this workspace</p></div></div>
+  <div class="card stat"><span class="stat-n">{{ presentation_count|stringformat:"02d" }}</span><div><p class="stat-t">Presentations</p><p class="meta-xs">Across all your decks</p></div></div>
+  <div class="card stat"><span class="stat-n">{{ reviewer_count|stringformat:"02d" }}</span><div><p class="stat-t">Reviewers</p><p class="meta-xs">Perspectives that move you forward</p></div></div>
+</div>
 
-{% if not decks %}
-  <p>{% if q %}Tidak ada deck yang cocok dengan "{{ q }}".{% else %}Belum ada deck. <a href="{% url 'reviews:home' %}">Upload deck</a>{% endif %}</p>
-{% else %}
+<section class="card library">
+  <form class="toolbar" method="get">
+    <label class="search search-lg" for="deck-q">{% include "reviews/_icon.html" with name="search" %}
+      <input id="deck-q" type="search" name="q" value="{{ q }}" placeholder="Search your decks..." aria-label="Search your decks"
+             data-filter-input="deck-rows"></label>
+    <p class="meta-xs grow" data-filter-count>{{ decks|length }} deck{{ decks|length|pluralize }}</p>
+    <label class="sr-only" for="deck-sort">Sort</label>
+    <select class="input select" id="deck-sort" name="sort" onchange="this.form.submit()">
+      <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest first</option>
+      <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>Oldest first</option>
+      <option value="title" {% if sort == 'title' %}selected{% endif %}>Title A–Z</option>
+    </select>
+    <noscript><button class="btn btn-ghost btn-sm" type="submit">Apply</button></noscript>
+  </form>
+
+  {% if decks %}
   <table class="table">
-    <thead><tr><th>Deck name</th><th>Uploaded</th><th>AI review</th><th>Presentations</th><th></th></tr></thead>
-    <tbody>
-    {% for deck in decks %}
-      <tr id="deck-{{ deck.id }}">
-        <td><strong>{{ deck.title }}</strong><br><span class="meta">{{ deck.original_filename }} · {{ deck.slide_count }} slides · for {{ deck.reviewer.name }}</span></td>
-        <td>{{ deck.uploaded_at|date:"j M Y" }}</td>
+    <thead><tr><th class="c-name">DECK NAME</th><th>UPLOADED</th><th>AI REVIEW</th><th>PRESENTATIONS</th><th><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody id="deck-rows">
+      {% for deck in decks %}
+      <tr id="deck-{{ deck.id }}" data-filter-row="{{ deck.title|lower }} {{ deck.original_filename|lower }} {{ deck.category|lower }}">
+        <td class="c-name"><div class="deck-id"><span class="file-tile"><span class="file-letter">P</span></span><div>
+          <p class="deck-title">{{ deck.title }}</p>
+          <p class="meta-xs">{{ deck.original_filename|default:"–" }} · {{ deck.slide_count }} slides · for {{ deck.reviewer.name }}</p>
+        </div></div></td>
+        <td class="muted small">{{ deck.uploaded_at|date:"M j, Y" }}</td>
         <td>
-          <span class="status status--{{ deck.status }}">{% if deck.status == 'ready' %}{{ deck.findings|length }} question{{ deck.findings|length|pluralize }}{% else %}{{ deck.get_status_display }}{% endif %}</span>
-          {% if deck.is_demo %}<span class="demo-tag">Demo fixture</span>{% endif %}
+          {% if deck.status == 'ready' %}<span class="pill pill-ready">✓ {{ deck.findings|length }} question{{ deck.findings|length|pluralize }}</span>
+          {% elif deck.status == 'failed' %}<span class="pill pill-failed">Failed</span>
+          {% else %}<span class="pill">Processing</span>{% endif %}
+          {% if deck.is_demo %}<span class="pill pill-demo">Demo fixture</span>{% endif %}
         </td>
-        <td>{{ deck.record_count }} presentation{{ deck.record_count|pluralize }}</td>
-        <td><a href="{% url 'reviews:deck_detail' deck.id %}">View</a></td>
+        <td class="muted small">{{ deck.record_count }} presentation{{ deck.record_count|pluralize }}</td>
+        <td><a class="link-strong small" href="{% url 'reviews:deck_detail' deck.id %}?tab=records">View records &nbsp;→<span class="sr-only"> {{ deck.title }}</span></a></td>
       </tr>
-    {% endfor %}
+      {% endfor %}
     </tbody>
   </table>
-{% endif %}
+  <p class="lib-foot"><span>Showing {{ decks|length }} deck{{ decks|length|pluralize }}</span><span>Only decks in this demo workspace appear here.</span></p>
+  {% else %}
+  <p class="muted">{% if q %}Tidak ada deck yang cocok dengan “{{ q }}”.{% else %}Belum ada deck. <a class="link-strong" href="{% url 'reviews:home' %}">Upload deck</a>{% endif %}</p>
+  {% endif %}
+</section>
 {% endblock %}
