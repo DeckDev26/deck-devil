@@ -2,6 +2,7 @@
 Versi keputusan terbaru untuk demo 9 Desember 2026. Simpan sebagai handbook/DESIGN.md. Arah UI: minimalist SaaS desktop ala Linear, dengan drawer detail ala Notion. Dokumen ini melengkapi PRODUCT.md, CONTRACTS.md dan TESTS.md. Jika catatan lama bilang chart di luar MVP, lihat bagian Native chart di bawah.
 
 ## Visual
+- **Override (9 Des 2026, keputusan Charles):** tata letak mengikuti Figma "Hackaton AI Shopee 9 Dec 2026" (sidebar kiri + Home/KB/Reviewers/Deck files), tema diganti ke merah mewah bernama Deck Devil (primary #8B1A2B, panel gelap #5A0F1D, aksen emas #C2A063, latar #FAF6F4). Ini menggantikan palet indigo dan "tanpa menu Reviewers/KB" di bawah. Token ada di reviews/static/reviews/css/app.css. Field kontrak (business question, reviewer) tetap ada di form Upload. Perlu disetujui Faris bila ingin mengubah kontrak.
 - Light mode saja untuk demo. Latar #F7F8FA, surface #FFFFFF, teks utama #182230, teks sekunder #475467, border #E2E7EF, aksen #4F46E5. Warna status selalu disertai label teks.
 - Inter Variable dengan fallback system-ui. Heading 600, isi 400, label 500. H1 28px, judul drawer 20px, body 14px, metadata 13px. Ukuran dasar spasi 8px; radius 8–12px; garis pemisah 1px. Hindari gradient, kartu bertumpuk dan animasi dekoratif.
 - Icon: Lucide outline, sekitar 18px (24px untuk drop zone), stroke 1.75–2px. Simpan SVG terpilih di static/reviews/icons/ bila lingkungan kantor tidak mengizinkan CDN. Gunakan ikon dan label, bukan ikon sebagai pengganti teks. Tombol tutup ikon punya accessible name.
