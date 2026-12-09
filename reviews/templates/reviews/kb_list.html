@@ -1,33 +1,43 @@
 {% extends "reviews/base.html" %}
 {% block title %}KB · Deck Devil{% endblock %}
+{% block crumb %}KB{% endblock %}
 {% block content %}
-<p class="eyebrow">KB / Knowledge base</p>
-<h1>A little knowledge. A stronger presentation.</h1>
-<p class="meta">AI hanya membaca versi aktif dari KB yang tidak diarsipkan. Setiap perubahan disimpan sebagai versi baru.</p>
+<section class="welcome">
+  <p class="eyebrow accent">KB / KNOWLEDGE BASE</p>
+  <h1 class="h1-lg">A little knowledge. A stronger presentation.</h1>
+  <p class="muted">AI hanya membaca versi aktif dari KB yang tidak diarsipkan. Setiap perubahan disimpan sebagai versi baru.</p>
+</section>
 
-<h2>Default KB</h2>
-<div class="grid">
+<div class="section-head">
+  <h2 class="h3">Default KB</h2>
+  <p class="meta-xs">Empat KB tetap, tidak bisa dihapus</p>
+</div>
+<div class="guides">
   {% for kb in default_kbs %}
-    <article class="card">
-      <h3><a href="{% url 'reviews:kb_detail' kb.id %}">{{ kb.name }}</a></h3>
-      <p class="meta">v{{ kb.version_number }} · {{ kb.entry_count }} {% if kb.kind == 'topline' %}baris{% else %}kartu{% endif %} · diperbarui {{ kb.updated_at|date:"j M Y H:i" }}</p>
+    <article class="card guide">
+      <p class="guide-top"><span class="eyebrow accent">{{ kb.get_kind_display }}</span><span class="meta">v{{ kb.version_number }}</span></p>
+      <h3 class="h3"><a href="{% url 'reviews:kb_detail' kb.id %}">{{ kb.name }}</a></h3>
+      <p class="guide-foot"><span class="meta-xs">{{ kb.entry_count }} {% if kb.kind == 'topline' %}baris{% else %}kartu{% endif %} · diperbarui {{ kb.updated_at|date:"j M Y H:i" }}</span><a class="link-strong xs" href="{% url 'reviews:kb_detail' kb.id %}">Open ↗</a></p>
     </article>
   {% endfor %}
 </div>
 
-<h2>Reviewer KB{% if show_archived %} (diarsipkan){% endif %}</h2>
-<p>
-  {% if show_archived %}<a href="{% url 'reviews:kb_list' %}">Lihat yang aktif</a>
-  {% else %}<a href="?archived=1">Lihat yang diarsipkan ({{ archived_count }})</a>{% endif %}
-</p>
-<div class="grid">
+<div class="section-head">
+  <h2 class="h3">Reviewer KB{% if show_archived %} (diarsipkan){% endif %}</h2>
+  <p class="small">
+    {% if show_archived %}<a class="link-strong" href="{% url 'reviews:kb_list' %}">Lihat yang aktif</a>
+    {% else %}<a class="link-strong" href="?archived=1">Lihat yang diarsipkan ({{ archived_count }})</a>{% endif %}
+  </p>
+</div>
+<div class="guides">
   {% for kb in reviewer_kbs %}
-    <article class="card">
-      <h3><a href="{% url 'reviews:kb_detail' kb.id %}">{{ kb.name }}</a></h3>
-      <p class="meta">{{ kb.reviewer.role|default:"Reviewer" }} · v{{ kb.version_number }} · {{ kb.entry_count }} item</p>
+    <article class="card guide">
+      <p class="guide-top"><span class="eyebrow accent">{{ kb.reviewer.role|default:"Reviewer" }}</span><span class="meta">v{{ kb.version_number }}</span></p>
+      <h3 class="h3"><a href="{% url 'reviews:kb_detail' kb.id %}">{{ kb.name }}</a></h3>
+      <p class="guide-foot"><span class="meta-xs">{{ kb.entry_count }} item</span><a class="link-strong xs" href="{% url 'reviews:kb_detail' kb.id %}">Open ↗</a></p>
     </article>
   {% empty %}
-    <p class="meta">{% if show_archived %}Tidak ada KB yang diarsipkan.{% else %}KB reviewer dibuat otomatis dari presentation record pertama tiap reviewer.{% endif %}</p>
+    <p class="muted">{% if show_archived %}Tidak ada KB yang diarsipkan.{% else %}KB reviewer dibuat otomatis dari presentation record pertama tiap reviewer.{% endif %}</p>
   {% endfor %}
 </div>
 {% endblock %}
