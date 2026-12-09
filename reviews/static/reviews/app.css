@@ -73,4 +73,38 @@ button:disabled { opacity: .6; cursor: progress; }
 a.btn-primary { display: inline-block; padding: 8px 16px; border-radius: 8px; text-decoration: none; }
 .details dt { font-weight: 500; margin-top: 8px; }
 .details dd { margin: 0; color: var(--text-2); }
-@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .layout { flex-direction: column; } .sidebar { width: auto; } }
+/* Brand (Figma: DeckDevil-Mascot + DeckDevil-Typography). */
+.brand { display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
+.brand__mascot { width: 84px; height: auto; display: block; }
+.brand__type { width: 100%; max-width: 188px; height: auto; display: block; }
+.topbar, .nav-overlay { display: none; }
+.nav-toggle { width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; padding: 0; }
+.nav-toggle__bar, .nav-toggle__bar::before, .nav-toggle__bar::after {
+  display: block; width: 20px; height: 2px; background: var(--text); border-radius: 2px; transition: transform .2s, opacity .2s; }
+.nav-toggle__bar { position: relative; }
+.nav-toggle__bar::before, .nav-toggle__bar::after { content: ""; position: absolute; left: 0; }
+.nav-toggle__bar::before { top: -6px; }
+.nav-toggle__bar::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar::after { top: 0; transform: rotate(-45deg); }
+
+@media (max-width: 900px) {
+  .two-col { grid-template-columns: 1fr; }
+  .layout { flex-direction: column; }
+  .sidebar { width: auto; }
+  /* Without JS the sidebar simply stacks on top; with JS it becomes a hamburger drawer. */
+  .js .topbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 30;
+    padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .brand--bar { flex-direction: row; align-items: center; gap: 8px; min-width: 0; }
+  .brand--bar .brand__mascot { width: 44px; }
+  .brand--bar .brand__type { width: auto; height: 34px; max-width: none; }
+  .js .sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 50; width: min(280px, 85vw); overflow-y: auto;
+    transform: translateX(-100%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; }
+  .js .sidebar.is-open { transform: translateX(0); visibility: visible; transition: transform .25s ease; box-shadow: 0 0 24px rgba(16, 24, 40, .25); }
+  .js .nav-overlay { position: fixed; inset: 0; z-index: 40; background: rgba(16, 24, 40, .45); }
+  .js .nav-overlay:not([hidden]) { display: block; }
+  .js.nav-locked body { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .js .sidebar, .nav-toggle__bar, .nav-toggle__bar::before, .nav-toggle__bar::after { transition: none; } }
