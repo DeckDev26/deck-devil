@@ -289,4 +289,23 @@
       if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n")).then(done, done);
     });
   }
+
+  // ---- Account placeholder popover ---------------------------------------------
+  var account = document.querySelector("[data-account]");
+  if (account) {
+    var accBtn = account.querySelector("[data-account-toggle]");
+    var accPanel = account.querySelector(".account-panel");
+    var setOpen = function (open, focusBack) {
+      accPanel.hidden = !open;
+      accBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { var first = accPanel.querySelector("button"); if (first) first.focus(); }
+      else if (focusBack) accBtn.focus();
+    };
+    accBtn.addEventListener("click", function () { setOpen(accPanel.hidden); });
+    document.addEventListener("click", function (e) { if (!accPanel.hidden && !account.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !accPanel.hidden) setOpen(false, true); });
+    accPanel.querySelectorAll("[data-account-dummy]").forEach(function (b) {
+      b.addEventListener("click", function () { setOpen(false, true); toast(b.getAttribute("data-account-dummy")); });
+    });
+  }
 })();

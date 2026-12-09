@@ -365,3 +365,10 @@ class BreadcrumbTests(TempUploadsMixin, TestCase):
 
     def test_sidebar_note_removed(self):
         self.assertNotContains(self.client.get(reverse("reviews:home")), "A little more prepared")
+
+    def test_account_placeholder_and_no_demo_caption(self):
+        res = self.client.get(reverse("reviews:home"))
+        self.assertContains(res, 'data-account-toggle')
+        self.assertContains(res, "Business Intelligence Analyst")
+        self.assertContains(res, ">Log out</button>")
+        self.assertNotContains(res, "data sintetis")
