@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -28,11 +29,15 @@ def _load_dotenv(path):
             continue
         key, value = line.split('=', 1)
         key, value = key.strip(), value.strip().strip('"').strip("'")
-        if key and key not in os.environ:
+        # Empty values (e.g. "DJANGO_SECRET_KEY=" from .env.example) mean "not set".
+        if key and value and key not in os.environ:
             os.environ[key] = value
 
 
-_load_dotenv(BASE_DIR / '.env')
+# Tests never read .env: no real keys and no network calls during `manage.py test`.
+TESTING = len(sys.argv) > 1 and sys.argv[1] == 'test'
+if not TESTING:
+    _load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
@@ -40,7 +45,7 @@ _load_dotenv(BASE_DIR / '.env')
 
 # SECURITY WARNING: keep the secret key used in production secret!
 # Read from the environment; the fallback is for the local synthetic demo only.
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-local-demo-only-not-secret')
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or 'django-insecure-local-demo-only-not-secret'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -160,7 +165,7 @@ DECK_MAX_SLIDES = 30
 #   demo_fixture -> labeled fixed result, tests transport/UI only (default)
 #   service      -> reviews.services.review.review_deck (real extraction, number
 #                   checks and AI findings; needs OPENAI_API_KEY + OPENAI_MODEL)
-DECK_REVIEW_MODE = os.environ.get('DECK_REVIEW_MODE', 'demo_fixture')
+DECK_REVIEW_MODE = 'demo_fixture' if TESTING else os.environ.get('DECK_REVIEW_MODE', 'demo_fixture')
 
 # Synthetic top line used once to seed the "Topline numbers" KB.
 TOPLINE_CSV = BASE_DIR / 'demo' / 'topline.csv'
