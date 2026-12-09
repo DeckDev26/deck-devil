@@ -27,3 +27,6 @@ demo/local/
 .idea/
 .DS_Store
 Thumbs.db
+
+# collectstatic output (built on deploy)
+staticfiles/

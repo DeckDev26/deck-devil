@@ -43,14 +43,59 @@ if not TESTING:
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-# Read from the environment; the fallback is for the local synthetic demo only.
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or 'django-insecure-local-demo-only-not-secret'
+def _env_bool(name, default):
+    value = os.environ.get(name)
+    if value is None or value.strip() == '':
+        return default
+    return value.strip().lower() in ('1', 'true', 'yes', 'on')
+
+
+def _env_list(name, default=()):
+    value = os.environ.get(name, '')
+    items = [item.strip() for item in value.split(',') if item.strip()]
+    return items or list(default)
+
+
+# Railway sets RAILWAY_ENVIRONMENT on every deploy; locally it is absent.
+ON_RAILWAY = bool(os.environ.get('RAILWAY_ENVIRONMENT'))
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Local default: on. On Railway: off unless DJANGO_DEBUG=1 is set explicitly.
+DEBUG = _env_bool('DJANGO_DEBUG', default=not ON_RAILWAY)
 
-ALLOWED_HOSTS = []
+# SECURITY WARNING: keep the secret key used in production secret!
+# Read from the environment; the fallback is for the local synthetic demo only
+# and is refused when DEBUG is off.
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or ''
+if not SECRET_KEY:
+    if not DEBUG and not TESTING:
+        from django.core.exceptions import ImproperlyConfigured
+        raise ImproperlyConfigured('Set DJANGO_SECRET_KEY in the environment when DEBUG is off.')
+    SECRET_KEY = 'django-insecure-local-demo-only-not-secret'
+
+# Comma-separated, e.g. "deckdevil.com,www.deckdevil.com".
+ALLOWED_HOSTS = _env_list(
+    'DJANGO_ALLOWED_HOSTS',
+    default=['127.0.0.1', 'localhost'] if DEBUG else ['deckdevil.com', 'www.deckdevil.com'],
+)
+# Railway's generated *.up.railway.app domain, when one is attached.
+if os.environ.get('RAILWAY_PUBLIC_DOMAIN'):
+    ALLOWED_HOSTS.append(os.environ['RAILWAY_PUBLIC_DOMAIN'])
+
+# Forms are posted over HTTPS from these origins (Django checks Origin on POST).
+CSRF_TRUSTED_ORIGINS = _env_list(
+    'DJANGO_CSRF_TRUSTED_ORIGINS',
+    default=[f'https://{host}' for host in ALLOWED_HOSTS
+             if host not in ('127.0.0.1', 'localhost') and not host.startswith('.')],
+)
+
+if not DEBUG:
+    # Railway terminates TLS at its proxy and forwards X-Forwarded-Proto.
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_SSL_REDIRECT = _env_bool('DJANGO_SECURE_SSL_REDIRECT', default=True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_SECURE_HSTS_SECONDS', '0'))
 
 
 # Application definition
@@ -67,6 +112,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -100,12 +146,24 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# Local: SQLite. Railway: set DATABASE_URL (=${{Postgres.DATABASE_URL}}) so data
+# survives redeploys; a SQLite file on Railway's disk is wiped on every deploy.
+if os.environ.get('DATABASE_URL'):
+    import dj_database_url
+
+    DATABASES = {
+        'default': dj_database_url.config(
+            conn_max_age=int(os.environ.get('DB_CONN_MAX_AGE', '60')),
+            conn_health_checks=True,
+        ),
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 # Password validation
@@ -143,6 +201,13 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+# collectstatic target; WhiteNoise serves it under gunicorn (no nginx needed).
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'},
+}
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -157,7 +222,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 DEMO_WORKSPACE_KEY = 'demo'
 
 # Uploaded decks live outside any served directory. Never commit this folder.
-PRIVATE_UPLOAD_ROOT = BASE_DIR / 'private_uploads'
+# On Railway point PRIVATE_UPLOAD_ROOT at a mounted Volume (e.g. /data/private_uploads),
+# otherwise uploaded decks and slide pictures vanish on every redeploy.
+PRIVATE_UPLOAD_ROOT = Path(os.environ.get('PRIVATE_UPLOAD_ROOT') or BASE_DIR / 'private_uploads')
 
 # Upload limits (CONTRACTS.md, proposed values).
 DECK_MAX_UPLOAD_BYTES = 15 * 1024 * 1024
