@@ -289,7 +289,8 @@ DeckDevil is a **one-day hackathon prototype** (9 December 2026).
 |---|---|
 | **Charles** | UI design, Upload and Deck files screens |
 | **Faris** | Models, extraction, number checks, KB, AI review, backend wiring |
-| **KB & QA crew** | Public source cards, synthetic data, walkthrough and pitch |
+| **Fayyed** | Quality Assurance, Use case PPT, Shopee Content & Macroeconomy KB |
+| **Kevin** | Shopee Overall & Competitor KB |
 
 New here? Start with [`MULAI-DI-SINI.md`](MULAI-DI-SINI.md), then [`AGENTS.md`](AGENTS.md) and the [`handbook/`](handbook/).
 
